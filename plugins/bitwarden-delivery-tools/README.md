@@ -42,7 +42,8 @@ Any agent (tech-lead, software-engineer, shepherds, others) can compose these sk
 | `creating-pull-request`               | "create PR", "open PR"                                  | Single-branch PR workflow: review gate, conventions, submission preview, `gh pr create`                              |
 | `force-multiplier`                    | "across all repos", "in bulk"                           | Fan one change across many repos or monorepo projects as isolated, piloted draft PRs                                 |
 | `labeling-changes`                    | "label", "change type"                                  | Conventional commit type keywords, CI label mapping                                                                  |
-| `perform-preflight`                   | "preflight", "self review"                              | Pre-commit quality gate checklist                                                                                    |
+| `perform-preflight`                   | "preflight", "self review"                              | Pre-commit quality gate checklist, plus per-layer checks for a stacked branch                                        |
+| `stacking-pull-requests`              | "stack these PRs", "stacked diffs"                      | Bitwarden conventions across a chain of dependent PRs; mechanics delegated to `gh-stack`                             |
 
 [Commit and pull request flows](docs/commit-and-pr-flows.md) diagrams how the commit and pull request skills hand off to one another.
 
@@ -58,7 +59,8 @@ Several skills in this plugin reference tools or skills provided by sibling plug
 
 - **`bitwarden-atlassian-tools`** — provides the Jira/Confluence MCP tools used by `navigating-the-initiative-funnel`, and by `applying-security-disclosure-policy` to detect security-sensitive changes and fetch the disclosure policy for `committing-changes`, `applying-pr-conventions` (and so `creating-pull-request`), and `force-multiplier`. Without it, a confirmed security-relevant change stops rather than being committed or opened as a PR without the policy. Without it, the skill can't read tickets either, so any change with a ticket key gets one question to the author about whether the disclosure policy applies.
 - **`bitwarden-security-engineer`** — provides `Skill(bitwarden-security-context)`, referenced from `architecting-solutions`.
-- **`bitwarden-code-review`** — provides `/bitwarden-code-review:code-review-local` and `Skill(performing-multi-agent-code-review)`, the code-review gate `creating-pull-request` runs before opening a PR. If it is absent, `creating-pull-request` prompts you to install it rather than skip the review.
+- **`gh-stack`** — GitHub's [`gh-stack`](https://github.com/github/gh-stack) owns the `gh stack` surface that `stacking-pull-requests` delegates to. It needs both the extension (`gh extension install github/gh-stack`) and the `gh-stack` skill from that repo's `skills/gh-stack/`, since the extension install places only the binary. Missing either, stack requests fall back to a single-branch PR.
+- **`bitwarden-code-review`** — provides `/bitwarden-code-review:code-review-local` and `Skill(performing-multi-agent-code-review)`, the code-review gate `creating-pull-request` runs before opening a PR. If it is absent, `creating-pull-request` prompts you to install it rather than skip the review. Also supplies `Skill(addressing-code-review-comments)`, which `stacking-pull-requests` uses for lower-layer feedback and treats as optional.
 - **`launchdarkly` (optional, third-party)** — provides the `launchdarkly-flag-*` and `launchdarkly-metric-*` skills that `managing-feature-flags` hands off to for driving LaunchDarkly over MCP. Requires the plugin and its hosted [MCP server](https://mcp.launchdarkly.com/mcp/launchdarkly/install). `managing-feature-flags` degrades gracefully without it.
 
 ## Installation
