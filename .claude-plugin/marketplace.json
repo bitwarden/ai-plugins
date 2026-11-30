@@ -152,6 +152,12 @@
       "source": "./plugins/bitwarden-github-tools",
       "version": "0.1.0",
       "description": "GitHub tools for Bitwarden: cross-repo code and feature discovery across the bitwarden organization"
+    },
+    {
+      "name": "bitwarden-beads-tools",
+      "source": "./plugins/bitwarden-beads-tools",
+      "version": "0.1.0",
+      "description": "Tools that complement the beads (bd) issue tracker in Claude Code, including a live pane and status line of the project's open, in-progress, and blocked beads."
     }
   ]
 }
