@@ -12,6 +12,15 @@
       "groupName": "npm minor",
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "groupName": "marked and marklassian",
+      "matchPackageNames": ["marked", "marklassian"]
+    },
+    {
+      "matchPackageNames": ["marked"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     }
   ]
 }
