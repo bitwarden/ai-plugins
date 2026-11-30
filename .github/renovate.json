@@ -20,7 +20,7 @@
     {
       "matchPackageNames": ["marked"],
       "matchUpdateTypes": ["major"],
-      "enabled": false
+      "dependencyDashboardApproval": true
     }
   ]
 }
