@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `labeling-changes` resolves the `t:` label from the target repo's `.github/label-pr.json` instead of a fixed table, because label names differ between repos (`fix` gives `t:bug` in some and `t:bugfix` in others). When the repo has no `label-pr.json`, it returns that no `t:` label will be applied automatically.
+- `labeling-changes` resolves the `t:` label from the target repo's `.github/label-pr.json` instead of a fixed table, because label names differ between repos (`fix` gives `t:bug` in some and `t:bugfix` in others). When the repo has no `label-pr.json`, or the file cannot be read or parsed, it returns that no `t:` label will be applied automatically.
 - `applying-pr-conventions` and the `creating-pull-request` preview pass that result through, so the preview no longer promises a label in a repo that has no labeler.
 
 ## [4.1.0] - 2026-11-23
