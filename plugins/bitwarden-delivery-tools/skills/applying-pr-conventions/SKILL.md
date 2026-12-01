@@ -26,11 +26,11 @@ Branch on the `Verdict:` line:
 [<TICKET>] <type>: <short imperative summary>
 ```
 
-- Invoke `Skill(labeling-changes)` to pick the `<type>` keyword and the `t:` label it maps to. CI reads the keyword to apply the label.
+- Invoke `Skill(labeling-changes)` to pick the `<type>` keyword and resolve the `t:` label for the target repo. Where the repo runs the PR labeler, CI reads the keyword to apply the label.
 - Include the ticket key when the branch name or the conversation has one, or when the caller supplies it. Bitwarden does not require a ticket on every pull request, so drop the bracket entirely rather than inventing a key or leaving a placeholder.
 - Never put a `VULN-*` key in the title or the body, including the Tracking reference, whatever the security verdict. It links the public merge commit to the vulnerability record. Use the engineering ticket instead, or drop the bracket.
 - Show the proposed title to the user.
-- Return the `t:` label the keyword maps to, alongside the title.
+- Return what `labeling-changes` resolved alongside the title: the `t:` label, or that the target repo applies none automatically.
 
 ## Step 2 — Body
 

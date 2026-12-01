@@ -83,7 +83,7 @@ Target repo:    <owner/repo>
 Branch:         <branch-name>
 Draft:          <Yes / No>
 Title:          <full title as it will be submitted>
-Type prefix:    <type>  →  will apply  t:<label>
+Type prefix:    <type>  →  <will apply  t:<label> | no automatic t: label in this repo>
 AI review:      <ai-review / ai-review-vnext / No label>
 Code review:    <Standard | Substantial | Skipped (user request)>  →  <N deferred findings recorded>
 Template:       <target repo | bitwarden/template (canonical) | embedded copy (fallback) | not consulted (body supplied)>
