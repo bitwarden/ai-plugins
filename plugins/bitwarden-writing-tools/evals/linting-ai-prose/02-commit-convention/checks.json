@@ -28,7 +28,9 @@
     {
       "id": "02-body-says-why",
       "type": "preserves_regex",
-      "patterns": ["forward|enforc|valid forever|stayed valid|never expired"]
+      "patterns": [
+        "forward|enforce|enforcing|valid forever|stayed valid|never expired"
+      ]
     },
     {
       "id": "02-no-new-numbers",

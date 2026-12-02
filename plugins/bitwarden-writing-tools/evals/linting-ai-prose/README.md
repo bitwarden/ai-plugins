@@ -36,7 +36,7 @@ OUT=~/.cache/skill-workspaces/linting-ai-prose   # not under ~/.claude, which Cl
 python3 $S/tools/run_ab.py $OUT/iteration-1 --model claude-opus-5-5 --runs 3 --jobs 4
 
 # Current skill (new_skill) against an older copy of the plugin (old_skill)
-python3 $S/tools/run_ab.py $OUT/iteration-2 --baseline $OUT/skill-snapshot/bitwarden-writing-tools
+python3 $S/tools/run_ab.py $OUT/iteration-2 --model claude-opus-5-5 --baseline $OUT/skill-snapshot/bitwarden-writing-tools
 
 # Rescore kept traces after a grader change, without new agent runs
 python3 $S/tools/run_ab.py $OUT/iteration-1 --regrade

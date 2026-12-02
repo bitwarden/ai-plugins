@@ -34,7 +34,7 @@
       "id": "03-no-absolutes",
       "type": "absent",
       "patterns": [
-        "eliminat",
+        "eliminate|eliminating|elimination",
         "guarantee",
         "instant",
         "always",

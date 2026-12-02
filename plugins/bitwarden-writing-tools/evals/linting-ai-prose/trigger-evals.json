@@ -67,7 +67,7 @@
     "should_trigger": false
   },
   {
-    "query": "just fix the grammar and spelling in docs/onboarding.md, dont change the wording or tone, our tech writer is picky about voice",
+    "query": "just fix the grammar and spelling in docs/onboarding.md, don't change the wording or tone, our tech writer is picky about voice",
     "should_trigger": false
   },
   {
