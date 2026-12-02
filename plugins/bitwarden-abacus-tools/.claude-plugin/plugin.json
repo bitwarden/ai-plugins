@@ -1,6 +1,6 @@
 {
   "name": "bitwarden-abacus-tools",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Abacus profile for Bitwarden: tells Abacus which Bitwarden skills to use at each step of its process: reading Jira issues when Abacus plans, and risk assessment, code review, commit message and pull request conventions when it lands work.",
   "author": {
     "name": "Bitwarden",

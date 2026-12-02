@@ -1,6 +1,6 @@
 {
   "profile": "bitwarden",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "abacus": ">=0.21",
   "plugins": {
     "workers": [
@@ -34,5 +34,6 @@
     "land.commit": "bitwarden-abacus-tools:commit-message",
     "land.pr": "bitwarden-abacus-tools:composing-abacus-pull-requests",
     "retro.analyze": ""
-  }
+  },
+  "source_updates": { "comment": true }
 }

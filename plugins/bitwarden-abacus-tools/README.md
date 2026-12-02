@@ -23,6 +23,11 @@ writes (creating issues, comments, links) in its sessions, even with a write tok
 MCP server needs Node and the `ATLASSIAN_*` tokens from that plugin's README; without them, the planner says so and
 asks for the text.
 
+**Status comments on the Jira ticket.** The profile declares `"source_updates": { "comment": true }`, so Abacus can
+post status comments on the ticket a bead came from, such as when the plan is made or a pull request opens. Sessions
+still don't write to Jira: the planner and orchestrators queue each comment with `abacus-board source-event`, and
+Abacus's Jira agent posts it. Abacus accepts only this exact value; remove the key to turn the comments off.
+
 **Code review before landing.** Abacus reviews each finished change after assessing its risk. A low or medium risk change gets the [standard review](#standard-code-review), one pass of the `bitwarden-code-reviewer` agent; a high or critical one, or one with no recorded assessment, gets the [substantial review](#substantial-code-review). `addressing-code-review-comments` then judges each finding with the same rigor a Bitwarden engineer applies to reviewer feedback, so a finding that doesn't hold up against the code doesn't block the bead. A blocking finding sends the change through a fix round and the review again, a critical security finding stops the run for a ruling, and the remaining findings go in the draft PR's review guidance. `abacus-finalize` refuses to land a change without a review record that covers it.
 
 **Work without a ticket.** When a bead's source isn't a Jira ticket, the commit drops the bracket rather than inventing a
