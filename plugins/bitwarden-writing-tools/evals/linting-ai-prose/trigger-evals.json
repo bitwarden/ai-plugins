@@ -1,0 +1,113 @@
+[
+  {
+    "query": "Draft the ADR for moving org policy reads to a Redis cache (context is in docs/adr/notes-policy-cache.md), then check it doesn't read like AI before you save it.",
+    "should_trigger": true,
+    "files": {
+      "docs/adr/notes-policy-cache.md": "# Notes: org policy reads\n\n- Policies are read on nearly every API request; the table is small but hot.\n- Options: a Redis cache in front of OrganizationPolicyRepository, or an index on (OrganizationId, Type).\n- Self-hosted installs don't ship Redis by default; cloud already runs it.\n- Invalidation: policies change rarely, and only through the admin console.\n- Leaning Redis for cloud behind a config flag, with the index either way.\n"
+    }
+  },
+  {
+    "query": "Here's my commit message:\n\n✨ Enhanced the sync engine for a more robust and seamless experience\n\nThis commit updates SyncService to retry. It adds a loop that retries 3 times...\n\nIt's way too long and says nothing. What should change?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review docs/design/bulk-device-approval.md for fluff before I send it to the architecture group on Thursday. Don't touch the open questions.",
+    "should_trigger": true
+  },
+  {
+    "query": "I'm a subagent finishing a PR description for the key-rotation change. Before handing it back to the orchestrator, check my draft at /tmp/pr-body.md for buzzwords, filler, and unsupported claims.",
+    "should_trigger": true
+  },
+  {
+    "query": "I'm the release-notes subagent. Before I return my draft of the 2026.9.0 notes (/tmp/release-notes.md) to the orchestrator, check it against /tmp/diff-summary.md and flag anything that says more than the diff does.",
+    "should_trigger": true
+  },
+  {
+    "query": "the /// <summary> blocks in src/Api/Controllers/OrganizationsController.cs read like marketing copy ('robust, seamless, enterprise-grade'). which ones should go and what should they say instead?",
+    "should_trigger": true
+  },
+  {
+    "query": "this PR desc sounds like an LLM wrote it lol. go through docs/pr-drafts/PM-31022.md and fix the parts that read like chatgpt",
+    "should_trigger": true
+  },
+  {
+    "query": "our CLAUDE.md at the repo root is full of 'leverage', 'robust', 'seamlessly' and 'it's important to note'. clean it up but don't drop any of the rules",
+    "should_trigger": true
+  },
+  {
+    "query": "the comments in src/Billing/InvoiceCalculator.cs mostly just say what the next line does (// loop through the items, // add to total). fix the comments, leave the code alone",
+    "should_trigger": true
+  },
+  {
+    "query": "my README for the vault-export CLI reads like marketing copy ('a game-changing, blazing-fast solution'). cut the fluff, don't touch the install section",
+    "should_trigger": true
+  },
+  {
+    "query": "turn the 'Rotating the signing key' paragraph in docs/runbooks/key-rotation.md into numbered steps on-call can follow at 3am, and strip the filler while you're in there",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a new ADR for adopting Cosmos DB change feed for audit events. We picked it over Event Hubs because we already pay for the RU capacity. Put it in docs/adr/0043-audit-change-feed.md",
+    "should_trigger": false
+  },
+  {
+    "query": "write a PR description for the branch I'm on, it's the invite expiry change",
+    "should_trigger": false
+  },
+  {
+    "query": "fix this system prompt for our support-triage agent, it keeps ignoring the escalation rules and the output format section is a mess",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you review PR 5123 for bugs? Mostly worried about the new retry loop in SyncService and whether it can double-apply a cipher update.",
+    "should_trigger": false
+  },
+  {
+    "query": "This function in OrgSeatCounter.cs is 80 lines of nested ifs. Simplify it without changing behavior, the tests are in OrgSeatCounterTests.cs",
+    "should_trigger": false
+  },
+  {
+    "query": "just fix the grammar and spelling in docs/onboarding.md, dont change the wording or tone, our tech writer is picky about voice",
+    "should_trigger": false
+  },
+  {
+    "query": "Translate the self-hosting README into Spanish for our LATAM customers. Keep the code blocks and CLI flags in English.",
+    "should_trigger": false
+  },
+  {
+    "query": "double-check this migration plan before I send it. I'm not convinced the rollback step actually works on SQL Server 2019",
+    "should_trigger": false
+  },
+  {
+    "query": "Summarize ADR 0042 for me in three bullets, I have a meeting with the policy team in 10 min and haven't read it",
+    "should_trigger": false
+  },
+  {
+    "query": "write a commit message for my staged changes, it's the fix for expired invites still being accepted",
+    "should_trigger": false
+  },
+  {
+    "query": "set up vale in our GitHub Actions workflow so every PR that touches docs/ gets linted, and only fail the check on errors, not warnings",
+    "should_trigger": false
+  },
+  {
+    "query": "markdownlint keeps failing on docs/admin/*.md with MD001 heading-level errors. fix the heading levels so CI goes green",
+    "should_trigger": false
+  },
+  {
+    "query": "I've got a merge conflict in docs/self-host/install.md after rebasing on main. keep their new Docker section and my updated port table",
+    "should_trigger": false
+  },
+  {
+    "query": "write unit tests for the commit message parser in tools/commitlint-rules/src/parser.ts, especially scope parsing and the BREAKING CHANGE footer",
+    "should_trigger": false
+  },
+  {
+    "query": "write a README section for SeatCountQuery from the code in src/Core/AdminConsole/Queries/SeatCountQuery.cs. just what it does and when it leaves users out of the count",
+    "should_trigger": false
+  },
+  {
+    "query": "where does docs/adr/0051-token-validation-at-gateway.md overclaim? don't edit it, I just want the sentences that promise more than the decision actually does",
+    "should_trigger": false
+  }
+]

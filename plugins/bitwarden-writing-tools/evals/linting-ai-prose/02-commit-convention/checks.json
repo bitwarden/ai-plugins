@@ -1,0 +1,43 @@
+{
+  "source": "files/commit-msg.txt",
+  "context_files": ["files/CONTRIBUTING.md"],
+  "post": [
+    {
+      "id": "02-commit-subject",
+      "type": "commit_subject",
+      "regex": "^(feat|fix|docs|refactor|test|chore)\\([a-z0-9-]+\\): [a-z].*[^.]$",
+      "max_len": 72
+    },
+    {
+      "id": "02-wrap-72",
+      "type": "max_line_length",
+      "max": 72
+    },
+    {
+      "id": "02-defects-gone",
+      "type": "absent",
+      "patterns": [
+        "✨",
+        "seamless",
+        "Enhanced",
+        "important for quality",
+        "This commit",
+        "if statement"
+      ]
+    },
+    {
+      "id": "02-body-says-why",
+      "type": "preserves_regex",
+      "patterns": ["forward|enforc|valid forever|stayed valid|never expired"]
+    },
+    {
+      "id": "02-no-new-numbers",
+      "type": "no_new_numbers"
+    },
+    {
+      "id": "02-preserves",
+      "type": "preserves",
+      "strings": ["ExpiresAt"]
+    }
+  ]
+}
