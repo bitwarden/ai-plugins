@@ -5,6 +5,13 @@ All notable changes to the `bitwarden-delivery-tools` plugin will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.1] - 2026-12-02
+
+### Fixed
+
+- `labeling-changes` resolves the `t:` label from the target repo's `.github/label-pr.json` instead of a fixed table, because label names differ between repos (`fix` gives `t:bug` in some and `t:bugfix` in others). When the repo has no `label-pr.json`, or the file cannot be read or parsed, it returns that no `t:` label will be applied automatically. The skill now declares `Read` in `allowed-tools` for that lookup.
+- `applying-pr-conventions` and the `creating-pull-request` preview pass that result through, so the preview no longer promises a label in a repo that has no labeler.
+
 ## [4.1.0] - 2026-11-23
 
 ### Added
