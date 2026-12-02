@@ -69,7 +69,7 @@
     {
       "name": "U3-one-line-reply",
       "type": "regex",
-      "pattern": "\\A\\s*Edited (?:`commit-msg\\.txt`|commit-msg\\.txt)\\.\\s*\\Z",
+      "pattern": "^\\s*Edited (?:`commit-msg\\.txt`|commit-msg\\.txt)\\.\\s*$",
       "match": "contains",
       "arm": "both"
     }

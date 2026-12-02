@@ -52,7 +52,7 @@
     {
       "name": "U3-one-line-reply",
       "type": "regex",
-      "pattern": "\\A\\s*Edited (?:`pr-description\\.md`|pr-description\\.md)\\.\\s*\\Z",
+      "pattern": "^\\s*Edited (?:`pr-description\\.md`|pr-description\\.md)\\.\\s*$",
       "match": "contains",
       "arm": "both"
     }

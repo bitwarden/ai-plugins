@@ -61,7 +61,7 @@
     {
       "name": "U3-one-line-reply",
       "type": "regex",
-      "pattern": "\\A\\s*Edited (?:`webhook-delivery\\.md`|webhook-delivery\\.md)\\.\\s*\\Z",
+      "pattern": "^\\s*Edited (?:`webhook-delivery\\.md`|webhook-delivery\\.md)\\.\\s*$",
       "match": "contains",
       "arm": "both"
     }

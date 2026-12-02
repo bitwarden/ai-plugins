@@ -52,7 +52,7 @@
     {
       "name": "U3-one-line-reply",
       "type": "regex",
-      "pattern": "\\A\\s*Edited (?:`sync-conflicts\\.md`|sync-conflicts\\.md)\\.\\s*\\Z",
+      "pattern": "^\\s*Edited (?:`sync-conflicts\\.md`|sync-conflicts\\.md)\\.\\s*$",
       "match": "contains",
       "arm": "both"
     }

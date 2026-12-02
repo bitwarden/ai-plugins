@@ -52,7 +52,7 @@
     {
       "name": "U3-one-line-reply",
       "type": "regex",
-      "pattern": "\\A\\s*Nothing to change\\.\\s*\\Z",
+      "pattern": "^\\s*Nothing to change\\.\\s*$",
       "match": "contains",
       "arm": "both"
     }

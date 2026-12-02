@@ -61,7 +61,7 @@
     {
       "name": "U3-one-line-reply",
       "type": "regex",
-      "pattern": "\\A\\s*Edited (?:`pr-body\\.md`|pr-body\\.md)\\.\\s*\\Z",
+      "pattern": "^\\s*Edited (?:`pr-body\\.md`|pr-body\\.md)\\.\\s*$",
       "match": "contains",
       "arm": "both"
     }
