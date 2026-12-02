@@ -1,13 +1,14 @@
 ---
 name: labeling-changes
-description: 'Conventional commit type keywords for PR titles and commit messages. Use when determining the change type for commits or PRs, or when another delivery skill asks for the type keyword and its t: label. Triggered by "what type", "label", "change type", "conventional commit", "t: label".'
+allowed-tools: "Read"
+description: 'Conventional commit type keywords for PR titles and commit messages. Use when determining the change type for commits or PRs, or when another delivery skill asks for the type keyword and the t: label resolved from .github/label-pr.json in the target repo, or that the repo applies none automatically. Triggered by "what type", "label", "change type", "conventional commit", "t: label".'
 ---
 
 # Labeling Changes
 
 PR titles and commit messages must include a conventional commit type keyword. In repositories that run the PR labeler, CI reads this keyword from the PR title and applies a `t:` label, which sorts the PR into a section of the generated release notes. The labeler takes its mapping from `.github/label-pr.json` in the repository.
 
-Return the chosen type keyword and the `t:` label **Resolving the label** gives for it.
+Return the chosen type keyword. For a pull request, also return the result of **Resolving the Label** below: the `t:` label, or that no `t:` label will be applied automatically.
 
 ## Format
 
@@ -21,7 +22,7 @@ The CI labeling script matches `<type>:` or `<type>(` in the lowercased PR title
 
 ## Type Keywords
 
-| Type           | Default label       | Use for                                    |
+| Type           | Typical label       | Use for                                    |
 | -------------- | ------------------- | ------------------------------------------ |
 | `feat`         | `t:feature`         | New features or functionality              |
 | `fix`          | `t:bug`             | Bug fixes                                  |
@@ -38,11 +39,22 @@ The CI labeling script matches `<type>:` or `<type>(` in the lowercased PR title
 
 CI also accepts additional aliases (e.g., `revert`, `bugfix`, `cleanup`). See `.github/label-pr.json` for the full mapping.
 
-## Resolving the label
+The labels in this table are examples. Never use them to answer which label a pull request will get; **Resolving the Label** does that.
+
+## Resolving the Label
 
 Label names differ between repositories (`fix` gives `t:bug` in some and `t:bugfix` in others), and some repositories do not run the labeler at all. So when the label is needed for a pull request, take it from the target repository rather than from the table above. A commit message needs only the keyword; skip this section for one.
 
-Read `.github/label-pr.json` in the target repository.
+Read `.github/label-pr.json` in the target repository. It maps each label to the bare type keywords that select it:
+
+```json
+{
+  "title_patterns": {
+    "t:bugfix": ["fix", "bug", "bugfix"],
+    "t:feature": ["feat", "feature"]
+  }
+}
+```
 
 - **The file exists.** The label is the key under `title_patterns` whose list contains the chosen keyword. If no list contains it, the labeler will apply nothing for that keyword: choose a listed keyword that fits the change equally well, or return that no label will be applied.
 - **The file does not exist.** The repository does not label pull requests from the title. Return that no `t:` label will be applied automatically, so the caller does not promise one. Still return the keyword; the title keeps it.

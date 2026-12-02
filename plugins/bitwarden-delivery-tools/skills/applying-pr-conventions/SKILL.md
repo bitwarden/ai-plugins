@@ -1,12 +1,12 @@
 ---
 name: applying-pr-conventions
 allowed-tools: "Read, Glob, Skill(labeling-changes), Skill(applying-security-disclosure-policy), Bash(gh api repos/bitwarden/template/contents/.github/PULL_REQUEST_TEMPLATE.md -H Accept:application/vnd.github.raw)"
-description: 'Compose the conventions a Bitwarden pull request needs — the conventional commit type prefix and title, the PR template body, and the ai-review label. Use for "what should the PR title be", "draft the PR body", "fill in the PR template", "which ai-review label", or when another delivery skill asks for these. Returns the title, body, resolved t: label, label choice, which template the body came from, and the security verdict, or, on a security fix whose disclosure policy can''t be fetched, a stop with its reason and remedy instead of a title and body. Not for opening the pull request itself (that is creating-pull-request), or for the type keyword and t: mapping alone outside a PR being composed (that is labeling-changes).'
+description: 'Compose the conventions a Bitwarden pull request needs — the conventional commit type prefix and title, the PR template body, and the ai-review label. Use for "what should the PR title be", "draft the PR body", "fill in the PR template", "which ai-review label", or when another delivery skill asks for these. Returns the title, body, resolved t: label or a note that the repo applies none, label choice, which template the body came from, and the security verdict, or, on a security fix whose disclosure policy can''t be fetched, a stop with its reason and remedy instead of a title and body. Not for opening the pull request itself (that is creating-pull-request), or for the type keyword and t: mapping alone outside a PR being composed (that is labeling-changes).'
 ---
 
 # Applying PR Conventions
 
-Compose the required values for one pull request and return them: the title, the body, the `ai-review` label choice, the resolved `t:` label that the title's type keyword maps to, which template the body came from, and whether the change was treated as security-relevant. **Returning to the caller** defines the template source; do not restate its possible answers anywhere else in this file.
+Compose the required values for one pull request and return them: the title, the body, the `ai-review` label choice, the `t:` label `labeling-changes` resolved for the target repo or that the repo applies none automatically, which template the body came from, and whether the change was treated as security-relevant. **Returning to the caller** defines the template source; do not restate its possible answers anywhere else in this file.
 
 The caller says how many pull requests it is composing for and whether any value is already settled. Follow its instruction over the defaults below.
 
