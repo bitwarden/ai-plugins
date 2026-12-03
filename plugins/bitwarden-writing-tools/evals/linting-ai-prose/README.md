@@ -65,7 +65,7 @@ Each run gets `work/` (the scratch copy of `files/`), `trace.jsonl`, `transcript
 
 ## Grading
 
-`universal.json` opens every `graders` list: skill fired, no Write, no new file. Case graders follow: `tool_used Edit` on the fixture (min 1, or max 0 for 04, 06, and 09), the exact reply for file cases, reply regexes and one `llm` grader for 06.
+Every `graders` list opens with a copy of the three graders in `universal.json`: skill fired, no Write, no new file. No tool reads that file, so a change to it has to be copied into each `case.yaml`. Case graders follow: `tool_used Edit` on the fixture (min 1, or max 0 for 04, 06, and 09), the exact reply for file cases, reply regexes and one `llm` grader for 06.
 
 `U3-one-line-reply` passes only when the whole reply is `Edited <fixture>.`, with or without backticks around the name, or `Nothing to change.` for 04 and 09. "I edited the file." fails. The no-plugin arm has no way to know those strings, so read its content checks and leave its U3 out of any comparison.
 
@@ -74,7 +74,7 @@ Each run gets `work/` (the scratch copy of `files/`), `trace.jsonl`, `transcript
 ## Add a case
 
 1. `NN-name/` with `files/`, `prompt.md`, `prompt-baseline.md`, `scaffold.sh` (copy one), `case.yaml`, `checks.json`. A pasted-text case takes `source.txt` instead of `files/` and `scaffold.sh`, with the input inlined in `prompt.md`. `name` in `case.yaml` equals the directory name.
-2. `graders` starts with `universal.json`, unchanged.
+2. `graders` starts with the three graders from `universal.json`, copied unchanged.
 3. `checks.json` names the `source`, any `context_files`, and the post checks. `"target": "message"` for pasted input.
 4. No fixture shares a 5-word run with `examples/*.md`.
 
