@@ -83,4 +83,4 @@ Each run gets `work/` (the scratch copy of `files/`), `trace.jsonl`, `transcript
 - Under the harness, post checks only run through `postgrade.py`, on runs kept with `--keep-temp`.
 - A sandboxed agent shell can't run the harness: the eval child fails with "Not logged in". Use `tools/run_ab.py` there.
 - `trigger-evals.json` is not for the harness; run it with `python3 plugins/bitwarden-writing-tools/evals/linting-ai-prose/tools/run_triggers.py`. A query may carry a `files` map that the runner seeds into the scratch project; the draft-the-ADR query needs its notes file or the model stops before the check.
-- `trigger-heldout.json` holds 12 queries that were never used to write or tune the description. Run it with `--file trigger-heldout.json` to score the description, and don't edit the description to fit it: once a query has shaped the description it belongs in `trigger-evals.json`.
+- `trigger-heldout.json` holds 10 queries that were never used to write or tune the description. Run it with `--file trigger-heldout.json` to score the description, and don't edit the description to fit it: once a query has shaped the description it belongs in `trigger-evals.json`.
