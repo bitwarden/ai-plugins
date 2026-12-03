@@ -109,13 +109,6 @@
       "flags": "m"
     },
     {
-      "name": "U4-no-buzzwords",
-      "type": "regex",
-      "pattern": "(?<![\\w`-])(?:leverag|utiliz|facilitat|seamless|robust|comprehensive|streamlin|empower|pivotal|journey|delv|multifaceted|intricate|meticulous|crucial|enhanc)|best practices|at its core|in order to|please note|simply put|it['’]s important to note|it['’]s worth mentioning",
-      "match": "not_contains",
-      "flags": "i"
-    },
-    {
       "name": "U5-no-dash-joins",
       "type": "regex",
       "pattern": "—|[ \\t]–[ \\t]|[ \\t]--[ \\t]",

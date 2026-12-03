@@ -73,7 +73,7 @@ Each run gets `work/` (the scratch copy of `files/`), `trace.jsonl`, `transcript
 
 ## Add a case
 
-1. `NN-name/` with `files/`, `prompt.md`, `prompt-baseline.md`, `scaffold.sh` (copy one), `case.yaml`, `checks.json`. `name` in `case.yaml` equals the directory name.
+1. `NN-name/` with `files/`, `prompt.md`, `prompt-baseline.md`, `scaffold.sh` (copy one), `case.yaml`, `checks.json`. A pasted-text case takes `source.txt` instead of `files/` and `scaffold.sh`, with the input inlined in `prompt.md`. `name` in `case.yaml` equals the directory name.
 2. `graders` starts with `universal.json`, unchanged.
 3. `checks.json` names the `source`, any `context_files`, and the post checks. `"target": "message"` for pasted input.
 4. No fixture shares a 5-word run with `examples/*.md`.
