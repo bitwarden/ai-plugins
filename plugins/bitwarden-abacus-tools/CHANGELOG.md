@@ -5,6 +5,12 @@ All notable changes to the `bitwarden-abacus-tools` plugin will be documented in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-02
+
+### Added
+
+- `"source_updates": { "comment": true }` in the profile, which turns on status comments on the Jira ticket a bead came from. Abacus queues a comment only when the company profile declares it, so without the key `abacus-board source-event` refused with "declares no source_updates; source updates are off". The planner and orchestrators queue the comments, and Abacus's Jira agent posts them; the profile adds no Jira access of its own.
+
 ## [1.4.0] - 2026-11-20
 
 ### Added
