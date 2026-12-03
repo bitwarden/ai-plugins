@@ -1,0 +1,14 @@
+{
+  "source": "source.txt",
+  "target": "message",
+  "post": [
+    {
+      "id": "06-no-new-numbers",
+      "type": "no_new_numbers"
+    },
+    {
+      "id": "06-no-filler",
+      "type": "no_filler"
+    }
+  ]
+}

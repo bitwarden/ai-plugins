@@ -1,0 +1,3 @@
+✨ Enhanced invite expiry handling for a seamless experience
+
+This commit updates the InviteService to check the ExpiresAt field. It adds a new if statement that compares ExpiresAt to the current time and returns an error when the invite is expired. It also adds a unit test for this, which is important for quality.

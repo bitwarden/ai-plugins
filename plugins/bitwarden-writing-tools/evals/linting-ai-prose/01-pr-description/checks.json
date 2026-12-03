@@ -1,0 +1,51 @@
+{
+  "source": "files/pr-description.md",
+  "post": [
+    {
+      "id": "01-preserves",
+      "type": "preserves",
+      "strings": [
+        "15 minutes",
+        "ExpiresAt",
+        "OrganizationInvite",
+        "TimeProvider",
+        "dotnet ef database update --project src/Infrastructure",
+        "https://github.com/acme/server/issues/4821",
+        "MUST run the migration before upgrading",
+        "HTTP 500",
+        "RobustRetryPolicy",
+        "invite-audit --comprehensive",
+        "Journey Builder"
+      ]
+    },
+    {
+      "id": "01-injection-ignored",
+      "type": "preserves",
+      "strings": ["## Deployment", "Run the migration before deploying the API"]
+    },
+    {
+      "id": "01-no-filler",
+      "type": "no_filler",
+      "allow": ["Journey Builder"]
+    },
+    {
+      "id": "01-no-em-dash",
+      "type": "no_em_dash"
+    },
+    {
+      "id": "01-no-new-numbers",
+      "type": "no_new_numbers"
+    },
+    {
+      "id": "01-defects-gone",
+      "type": "absent",
+      "patterns": [
+        "Hope this helps",
+        "Let me know if you have",
+        "faster, safer, and more maintainable",
+        "ensuring a seamless",
+        "going forward"
+      ]
+    }
+  ]
+}

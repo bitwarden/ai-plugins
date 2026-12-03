@@ -42,6 +42,7 @@
     "CQL",
     "createmeta",
     "customfield",
+    "cutover",
     "cvss",
     "Dashlane",
     "dast",
@@ -86,6 +87,7 @@
     "grype",
     "hackerone",
     "hardBreak",
+    "heldout",
     "hidepid",
     "HMAC",
     "hono",
@@ -100,6 +102,7 @@
     "Jira",
     "JQL",
     "kdbx",
+    "keepends",
     "keyserver",
     "lastpass",
     "lockdown",
@@ -136,6 +139,7 @@
     "oneline",
     "openxmlformats",
     "otlp",
+    "overclaim",
     "owasp",
     "Passwordless",
     "pathspec",
@@ -143,6 +147,7 @@
     "pipefail",
     "PKCE",
     "pname",
+    "postgrade",
     "pushback",
     "pyproject",
     "pytest",
@@ -159,6 +164,7 @@
     "rollout",
     "rollouts",
     "rustdoc",
+    "sandboxed",
     "sarif",
     "sast",
     "sbom",
@@ -210,6 +216,7 @@
     "ungroup",
     "unpadded",
     "unparseable",
+    "unpushed",
     "unrequested",
     "unresponded",
     "unreviewed",
@@ -247,6 +254,13 @@
     "**/node_modules/**",
     "**/pnpm-lock.yaml",
     "plugins/bitwarden-code-review/skills/performing-multi-agent-code-review/evals/catch-rate-baseline.json",
+    "plugins/bitwarden-writing-tools/evals/linting-ai-prose/06-pasted-text/case.yaml",
     "/project-words.txt"
+  ],
+  "overrides": [
+    {
+      "filename": ["plugins/bitwarden-writing-tools/**"],
+      "words": ["tion"]
+    }
   ]
 }
