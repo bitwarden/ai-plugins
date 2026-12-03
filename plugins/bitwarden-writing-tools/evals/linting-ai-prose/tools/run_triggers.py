@@ -96,6 +96,8 @@ def main():
     parser.add_argument("--skill", default=None, help="skill name (default: the suite directory's name)")
     parser.add_argument("--out", default=None, help="write results JSON here")
     args = parser.parse_args()
+    if args.runs < 1:
+        parser.error("--runs must be at least 1")
 
     global SUITE, PLUGIN, SKILL, PLUGIN_NAME
     if args.suite:

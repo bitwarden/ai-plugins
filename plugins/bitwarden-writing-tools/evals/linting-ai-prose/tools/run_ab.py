@@ -320,11 +320,11 @@ def main():
         }, indent=2), encoding="utf-8")
         cases.append((idx, case, post_case, prompt))
 
-    jobs = [(idx, case, post_case, prompt, arm, plugin_dir, k)
-            for idx, case, post_case, prompt in cases for arm, plugin_dir in arms for k in range(1, opts.runs + 1)]
+    jobs = [(idx, case, post_case, arm, plugin_dir, k)
+            for idx, case, post_case, _ in cases for arm, plugin_dir in arms for k in range(1, opts.runs + 1)]
 
     def work(job):
-        idx, case, post_case, prompt, arm, plugin_dir, k = job
+        idx, case, post_case, arm, plugin_dir, k = job
         run_dir = run_dir_for(out_dir, idx, case, arm, k)
         run = run_agent(case, run_dir, plugin_dir, opts.regrade, opts.model)
         write_transcript(run, run_dir, prompt_for(case["name"], plugin_dir))
