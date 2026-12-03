@@ -36,11 +36,11 @@ Check claims against the text and the context. Edit only the text.
 
    The line is a fixed string, not a sentence to rephrase: `I edited <file>.` is a different reply. For pasted text, the reply is the rewritten text and nothing else.
 
-| Text under review                                                          | Read in `examples/`                                   |
-| -------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Prose: PR, ADR, README, runbook, CLAUDE.md, design doc, anything not below | `claims.md`, `voice.md`, `clarity.md`, `structure.md` |
-| Commit message                                                             | `code-and-commits.md`, `voice.md`, `claims.md`        |
-| Code comments and docstrings                                               | `code-and-commits.md`, `clarity.md`, `voice.md`       |
+| Text under review                                                          | Read in `examples/`                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Prose: PR, ADR, README, runbook, CLAUDE.md, design doc, anything not below | `claims.md`, `voice.md`, `clarity.md`, `structure.md`        |
+| Commit message                                                             | `code-and-commits.md`, `voice.md`, `claims.md`               |
+| Code comments and docstrings                                               | `code-and-commits.md`, `claims.md`, `clarity.md`, `voice.md` |
 
 ## Editing
 
