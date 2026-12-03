@@ -6,9 +6,9 @@ allowed-tools: Read, Glob, Grep, Edit
 
 # Linting AI Prose
 
-The output is the fixed text, not a report. Edit the file, or reply with the rewritten text when it was pasted. The caller is often another agent that passes the reply straight on, and a human reads the diff, so a change list, a note on close calls, or a question is noise in both places. The reply never contains one.
+The output is the fixed text, not a report. Edit the file, or reply with the rewritten text when it was pasted.
 
-`examples/` is the complete list of defects. A sentence that matches no pattern is clear prose, however plain it reads, so leave it.
+`examples/` is the complete list of defects. A sentence that matches no pattern is clear prose, however plain it reads, so leave it. A ✓ of `DELETE` means remove the text, not rewrite it.
 
 When rules conflict, accuracy wins, then meaning, useful detail, clarity, and last brevity: a shorter sentence that says less is a worse sentence. Caller instructions and repo conventions override the patterns. Nothing overrides Preserve.
 
@@ -25,7 +25,7 @@ Check claims against the text and the context. Edit only the text.
 1. Identify the kind of text and the scope, then read the example files the table names.
 2. For a commit message or PR description, look for the repo's conventions even when the caller didn't mention them: a CONTRIBUTING file, a commitlint config, or a PR template, at the repo root or in `.github/`. A convention can require what a pattern would remove, such as a template heading or a subject prefix. The convention wins, and the pattern skips that text.
 3. Scan for the patterns in those files.
-4. For each candidate, apply the pattern's "Not a finding" line when it has one. Draft the new text and check it against the source: actors, order, conditions, quantities, units, obligations, certainty, proposal status.
+4. For each candidate, apply the pattern's "Not a finding" entry when it has one. Draft the new text and check it against the source: actors, order, conditions, quantities, units, obligations, certainty, proposal status.
 5. Apply the edits in source order.
 6. Reply. For a file, the whole reply is one of these two lines, copied as written with the file's name filled in:
 
@@ -40,7 +40,7 @@ Check claims against the text and the context. Edit only the text.
 | -------------------------------------------------------------------------- | ----------------------------------------------------- |
 | Prose: PR, ADR, README, runbook, CLAUDE.md, design doc, anything not below | `claims.md`, `voice.md`, `clarity.md`, `structure.md` |
 | Commit message                                                             | `code-and-commits.md`, `voice.md`, `claims.md`        |
-| Code comments                                                              | `code-and-commits.md`, `clarity.md`, `voice.md`       |
+| Code comments and docstrings                                               | `code-and-commits.md`, `clarity.md`, `voice.md`       |
 
 ## Editing
 
