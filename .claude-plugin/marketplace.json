@@ -78,8 +78,8 @@
     {
       "name": "bitwarden-delivery-tools",
       "source": "./plugins/bitwarden-delivery-tools",
-      "version": "4.0.1",
-      "description": "Delivery lifecycle skills for Bitwarden initiatives — initiative funnel navigation, work transitions, architectural judgment, feature flags, commits, pull requests, preflight checks, and change labeling."
+      "version": "4.1.0",
+      "description": "Delivery lifecycle skills for Bitwarden initiatives — initiative funnel navigation, work transitions, architectural judgment, feature flags, commits, pull requests, security-disclosure checks for commit and PR wording, preflight checks, and change labeling."
     },
     {
       "name": "bitwarden-adr-tools",
@@ -108,8 +108,8 @@
     {
       "name": "bitwarden-testing-tools",
       "source": "./plugins/bitwarden-testing-tools",
-      "version": "1.5.1",
-      "description": "Testing tools for Bitwarden: test coverage and Testmo case review, test layer recommendations, manual test cases, requirement readiness, test plans, and QA manual regression runs, plus the bundled bitwarden-test-automation MCP server."
+      "version": "2.0.0",
+      "description": "Testing tools for Bitwarden: test coverage and Testmo case review, test layer recommendations, manual test cases, requirement readiness, test plans, and QA manual regression runs."
     },
     {
       "name": "bitwarden-doc-parity",
@@ -138,14 +138,26 @@
     {
       "name": "bitwarden-abacus-tools",
       "source": "./plugins/bitwarden-abacus-tools",
-      "version": "1.3.0",
-      "description": "Abacus profile for Bitwarden: which Bitwarden skills Abacus uses at each step: Jira issues when it plans, code review, commit message and pull request conventions when it lands."
+      "version": "1.5.0",
+      "description": "Abacus profile for Bitwarden: which Bitwarden skills Abacus uses at each step: Jira issues when it plans, risk assessment, code review, commit message and pull request conventions when it lands."
     },
     {
       "name": "bitwarden-testmo-tools",
       "source": "./plugins/bitwarden-testmo-tools",
       "version": "1.0.0",
       "description": "Testmo API access for Bitwarden — create test runs from reviewable filter specs, one or many per pass, with a dry-run, milestone linkage, and duplicate checks."
+    },
+    {
+      "name": "bitwarden-github-tools",
+      "source": "./plugins/bitwarden-github-tools",
+      "version": "0.1.0",
+      "description": "GitHub tools for Bitwarden: cross-repo code and feature discovery across the bitwarden organization"
+    },
+    {
+      "name": "bitwarden-beads-tools",
+      "source": "./plugins/bitwarden-beads-tools",
+      "version": "0.1.0",
+      "description": "Tools that complement the beads (bd) issue tracker in Claude Code, including a live pane and status line of the project's open, in-progress, and blocked beads."
     }
   ]
 }
