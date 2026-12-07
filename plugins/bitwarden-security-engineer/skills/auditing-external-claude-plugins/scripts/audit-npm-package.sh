@@ -54,4 +54,6 @@ if [ "$have_lock" -eq 0 ]; then
     || exit 0
 fi
 
-(cd "$work_dir" && npm audit --registry https://registry.npmjs.org --json > "$audit_json") || true
+# The redirect sits outside the subshell so a relative <audit-json> resolves
+# against the caller's directory, not <work-dir>.
+(cd "$work_dir" && npm audit --registry https://registry.npmjs.org --json) > "$audit_json" || true

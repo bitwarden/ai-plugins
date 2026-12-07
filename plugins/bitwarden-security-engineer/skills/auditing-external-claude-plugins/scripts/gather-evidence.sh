@@ -14,7 +14,7 @@ commit_sha=$2
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 # Use the git on PATH for every npm call below.
-npm_config_git=$(command -v git)
+npm_config_git=$(command -v git) || { echo "git not found on PATH" >&2; exit 1; }
 export npm_config_git
 
 case "$repo_url" in

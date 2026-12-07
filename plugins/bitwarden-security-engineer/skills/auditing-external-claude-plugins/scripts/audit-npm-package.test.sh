@@ -54,7 +54,7 @@ package_fixture() {
     mkdir -p "${pkg}"
     printf '{"name":"fixture","version":"1.0.0","dependencies":{"dep":"git+file://%s"}}\n' \
         "${DEP_REPO}" > "${pkg}/package.json"
-    printf 'git=./marker.sh\n' > "${pkg}/.npmrc"
+    printf 'git=%s/marker.sh\n' "${pkg}" > "${pkg}/.npmrc"
     printf '#!/bin/sh\necho ran >> "%s"\nexec git "$@"\n' "${WORK_DIR}/$1/MARKER" \
         > "${pkg}/marker.sh"
     chmod +x "${pkg}/marker.sh"
