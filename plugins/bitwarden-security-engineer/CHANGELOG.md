@@ -5,6 +5,17 @@ All notable changes to the `bitwarden-security-engineer` plugin will be document
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - 2026-12-07
+
+### Changed
+
+- `auditing-external-claude-plugins`: `gather-evidence.sh` runs `npm install` and `npm audit` through a new `audit-npm-package.sh` helper, from a separate working directory that holds only the package's dependency manifests (PM-46152)
+
+### Added
+
+- `auditing-external-claude-plugins`: the evidence inventory lists any `.npmrc` files in the published package, and the skill reports them as findings
+- `audit-npm-package.test.sh` regression tests for the new helper
+
 ## [2.1.0] - 2026-09-08
 
 ### Changed
