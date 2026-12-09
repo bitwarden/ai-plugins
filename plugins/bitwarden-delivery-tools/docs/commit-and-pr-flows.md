@@ -242,7 +242,7 @@ graph TD
     confirm{Submit the stack?}
     edit[Edit a layer, or re-ask<br/>the label for all layers]
     cancel[Stop, nothing pushed]
-    submit[Create each PR with its own base,<br/>then gh stack link]
+    submit[Create each PR with its own base,<br/>gh stack link, then add the label]
     feedback[Feedback on a lower layer:<br/>fix there, restack above]
     merge[gh stack merge, bottom to top]
 

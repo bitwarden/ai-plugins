@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`stacking-pull-requests` skill** — Bitwarden's per-PR conventions across a chain of dependent pull requests, with `gh stack` mechanics delegated to GitHub's `gh-stack` extension and skill.
 - `stacking-pull-requests` trigger eval and baseline.
+- `stacking-pull-requests` adds the AI review label only after every layer's PR exists and is linked, so `bitwarden-code-review` can confirm lower layers.
 - `perform-preflight`: a Stacked Branches section for the current layer, with its reasoning in `references/stacked-branches.md`.
 
 ### Changed

@@ -41,15 +41,24 @@ gh stack push
 # and interpolating it into a double-quoted shell argument would let backticks or $(…) run.
 # The title takes the same text through a different route, since gh has no --title-file.
 # <stack base> is the branch layer 1 was cut from — trunk, or rc/hotfix-rc/a release branch.
-gh pr create --draft --base "<stack base>" --head "<layer-1>" --title "$(cat "<BODY_DIR>/pr-title-1.md")" --body-file "<BODY_DIR>/pr-body-1.md" --label "ai-review"
-gh pr create --draft --base "<layer-1>"    --head "<layer-2>" --title "$(cat "<BODY_DIR>/pr-title-2.md")" --body-file "<BODY_DIR>/pr-body-2.md" --label "ai-review"
+gh pr create --draft --base "<stack base>" --head "<layer-1>" --title "$(cat "<BODY_DIR>/pr-title-1.md")" --body-file "<BODY_DIR>/pr-body-1.md"
+gh pr create --draft --base "<layer-1>"    --head "<layer-2>" --title "$(cat "<BODY_DIR>/pr-title-2.md")" --body-file "<BODY_DIR>/pr-body-2.md"
 
 # Join them into a stack on GitHub, in stack order, bottom to top.
 # --base is required, not optional: without it `gh stack link` falls back to the repository
 # default branch and rewrites the bottom PR's base to match, silently retargeting a stack
 # rooted on rc, hotfix-rc, or a release branch after the user already confirmed the preview.
 gh stack link --base "<stack base>" "<pr-1>" "<pr-2>"
+
+# Label last, once every layer's PR exists and is linked.
+gh pr edit "<pr-1>" --add-label "ai-review"
+gh pr edit "<pr-2>" --add-label "ai-review"
 ```
+
+The label goes on after the chain exists, not at create time. The AI review label starts an
+automated review, and `bitwarden-code-review` confirms a layer only by finding the open PR
+above it. Labelled at creation, layer 1 is reviewed before layer 2's PR exists, and its
+symbols with no caller yet are flagged as dead code.
 
 Delete `<BODY_DIR>` only once every layer has a pull request — `rm -rf "<BODY_DIR>"` as its own step, after you have confirmed that. On a partial failure the recovery below re-runs `gh pr create` for the layers that did not land, and those still need their body files; the bodies carry each layer's deferred CRITICAL and IMPORTANT findings.
 
@@ -93,8 +102,8 @@ rules exist to prevent. If Path A is blocked on a security fix, stop and report 
 ## Either way
 
 - Create as **draft** unless the user explicitly asked for ready-for-review.
-- Use the label the user chose for the stack on every layer, and omit `--label` entirely when
-  they chose "No label". The `ai-review` shown above is an example, not a default.
+- Use the label the user chose for the stack on every layer, and skip the labelling step entirely
+  when they chose "No label". The `ai-review` shown above is an example, not a default.
 - Repeat the Jira ticket key on every layer; choose the type keyword per layer.
 - After submitting, post the full list of PR URLs in stack order, bottom to top.
 - `gh stack submit` and `gh stack link` update an existing stack rather than duplicating it. On
