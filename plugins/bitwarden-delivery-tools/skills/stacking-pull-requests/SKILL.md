@@ -106,11 +106,11 @@ AI review:      <ai-review / ai-review-vnext / No label>
 Security fix:   <No, or: Yes (<signal>)  →  wording rules applied to every title, body, and the commits about to be pushed>
 
   1. <branch>   base: <stack base>  <full title>   → t:<label>
-       preflight: <pass | Stacked Branches skipped: reason>   review: <Standard | Substantial | Skipped (user request)>   deferred: <N>
+       preflight: <pass | Stacked Branches skipped: reason | rebase unverified: reason>   review: <Standard | Substantial | Skipped (user request)>   deferred: <N>
   2. <branch>   base: <layer 1>     <full title>   → t:<label>
-       preflight: <pass | Stacked Branches skipped: reason>   review: <Standard | Substantial | Skipped (user request)>   deferred: <N>
+       preflight: <pass | Stacked Branches skipped: reason | rebase unverified: reason>   review: <Standard | Substantial | Skipped (user request)>   deferred: <N>
   3. <branch>   base: <layer 2>     <full title>   → t:<label>
-       preflight: <pass | Stacked Branches skipped: reason>   review: <Standard | Substantial | Skipped (user request)>   deferred: <N>
+       preflight: <pass | Stacked Branches skipped: reason | rebase unverified: reason>   review: <Standard | Substantial | Skipped (user request)>   deferred: <N>
 
 Commits (not yet on origin; commits already pushed are out of scope):
 <one line per commit about to be pushed, across every layer: hash and subject, then its body>

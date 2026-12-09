@@ -42,10 +42,10 @@ When the extension is present but the section is skipped, say so in one line wit
 **Do not take the commit stop when any of these holds:** the pass is gate-only with no commit; this is the topmost layer; or the invocation explicitly states it is `stacking-pull-requests` Step 2 or Step 5.
 
 - [ ] This layer passes the Tests and Code Quality checks above with only the layers below it present
-- [ ] This layer is rebased on its parent — `git merge-base --is-ancestor "<parent-branch>" HEAD` exits 0
+- [ ] This layer is rebased on its parent — `git merge-base --is-ancestor "<parent-branch>" HEAD` exits 0; exit 1 means not rebased, and any other status means the ref did not resolve, so report the checkbox unverifiable rather than failed
 - [ ] This layer references no code that lands in a layer above it (checked by inspection; report it that way)
 
-`<parent-branch>` comes from the payload entry below this one, or from a caller assertion. **Validate it against `^[A-Za-z0-9][A-Za-z0-9._/-]*$` and quote it before composing the command, whichever source it came from**, and report the checkbox unverifiable if it fails. On the bottom layer, report the checkbox unverified rather than substituting the stack base.
+`<parent-branch>` comes from the payload entry below this one, or from a caller assertion. **Validate it against `^[A-Za-z0-9][A-Za-z0-9._/-]*$` and quote it before composing the command, whichever source it came from**, and report the checkbox unverifiable if it fails. On the bottom layer, report the checkbox unverified rather than substituting the stack base. Report an unverified or unverifiable checkbox in its own line, as the reference shows, never as a pass.
 
 The reference carries the reasoning behind each rule here and both branches for a failed rebase checkbox. `Skill(stacking-pull-requests)` owns walking the rest of the stack and whether the `gh-stack` tooling is available at all.
 

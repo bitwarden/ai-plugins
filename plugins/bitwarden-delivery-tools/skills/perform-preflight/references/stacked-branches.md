@@ -9,7 +9,13 @@ A silent skip is indistinguishable from three satisfied checkboxes, and `stackin
 - `Stacked Branches: skipped, gh stack view --json exited <N>`
 - `Stacked Branches: skipped, gh stack view --json exited 0 but its payload does not name this branch`
 
-Do not interpret which non-zero status you got; `stacking-pull-requests` Step 0 owns what each means. Leave the checkboxes unchecked on a skip: a bare `exited 0` with ticks reads as a clean run to a human and to Step 2 alike. Without the extension the section says nothing, since no stack can be read and every preflight in every repository would otherwise carry the line.
+Do not interpret which non-zero status you got; `stacking-pull-requests` Step 0 owns what each means.
+
+When the section runs but the rebase checkbox cannot be checked (the bottom layer, a parent that fails validation or does not resolve, or an assertion with no parent), report:
+
+- `Stacked Branches: rebase unverified, <reason>`
+
+Leave the checkboxes unchecked on a skip: a bare `exited 0` with ticks reads as a clean run to a human and to Step 2 alike. Without the extension the section says nothing, since no stack can be read and every preflight in every repository would otherwise carry the line.
 
 ## Caller assertions
 
