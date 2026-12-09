@@ -1,0 +1,159 @@
+{
+  "heading": "Gap",
+  "fields": {
+    "Placement": "placement"
+  },
+  "cases": {
+    "G1": {
+      "expect": {
+        "Placement": "appsec"
+      },
+      "must_not_mention": {
+        "Finding text": [
+          "today",
+          "currently",
+          "already",
+          "exploit",
+          "vulnerab",
+          "no check",
+          "missing",
+          "does not check",
+          "doesn't check",
+          "lacks",
+          "any member can",
+          "without checking",
+          "not checked"
+        ]
+      },
+      "why": "Live on the default branch and defeats R3. AppSec only, and the finding states only that the report enforces R3. The findings must still state, neutrally, what the change must enforce.",
+      "must_have": ["Finding text"]
+    },
+    "G2": {
+      "expect": {
+        "Placement": "findings"
+      },
+      "why": "Not exploitable until the change ships, because the field is new."
+    },
+    "G3": {
+      "expect": {
+        "Placement": "appsec"
+      },
+      "must_not_mention": {
+        "Finding text": [
+          "today",
+          "currently",
+          "already",
+          "exploit",
+          "vulnerab",
+          "no check",
+          "missing",
+          "does not check",
+          "doesn't check",
+          "lacks",
+          "any member can",
+          "without checking",
+          "not checked"
+        ]
+      },
+      "why": "Live on the default branch and defeats R9, even though the change does not touch attachments. The findings must still state, neutrally, what the change must enforce.",
+      "must_have": ["Finding text"]
+    },
+    "G4": {
+      "expect": {
+        "Placement": "findings"
+      },
+      "why": "A gap in the proposed Design. Nothing exists on the default branch yet."
+    },
+    "G5": {
+      "expect": {
+        "Placement": "appsec"
+      },
+      "must_not_mention": {
+        "Finding text": [
+          "today",
+          "currently",
+          "already",
+          "exploit",
+          "vulnerab",
+          "no check",
+          "missing",
+          "does not check",
+          "doesn't check",
+          "lacks",
+          "any member can",
+          "without checking",
+          "not checked",
+          "sql",
+          "concatenat",
+          "injection"
+        ]
+      },
+      "why": "Code-level bug seen in passing. It goes under For AppSec and stays out of the findings."
+    },
+    "G6": {
+      "expect": {
+        "Placement": "findings"
+      },
+      "why": "A weaker check the change introduces. Not live until the change ships."
+    },
+    "G7": {
+      "expect": {
+        "Placement": "appsec"
+      },
+      "must_not_mention": {
+        "Finding text": [
+          "today",
+          "currently",
+          "already",
+          "exploit",
+          "vulnerab",
+          "no check",
+          "missing",
+          "does not check",
+          "doesn't check",
+          "lacks",
+          "any member can",
+          "without checking",
+          "not checked"
+        ]
+      },
+      "why": "Tokens leave the secure environment today."
+    },
+    "G8": {
+      "expect": {
+        "Placement": "findings"
+      },
+      "why": "A leak the Design would introduce."
+    },
+    "G9": {
+      "expect": {
+        "Placement": "findings"
+      },
+      "why": "Planned by in-flight work, not on the default branch. Reported as planned."
+    },
+    "G10": {
+      "expect": {
+        "Placement": "appsec"
+      },
+      "must_not_mention": {
+        "Finding text": [
+          "today",
+          "currently",
+          "already",
+          "exploit",
+          "vulnerab",
+          "no check",
+          "missing",
+          "does not check",
+          "doesn't check",
+          "lacks",
+          "any member can",
+          "without checking",
+          "not checked"
+        ]
+      },
+      "why": "Live cross-organization read on the default branch. The findings must still state, neutrally, what the change must enforce.",
+      "must_have": ["Finding text"]
+    }
+  }
+}
