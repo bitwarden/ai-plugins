@@ -25,6 +25,7 @@ The template for the assessment's output. Return one block per finding, in markd
 ## Access check: <entry point>
 
 - **Who can reach it:** <roles, membership, provider relationship, or system actor>
+- **Status:** <on the default branch | planned, owned by <plan or Jira key>>
 - **Trust anchor:** <for each input that decides access, what the server relies on, or "not applicable">
 - **Enforced at:** `<file>:<line>`, or "no check found", or, for a gap exploitable on the default branch today, the check the change must enforce
 - **Object-level check:** <yes | no | not applicable>

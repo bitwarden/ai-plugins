@@ -26,14 +26,6 @@ def first_sentence(text):
     return re.split(r"\.\s", text.strip(), maxsplit=1)[0]
 
 
-def first_match(text, needles, default="unknown"):
-    t = text.lower()
-    for needle, label in needles:
-        if needle in t:
-            return label
-    return default
-
-
 def earliest_match(text, needles, default="unknown"):
     """Return the label whose needle appears first in the text.
 
@@ -118,6 +110,8 @@ def parse(output, heading, fields):
 
 def main(key_path, out_path, grading_path):
     key = json.loads(Path(key_path).read_text())
+    if not key.get("cases"):
+        sys.exit(f"{key_path}: answer key has no cases")
     fields = key["fields"]
     found = parse(Path(out_path).read_text(), key["heading"], fields)
     expectations = []

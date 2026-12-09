@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The agent routes plan and design security assessments to the new skill, and routes design review of existing architecture to `reviewing-security-architecture`
-- `threat-modeling` Phase 1 points to the new skill for evidence on a proposed change
+- `threat-modeling` points to the new skill, in its description and in Phase 1, for evidence on a proposed change
 
 ## [2.1.1] - 2026-12-07
 
