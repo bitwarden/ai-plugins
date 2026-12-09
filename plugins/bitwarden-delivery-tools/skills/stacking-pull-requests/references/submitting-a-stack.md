@@ -86,6 +86,10 @@ and a `gh pr edit` that fails partway leaves the stack inconsistent.
 Use this path only when Path A is blocked, and verify every layer's title and labels
 afterwards rather than assuming the edits landed.
 
+**Never on a security fix.** On a `Yes` verdict the generated titles are public before the
+edits replace them and stay in the PR history afterwards, which is the disclosure the wording
+rules exist to prevent. If Path A is blocked on a security fix, stop and report why.
+
 ## Either way
 
 - Create as **draft** unless the user explicitly asked for ready-for-review.
@@ -98,8 +102,10 @@ afterwards rather than assuming the edits landed.
   by re-running only the layers whose `gh pr create` had not landed.
 - Branch names reach the shell too, and a branch name is legal git syntax while still being a
   shell payload: `main$(id)` is a valid branch name and `git check-ref-format --branch` accepts
-  it. Validate every branch name against `^[A-Za-z0-9_][A-Za-z0-9._/-]*$` before composing a command, and
+  it. Validate every branch name against `^[A-Za-z0-9][A-Za-z0-9._/-]*$` before composing a command, and
   quote it in the command as shown above. Refuse to submit a layer whose branch name fails.
+- PR and stack numbers reach the shell as well: check each against `^[0-9]+$` before composing
+  `gh stack link`, `gh pr edit`, or `gh pr ready` with it.
 - `gh` has no `--title-file`, so write each layer's title with the **Write tool** and pass it as
   `--title "$(cat <title-file>)"`, exactly as the body goes via `--body-file`. Command-substitution
   output is not re-parsed, so a `$(…)` or backtick surviving in the composed title reaches `gh` as

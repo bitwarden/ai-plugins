@@ -1,8 +1,8 @@
 # Installing the `gh-stack` Skill
 
-Step 0 of `stacking-pull-requests` requires a `SKILL.md` at `.claude/skills/gh-stack/` or
-`~/.claude/skills/gh-stack/`. This file is how it gets there. Ask the user before running any
-of it; if they decline, take Step 0's single-branch fallback.
+Step 0 of `stacking-pull-requests` requires a resolvable `gh-stack` skill. This file installs one
+at the project path, `.claude/skills/gh-stack/`. Ask the user before running any
+of it; if they decline, apply Step 0's fallback disposition.
 
 ## Why it is a separate install
 
@@ -24,8 +24,30 @@ the codes overlap enough that the status alone is not conclusive.
 | `9`  | The repository does not have stacked PRs enabled                         |
 
 Exit `9` is the one worth catching early. Left undetected it surfaces only at submit, after
-every layer has been planned, gated, titled, and previewed. Step 0 treats it as unavailable
-tooling and takes the single-branch fallback.
+every layer has been planned, gated, titled, and previewed. It says nothing about whether the
+branch is already a layer registered locally, so Step 0 asks before falling back.
+
+## Why Step 0 is shaped this way
+
+**The skill check never invokes the skill.** Invoking a missing skill is itself an error, inside
+a gate whose job is to fail cleanly into the fallback. A `Glob` hit only tells the user a restart
+is what's missing; the file being on disk does not make the skill loaded.
+
+**A layer cannot take the single-PR fallback.** `creating-pull-request` passes no `--base`, so a
+layer handed to it opens against the repository default branch carrying every lower layer's diff,
+and that workflow is forbidden to route back here. The install-succeeds case is where this bites:
+a user who already has a stack is the likeliest person to have the extension and an unloaded
+skill. `creating-pull-request` skips its own branch probe on the fallback entry, so this check is
+the only one.
+
+**Without the extension the branch cannot be read**, because `gh` rejects the subcommand outright,
+so a non-zero exit means unknown rather than not a layer. The user asked for a stack, so asking
+them is cheap here. The stop names the remedy rather than ending with nothing, since installing
+the extension is all it takes to answer the question next time.
+
+**Never half-attempt a stack.** Continuing into Step 1 on an unresolvable skill delegates
+`gh stack init`, navigation, rebasing, and the merge to something not loaded, after the user
+consented to an install and after the layers are planned.
 
 ## The procedure
 
@@ -51,7 +73,7 @@ WORK="$(mktemp -d)" && echo "$WORK" \
 Note the printed `<WORK>` path; every path below is written out in full from it.
 
 **A non-zero exit means the skill is not where it should be — copy nothing.** `rm -rf` the
-printed `<WORK>` path and take Step 0's single-branch fallback.
+printed `<WORK>` path and apply Step 0's fallback disposition.
 
 Note the SHA the clone reports and state it when you tell the user what was installed. There is
 no expected value to compare it against: this tracks the extension's default branch rather than
@@ -85,14 +107,14 @@ rm -rf "<skills-dir>/gh-stack" && mkdir -p "<skills-dir>" \
 Both leading commands matter. `mkdir -p` covers the first install, where the skills directory does not exist yet and `cp -R` fails on a missing parent rather than creating it. The `rm -rf` covers the re-install: `cp -R src dst` where `dst` already exists puts the source _inside_ it, so a second run would leave `gh-stack/gh-stack/` and the probe would still fail. Keep every path quoted — a checkout can contain spaces.
 
 The project path is version-controlled, so the copy is a commit candidate the moment it lands.
-Either add it to `.gitignore` or confirm it is absent from `git status` before the workflow's
+Either add it to `.git/info/exclude`, which is local and never committed, or confirm it is absent from `git status` before the workflow's
 next commit — otherwise the next `git add -A` lands an unreviewed external `SKILL.md` in a
 Bitwarden repository, where it then loads for everyone on that checkout.
 
-Use the bare directory name `gh-stack`: that is what Step 0 probes for.
+Use the bare directory name `gh-stack`: that is the skill name Step 0 looks for.
 
 The probe does not pass on the run that installs the skill. Claude Code discovers skills at
 session start, so the copy is on disk but not loaded, and `Skill(gh-stack)` stays unresolvable
 until Claude Code restarts. Step 0 treats a successful install as its own outcome for that
-reason: report it, ask for a restart, and take the single-branch fallback for the current run
+reason: report it, ask for a restart, and apply its fallback disposition for the current run
 rather than continuing into the stack path.

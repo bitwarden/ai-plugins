@@ -93,15 +93,17 @@ Preflight settles before the review because fixing a preflight failure can chang
 
 The security-fix decision comes before any title or body exists: `applying-pr-conventions` calls `applying-security-disclosure-policy` first, and its verdict decides how the strings are composed. On a security fix, the push publishes the branch's commits as well as the PR title, so the commits not yet on the remote are checked against the same wording rules before the preview. Commits already pushed are out of scope: this is a check before the push, and they're already public.
 
-Routing comes first. A chain of dependent pull requests belongs to `stacking-pull-requests`, and so does a branch that is already a layer even when the request never says so, because the submission below passes no `--base`. Two entries arrive from that skill already routed and are never handed back: the fallback it takes when the `gh-stack` tooling is unusable, which runs the whole workflow, and a single layer's review gate, which runs step 1b alone and returns.
+Routing comes first. A chain of dependent pull requests belongs to `stacking-pull-requests`, and so does a branch that is already a layer even when the request never says so, because the submission below passes no `--base`. Only the extension can read the branch, so without it the request proceeds as one pull request with no question asked. Two entries arrive from that skill already routed and are never handed back: the fallback it takes when the `gh-stack` tooling is unusable, which runs the whole workflow, and a single layer's review gate, which runs step 1b alone and returns.
 
 ```mermaid
 graph TD
     start[PR requested]
     routed{Entered from<br/>stacking-pull-requests?}
     gateOnly[Run the review gate only,<br/>return the result]
+    extProbe{gh-stack extension<br/>installed?}
     layerProbe{gh stack view --json:<br/>is this branch a layer?}
     handoff[Hand off to stacking-pull-requests]
+    askLayerPr{exit 9: ask the user,<br/>is this branch a layer?}
     preflightDone{Preflight passed?}
     runPreflight[Run perform-preflight]
     preflightFailed[Stop and report the failure]
@@ -132,9 +134,14 @@ graph TD
     start --> routed
     routed -->|"layer gate (1b only)"| gateOnly
     routed -->|"stack path unavailable"| preflightDone
-    routed -->|no, user-originated| layerProbe
+    routed -->|no, user-originated| extProbe
+    extProbe -->|no| preflightDone
+    extProbe -->|yes| layerProbe
     layerProbe -->|yes| handoff
     layerProbe -->|no| preflightDone
+    layerProbe -->|exit 9| askLayerPr
+    askLayerPr -->|yes or cannot say| handoff
+    askLayerPr -->|no| preflightDone
     preflightDone -->|yes| depth
     preflightDone -->|no| runPreflight
     runPreflight -->|passes| depth
@@ -212,16 +219,23 @@ graph TD
 
 ## Chaining dependent pull requests
 
-`stacking-pull-requests` is the other multi-pull-request shape. Where `force-multiplier` resolves the conventions once and locks them, a stack answers them per layer: the ticket key and the label carry across the chain, but the type keyword, the body, and the review gate are per layer, because each layer is its own pull request reviewed against its parent. Step 0 gates on tooling that is not installed by default, and every unusable outcome falls back rather than half-attempting a stack.
+`stacking-pull-requests` is the other multi-pull-request shape. Where `force-multiplier` resolves the conventions once and locks them, a stack answers them per layer: the ticket key and the label carry across the chain, but the type keyword, the body, and the review gate are per layer, because each layer is its own pull request reviewed against its parent. Step 0 gates on tooling that is not installed by default, and every unusable outcome falls back or stops rather than half-attempting a stack. The security verdict is settled once for the whole stack, like `force-multiplier` settles it at the pilot, and every layer is composed under it.
 
 ```mermaid
 graph TD
     start[Stack requested]
     tooling{Extension and gh-stack<br/>skill both usable?}
-    isLayer{Already a layer?}
+    extPresent{Extension present?}
+    isLayer{gh stack view --json:<br/>already a layer?}
+    askLayer{Ask the user:<br/>is this branch a layer?}
     stop[Report and stop:<br/>a layer cannot ship as one PR]
+    remedy[Stop: installing the extension<br/>lets the next attempt answer it]
     single[Hand off to creating-pull-request<br/>as a single PR]
+    enabled{Stacked PRs enabled<br/>in the repo? exit 9 = no}
     plan[Plan the layers]
+    disclosure{applying-security-disclosure-policy,<br/>once for the stack}
+    policyStop[Stop the whole stack,<br/>nothing composed or pushed]
+    secureCheck[On Yes: VULN-* branch names<br/>and commits not yet pushed checked]
     gate[Per layer, bottom to top:<br/>perform-preflight, then<br/>creating-pull-request step 1b]
     conventions[Per layer:<br/>applying-pr-conventions<br/>with that layer's gate record]
     preview[One preview covering every layer]
@@ -233,13 +247,23 @@ graph TD
     merge[gh stack merge, bottom to top]
 
     start --> tooling
-    tooling -->|no| isLayer
+    tooling -->|no| extPresent
+    extPresent -->|yes| isLayer
+    extPresent -->|no| askLayer
     isLayer -->|yes| stop
     isLayer -->|no| single
-    tooling -->|yes| plan
+    isLayer -->|exit 9| askLayer
+    askLayer -->|no| single
+    askLayer -->|yes or cannot say| remedy
+    tooling -->|yes| enabled
+    enabled -->|no| askLayer
+    enabled -->|yes| plan
     plan --> gate
-    gate --> conventions
-    conventions --> preview
+    gate --> disclosure
+    disclosure -->|Stop| policyStop
+    disclosure -->|No or Yes| conventions
+    conventions --> secureCheck
+    secureCheck --> preview
     preview --> confirm
     confirm -->|Submit| submit
     confirm -->|Edit| edit

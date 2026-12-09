@@ -9,8 +9,8 @@ The upstream `skill-creator` harness measures triggering by registering a tempor
 ## Files
 
 - `trigger-eval.json` — 20-query test set: 10 should-trigger phrasings covering layer planning, submission, lower-layer feedback, and merging the chain, and 10 should-not-trigger near-misses routed at `creating-pull-request` (single-branch PR work), `force-multiplier` (one change across many repos), `committing-changes`, `perform-preflight`, and plain git questions.
-- `run_real_eval.py` — runner. Spawns parallel `claude -p` subprocesses, parses streamed tool-use events, computes per-query trigger rates. A copy of `../../filing-breakdown-tasks/evals/run_real_eval.py` with `TARGET_SKILL_TOKEN` set to this skill.
-- `baseline.json` — **not yet recorded.** The skill ships in the same change as this eval, so there is no prior run to diff against. The runner takes `--plugin-dir`, so a baseline can be recorded from the working tree rather than waiting for the release; commit it alongside.
+- `run_real_eval.py` — runner. Spawns parallel `claude -p` subprocesses, parses streamed tool-use events, computes per-query trigger rates. A copy of `../../creating-pull-request/evals/run_real_eval.py` with `TARGET_SKILL_TOKEN` set to this skill.
+- `baseline.json` — last known-good run, recorded under exactly the setup below: 7/10 should-trigger, 10/10 should-not-trigger.
 
 ## Running
 
@@ -36,6 +36,8 @@ done
 ```
 
 Each layer branches off the one below it, which is what makes the chain real. Given a single branch, the model reports there is nothing to stack and every should-trigger query scores zero.
+
+**Three planning queries score 0/3 in this fixture**, and `baseline.json` records them that way: `split it into dependent PRs, models at the bottom…`, `put the API change under the UI change…`, and `break this into reviewable layers…`. Each describes one oversized branch, and on a repository that is already a chain the model reports the mismatch instead of invoking any skill. Leaving an oversized branch checked out instead costs the chain queries more than it recovers, so this fixture serves the chain shape and the baseline still catches a regression on the other seven.
 
 ```bash
 python3 <evals>/run_real_eval.py \
