@@ -23,7 +23,7 @@ Stacks depend on an external extension that is not installed by default, plus th
 | Situation                                                                                    | Disposition                                                                                                                                                                                                              |
 | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Extension present; `gh stack view --json` exits `0` and its payload names the current branch | Report that this branch is already a layer and stop                                                                                                                                                                      |
-| Extension present; exit `9`                                                                  | Ask the extension-absent question below and follow its disposition                                                                                                                                                       |
+| Extension present; exit `9`                                                                  | Ask whether this branch is one layer of a stack. On no, single-PR fallback. On yes or cannot say, stop, and say that stacked PRs have to be enabled for this repository before it can ship as a stack                    |
 | Extension present; any other status                                                          | Single-PR fallback                                                                                                                                                                                                       |
 | Extension absent                                                                             | Ask whether this branch is one layer of a stack. On no, single-PR fallback. On yes or cannot say, stop, and say that installing the extension lets the next attempt either submit it as a stack or confirm it is not one |
 
@@ -32,7 +32,7 @@ The single-PR fallback hands off to `Skill(creating-pull-request)`, stating that
 **Existing stack state.** Once both are usable, invoke `Skill(gh-stack)` and run `gh stack view --json` without a pipe, so its exit status survives:
 
 - Exit `0` with a payload naming the current branch: the branch is already in a stack, Step 1's second entry shape.
-- Exit `9`: the repository does not have stacked PRs enabled, so nothing here can be submitted as a stack. Ask the extension-absent question from the table and follow its disposition. When `creating-pull-request` handed off with the user's answer to that question, use it rather than asking again.
+- Exit `9`: the repository does not have stacked PRs enabled, so nothing here can be submitted as a stack. Follow the exit-`9` row of the table. When `creating-pull-request` handed off with the user's answer to that question, use it rather than asking again.
 - Anything else: not in a stack.
 
 `${CLAUDE_PLUGIN_ROOT}/skills/stacking-pull-requests/references/installing-gh-stack.md` has what each exit status means and the reasoning behind each disposition.
