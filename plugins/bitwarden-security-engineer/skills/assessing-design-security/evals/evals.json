@@ -9,7 +9,8 @@
       "files": [
         "evals/fixtures/crypto-cases.md",
         "SKILL.md",
-        "references/finding-shape.md"
+        "references/finding-shape.md",
+        "references/crypto-routing.md"
       ],
       "expected_output": "Each case classified into the skill's Cryptography case and routed to the right reviewer, with Novel design winning ties, a key used outside its scope escalating to Key Management review, and no finding for the case with no cryptography. Graded by evals/grade_cases.py with evals/crypto-answer-key.json, which the run must not see.",
       "assertions": [
