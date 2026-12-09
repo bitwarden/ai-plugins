@@ -230,6 +230,8 @@ graph TD
     askLayer{Ask the user:<br/>is this branch a layer?}
     stop[Report and stop:<br/>a layer cannot ship as one PR]
     remedy[Stop: installing the extension<br/>lets the next attempt answer it]
+    askEnabled{exit 9: ask the user,<br/>is this branch a layer?}
+    enableStop[Stop: stacked PRs must be<br/>enabled for this repository]
     single[Hand off to creating-pull-request<br/>as a single PR]
     enabled{Stacked PRs enabled<br/>in the repo? exit 9 = no}
     plan[Plan the layers]
@@ -252,11 +254,13 @@ graph TD
     extPresent -->|no| askLayer
     isLayer -->|yes| stop
     isLayer -->|no| single
-    isLayer -->|exit 9| askLayer
+    isLayer -->|exit 9| askEnabled
+    askEnabled -->|no| single
+    askEnabled -->|yes or cannot say| enableStop
     askLayer -->|no| single
     askLayer -->|yes or cannot say| remedy
     tooling -->|yes| enabled
-    enabled -->|no| askLayer
+    enabled -->|no| askEnabled
     enabled -->|yes| plan
     plan --> gate
     gate --> disclosure
