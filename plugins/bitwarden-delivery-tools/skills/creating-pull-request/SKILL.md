@@ -22,7 +22,7 @@ Follow these steps in order. Each one produces information the next step needs, 
 
 Two reasons this probe sits here rather than next to the submission. Step 4 passes no `--base`, so a layer submitted from this workflow opens against the repository default branch, carrying every lower layer's diff and landing outside the `gh stack` submission sequence that skill later tries to run. And a probe placed any later spends the whole gate first: preflight, a review scoped to every layer below, composed conventions, and a submission preview the user confirms — only to hand off and have the stack path re-gate all of it.
 
-**Skip the probe on the two entries above.** Both arrive already routed, and a handoff from here is the loop this question exists to prevent. The fallback entry is the one that bites: `stacking-pull-requests` Step 0 reaches this workflow precisely when the `gh-stack` skill is unresolvable, which does not stop `gh stack view --json` from exiting `0` on a branch that really is a layer. Probing there would hand back to a Step 0 that falls through to here again.
+**Skip the probe on the two entries above.** Both arrive already routed, and a handoff from here is the loop this question exists to prevent. The fallback entry is the one that bites: `stacking-pull-requests` Step 0 takes it after the user answered "no" to an exit `9`, and probing here would get `9` again and put the same question to a user who just answered it.
 
 ### Step 1 — Confirm preflight, then run the code-review gate
 

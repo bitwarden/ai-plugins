@@ -18,7 +18,7 @@ Stacks depend on an external extension that is not installed by default, plus th
 
 **Continue only when both are usable in this run.** A skill installed during this run is not: it stays unresolvable until Claude Code restarts. If either is missing, name which one and its remedy, and ask whether to install it.
 
-**When either stays unusable** — the user declines, an install fails, or the skill was installed but is not yet loaded — this run cannot stack. Decide whether the branch can ship as one pull request:
+**When either stays unusable** — the user declines, an install fails, or the skill was installed but is not yet loaded — this run cannot stack. Decide whether the branch can ship as one pull request with the table below; its exit-`9` row also applies once both are usable:
 
 | Situation                                                                                    | Disposition                                                                                                                                                                                                                                                                                |
 | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -142,7 +142,7 @@ Never patch a lower layer's problem at the top of the stack. It leaves the lower
 
 Step 4's confirmation authorized submission, not merging. Both actions here span every layer, so confirm again with `AskUserQuestion` before either, showing each PR number, its current draft state, and the merge method. Marking a draft ready notifies reviewers and triggers label automation, and is reversible with `gh pr ready --undo`; the merge lands the whole chain into trunk and is not. Pass the confirmed method explicitly on the merge — a bare `gh stack merge` reuses whichever method was last used, which is not necessarily the one just agreed.
 
-Layers are normally created as drafts, and `gh stack merge` refuses a draft. Take the stack out of draft first: check each layer's state and run `gh pr ready <pr>` bottom to top on any still in draft. Skipping this stalls the whole chain, since the merge is all-or-nothing.
+Layers are normally created as drafts, and `gh stack merge` refuses a draft. Take the stack out of draft first: check each layer's state and run `gh pr ready <pr>` bottom to top on any still in draft. Check every PR and stack number read back from `gh stack view` against `^[0-9]+$` before composing `gh pr ready` or `gh stack merge` with it. Skipping this stalls the whole chain, since the merge is all-or-nothing.
 
 `gh pr merge` does not work on a stacked PR; `gh stack merge` lands the chain bottom-to-top, all or nothing. It checks only that each PR is open and not a draft, so GitHub still enforces Bitwarden's required checks when the merge runs, and a base branch with a merge queue takes the stack into the queue. `Skill(gh-stack)` has the flags.
 

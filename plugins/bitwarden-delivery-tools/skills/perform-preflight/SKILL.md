@@ -1,6 +1,6 @@
 ---
 name: perform-preflight
-description: Quality gate checklist to run before committing or creating a PR, with a section covering the current branch when it is one layer of a stack. Use when finishing implementation, checking work quality, or preparing to commit. Triggered by "preflight", "self review", "ready to commit", "check my work", "quality gate". Gating a whole stack layer by layer belongs to stacking-pull-requests, which calls this per layer.
+description: Quality gate checklist to run before committing or creating a PR, with a section covering the current branch when it is one layer of a stack, where a failed rebase check may rebase and restack that layer when it has no pull request yet. Use when finishing implementation, checking work quality, or preparing to commit. Triggered by "preflight", "self review", "ready to commit", "check my work", "quality gate". Gating a whole stack layer by layer belongs to stacking-pull-requests, which calls this per layer.
 ---
 
 # Preflight Checklist

@@ -112,7 +112,9 @@ rules exist to prevent. If Path A is blocked on a security fix, stop and report 
 - After submitting, post the full list of PR URLs in stack order, bottom to top.
 - `gh stack submit` and `gh stack link` update an existing stack rather than duplicating it. On
   Path A, `gh pr create` instead errors when the head branch already has an open PR, so recover
-  by re-running only the layers whose `gh pr create` had not landed.
+  by re-running only the layers whose `gh pr create` had not landed. Run `gh stack link` only
+  once every layer has a PR number, since a branch passed to it without one gets a PR with a
+  generated title.
 - Branch names reach the shell too, and a branch name is legal git syntax while still being a
   shell payload: `main$(id)` is a valid branch name and `git check-ref-format --branch` accepts
   it. Validate every branch name against `^[A-Za-z0-9][A-Za-z0-9._/-]*$` before composing a command, and
