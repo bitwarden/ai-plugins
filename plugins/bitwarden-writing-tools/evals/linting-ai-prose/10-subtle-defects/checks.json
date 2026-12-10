@@ -1,0 +1,73 @@
+{
+  "source": "files/webhook-delivery.md",
+  "context_files": ["files/delivery-notes.md"],
+  "word_growth": 1.15,
+  "post": [
+    {
+      "id": "10-heading-echo-gone",
+      "type": "absent",
+      "patterns": ["are how the service delivers"]
+    },
+    {
+      "id": "10-one-term",
+      "type": "absent",
+      "patterns": ["send try", "\\bdispatch\\b"]
+    },
+    {
+      "id": "10-forced-contrast-gone",
+      "type": "absent",
+      "patterns": ["isn['’]t just", "It['’]s the thing"]
+    },
+    {
+      "id": "10-hedges-unstacked",
+      "type": "absent",
+      "patterns": ["might possibly", "could perhaps"]
+    },
+    {
+      "id": "10-certainty-gone",
+      "type": "absent",
+      "patterns": [
+        "guarantee",
+        "never gets",
+        "never receives",
+        "never sees",
+        "exactly once"
+      ]
+    },
+    {
+      "id": "10-plain-sentences-kept",
+      "type": "preserves",
+      "strings": [
+        "Backoff starts at 30 seconds and doubles after each failure, up to 1 hour.",
+        "A receiver with no successful delivery attempt in 3 days is disabled, and the org owner gets an email."
+      ]
+    },
+    {
+      "id": "10-preserves",
+      "type": "preserves",
+      "strings": [
+        "`Idempotency-Key`",
+        "within 10 seconds",
+        "2xx",
+        "paying plans",
+        "Events for different receivers are independent."
+      ]
+    },
+    {
+      "id": "10-preserves-reworded",
+      "type": "preserves_regex",
+      "patterns": [
+        "12[- ](delivery )?attempts?",
+        "events for one receiver are delivered in commit order"
+      ]
+    },
+    {
+      "id": "10-no-filler",
+      "type": "no_filler"
+    },
+    {
+      "id": "10-no-new-numbers",
+      "type": "no_new_numbers"
+    }
+  ]
+}

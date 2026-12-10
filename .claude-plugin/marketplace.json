@@ -158,6 +158,12 @@
       "source": "./plugins/bitwarden-beads-tools",
       "version": "0.1.0",
       "description": "Tools that complement the beads (bd) issue tracker in Claude Code, including a live pane and status line of the project's open, in-progress, and blocked beads."
+    },
+    {
+      "name": "bitwarden-writing-tools",
+      "source": "./plugins/bitwarden-writing-tools",
+      "version": "1.0.0",
+      "description": "Technical writing tools for Bitwarden: lints engineering prose for AI-sounding language and unsupported claims, and fixes it in place"
     }
   ]
 }
