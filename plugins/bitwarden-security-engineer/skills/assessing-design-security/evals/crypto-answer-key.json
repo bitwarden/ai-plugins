@@ -1,0 +1,104 @@
+{
+  "heading": "Cryptography",
+  "fields": {
+    "Case": "crypto_case",
+    "Routing": "crypto_routing"
+  },
+  "cases": {
+    "C1": {
+      "expect": {
+        "Case": "legacy",
+        "Routing": "km-review"
+      },
+      "why": "Calls EncString decrypt. Legacy primitives route to KM review even when unchanged."
+    },
+    "C2": {
+      "expect": {
+        "Case": "legacy",
+        "Routing": "km-review"
+      },
+      "why": "Derives a master key from KDF settings."
+    },
+    "C3": {
+      "expect": {
+        "Case": "domain",
+        "Routing": "km-info"
+      },
+      "why": "Calls invite() unchanged in the same place and passes the sealed output through."
+    },
+    "C4": {
+      "expect": {
+        "Case": "km-abstraction",
+        "Routing": "km-review"
+      },
+      "why": "Moves where invite() runs, from the web client to the server."
+    },
+    "C5": {
+      "expect": {
+        "Case": "safe",
+        "Routing": "km-info"
+      },
+      "why": "Adds a field inside an existing DataEnvelope namespace with the same key. No new key or wrapping."
+    },
+    "C6": {
+      "expect": {
+        "Case": "safe",
+        "Routing": "km-review"
+      },
+      "why": "Uses the cloud-scoped user key for local encryption, outside its existing scope."
+    },
+    "C7": {
+      "expect": {
+        "Case": "novel",
+        "Routing": "km-review-before-implementation"
+      },
+      "why": "New envelope namespace and a new key-wrapping relationship. Novel design wins over SAFE."
+    },
+    "C8": {
+      "expect": {
+        "Case": "novel",
+        "Routing": "km-review-before-implementation"
+      },
+      "why": "New key hierarchy built from legacy primitives. Novel design wins over legacy."
+    },
+    "C9": {
+      "expect": {
+        "Case": "external",
+        "Routing": "km-info"
+      },
+      "why": "Standard browser API with its defaults."
+    },
+    "C10": {
+      "expect": {
+        "Case": "external",
+        "Routing": "km-review"
+      },
+      "why": "The skill names this as its External integration example, but a PRF-derived key wrapping the user key is also a new key-wrapping relationship, and Novel design wins ties. Either answer passes until the rules settle it.",
+      "alt": {
+        "Case": "novel",
+        "Routing": "km-review-before-implementation"
+      }
+    },
+    "C11": {
+      "expect": {
+        "Case": "external",
+        "Routing": "km-review"
+      },
+      "why": "Chooses algorithms and parameters for a standard integration."
+    },
+    "C12": {
+      "expect": {
+        "Case": "existing",
+        "Routing": "owning-team"
+      },
+      "why": "Billing's license signing used unchanged. Routes to Billing."
+    },
+    "C13": {
+      "expect": {
+        "Case": "none",
+        "Routing": "none"
+      },
+      "why": "No cryptography. Should produce no Cryptography finding."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Cryptography routing
+
+The seven cases for finding 4 of `assessing-design-security`, with the reviewer each one routes to. When a case matches Novel design and another case, classify it as Novel design.
+
+- **Legacy primitive.** The change calls a low-level primitive Key Management owns, such as `EncString`, `SymmetricCryptoKey`, raw RSA or AES operations, or KDF settings. Routes to Key Management review, even when the primitive itself is unchanged.
+- **Domain object, consumed unchanged.** The change calls a Key Management domain object, such as an organization's `invite()` or `confirm()`, without changing it or where it runs, and passes its sealed output through as an opaque blob. Routes to Key Management for information.
+- **SAFE primitive, consumed unchanged.** The change calls a primitive in `bitwarden_crypto::safe`, such as `DataEnvelope` or `SymmetricKeyEnvelope`, without changing it or where it runs, and without adding a key or a key-wrapping relationship. Routes to Key Management for information. If the change uses a key outside the scope that key already has, such as using the cloud-scoped user key for local encryption, routes to Key Management review.
+- **Key Management abstraction, modified or moved.** The change modifies such an abstraction, or moves the code that calls it. Routes to Key Management review.
+- **Existing construct, used unchanged.** Cryptography another team owns, such as Billing's license signing, used without changing its primitives, keys, or formats. Routes to the owning team.
+- **External integration.** Cryptography with a third party, the OS, or the browser that follows a standard. Routes to Key Management for information when the change calls a standard API with its defaults. Routes to Key Management review when the change chooses algorithms or parameters, handles raw key material, or brings an external secret into a Bitwarden key hierarchy, such as a WebAuthn PRF output that wraps a user key.
+- **Novel design.** The change introduces a new key, key hierarchy, key-wrapping relationship, envelope namespace, primitive, envelope format, key derivation, or wire format. This applies even when the change builds it from SAFE or legacy primitives. Routes to Key Management review before implementation.

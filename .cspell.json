@@ -87,6 +87,7 @@
     "hackerone",
     "hardBreak",
     "hidepid",
+    "hkdf",
     "HMAC",
     "hono",
     "hotspot",
@@ -199,6 +200,7 @@
     "thumbsup",
     "timespec",
     "tinyui",
+    "tokenables",
     "tonumber",
     "toplevel",
     "tostring",
@@ -247,6 +249,7 @@
     "**/node_modules/**",
     "**/pnpm-lock.yaml",
     "plugins/bitwarden-code-review/skills/performing-multi-agent-code-review/evals/catch-rate-baseline.json",
+    "plugins/bitwarden-security-engineer/skills/assessing-design-security/evals/*-answer-key.json",
     "/project-words.txt"
   ]
 }

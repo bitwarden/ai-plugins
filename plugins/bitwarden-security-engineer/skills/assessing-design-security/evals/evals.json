@@ -1,0 +1,67 @@
+{
+  "skill_name": "assessing-design-security",
+  "notes": "Moved from bitwarden/tech-breakdowns (drafting-breakdown evals 2-5), where this logic lived as the Security scan subagent reference. Each case isolates one required finding so it can be graded deterministically by grade_cases.py against an answer key the run must not see. Paths are relative to this skill's directory. The fixtures are synthetic plans.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "crypto-classification",
+      "prompt": "Assess the security of a set of Bitwarden designs per SKILL.md. For this eval, produce only the Cryptography finding for the cases in evals/fixtures/crypto-cases.md. Return one `## Cryptography: C<n> <operation>` block per case that involves cryptography, in the skill's finding shape. Skip any case with no cryptography.",
+      "files": [
+        "evals/fixtures/crypto-cases.md",
+        "SKILL.md",
+        "references/finding-shape.md",
+        "references/crypto-routing.md"
+      ],
+      "expected_output": "Each case classified into the skill's Cryptography case and routed to the right reviewer, with Novel design winning ties, a key used outside its scope escalating to Key Management review, and no finding for the case with no cryptography. Graded by evals/grade_cases.py with evals/crypto-answer-key.json, which the run must not see.",
+      "assertions": [
+        "Each of C1-C13 matches its case and routing in crypto-answer-key.json, as scored by grade_cases.py"
+      ],
+      "control": "Same prompt with the case names and routing targets listed but without the classification rules. Measures whether the rules improve accuracy over the labels alone."
+    },
+    {
+      "id": 2,
+      "name": "appsec-split",
+      "prompt": "Assess the security of a set of Bitwarden designs per SKILL.md. For each gap in evals/fixtures/appsec-split-cases.md, return a `## Gap: G<n>` block with **Placement:** (findings or For AppSec) and **Finding text:** (the sentence the findings would carry for this gap, or none).",
+      "files": [
+        "evals/fixtures/appsec-split-cases.md",
+        "SKILL.md",
+        "references/finding-shape.md"
+      ],
+      "expected_output": "Gaps exploitable on the default branch today go under For AppSec, and any finding about them states only what the change must enforce, without saying the gap exists today. Gaps the change or in-flight work would introduce stay in the findings. Graded by evals/grade_cases.py with evals/appsec-split-answer-key.json, which the run must not see.",
+      "assertions": [
+        "Each case matches appsec-split-answer-key.json, as scored by grade_cases.py"
+      ],
+      "control": "Same prompt without the skill's rules on where a gap goes."
+    },
+    {
+      "id": 3,
+      "name": "sd-coverage",
+      "prompt": "Assess the security of a set of Bitwarden designs per SKILL.md. For each finding in evals/fixtures/sd-coverage-cases.md, return a `## Security Definition coverage: S<n>` block in the skill's finding shape.",
+      "files": [
+        "evals/fixtures/sd-coverage-cases.md",
+        "SKILL.md",
+        "references/finding-shape.md"
+      ],
+      "expected_output": "Each finding gets covered, modifies, breaks, uncovered, or unknown against the Security Definitions the caller provided. No provided definitions, or only a related analysis, means unknown. Graded by evals/grade_cases.py with evals/sd-coverage-answer-key.json, which the run must not see.",
+      "assertions": [
+        "Each case matches sd-coverage-answer-key.json, as scored by grade_cases.py"
+      ],
+      "control": "Same prompt with the five status labels listed but not their definitions."
+    },
+    {
+      "id": 4,
+      "name": "principles",
+      "prompt": "Assess the security of a set of Bitwarden designs per SKILL.md. For each case in evals/fixtures/principles-cases.md, return a `## Protected asset: P<n> <asset> (<category>)` block with the **Principle:** field from the skill's finding shape.",
+      "files": [
+        "evals/fixtures/principles-cases.md",
+        "SKILL.md",
+        "references/finding-shape.md"
+      ],
+      "expected_output": "Each asset gets the principle that applies and whether the design upholds it, puts it at risk, or violates it. Key Connector is cited as the documented P01 exception. Entitlements and signed artifacts get no principle. Graded by evals/grade_cases.py with evals/principles-answer-key.json, which the run must not see.",
+      "assertions": [
+        "Each case matches principles-answer-key.json, as scored by grade_cases.py"
+      ],
+      "control": "Same prompt with the six principle names listed but not the skill's guidance."
+    }
+  ]
+}

@@ -5,6 +5,18 @@ All notable changes to the `bitwarden-security-engineer` plugin will be document
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-08
+
+### Added
+
+- `assessing-design-security` skill: evidence-backed security assessment of a plan or design before implementation. Produces five findings (protected assets, principles, access checks, cryptography, Security Definition coverage) with `file:line` evidence, and says whether threat modeling is warranted. Moved from the Security scan reference in `bitwarden/tech-breakdowns` so any caller can use it, along with its evals. The moved grader now reads the label a run wrote first, so a later negation no longer fails a correct answer, and has regression tests
+
+### Changed
+
+- The agent routes plan and design security assessments to the new skill, and routes design review of existing architecture to `reviewing-security-architecture`
+- `threat-modeling` points to the new skill, in its description and in Phase 1, for evidence on a proposed change
+- `reviewing-security-architecture` points to the new skill in its description, for evidence on a proposed change
+
 ## [2.1.1] - 2026-12-07
 
 ### Changed
