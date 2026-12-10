@@ -1,11 +1,11 @@
 # Submitting a Stack With Bitwarden's Conventions
 
-Flag sets below were read against `gh-stack` v0.1.1. The extension moves quickly, so confirm
+Flag sets below were read against `gh-stack` v0.3.0. The extension moves quickly, so confirm
 any command with `gh stack <command> --help` before relying on a flag that is not here.
 
-`gh stack submit` pushes the branches and creates the pull requests, but it accepts only
-`--auto`, `--open`, and `--remote`. There is no flag for a title, a body, or a label. With
-`--auto` the titles are generated, so they carry no `<type>:` prefix — CI reads that prefix to
+`gh stack submit` pushes the branches and creates the pull requests, but it has no flag for a
+title, a body, or a label. Its editor for those is interactive, and without a terminal it
+generates the titles whether or not `--auto` is passed, so they carry no `<type>:` prefix — CI reads that prefix to
 apply the `t:` label, and without it every layer ships unlabelled and with an improvised body.
 
 Two paths close that gap. Both end with the same result: N pull requests carrying Bitwarden's
@@ -60,10 +60,14 @@ automated review, and `bitwarden-code-review` confirms a layer only by finding t
 above it. Labelled at creation, layer 1 is reviewed before layer 2's PR exists, and its
 symbols with no caller yet are flagged as dead code.
 
+`gh stack push`, `gh stack link`, and `gh stack submit` push atomically by default, so either every layer's branch updates or none does; do not pass `--no-atomic`.
+
 Delete `<BODY_DIR>` only once every layer has a pull request — `rm -rf "<BODY_DIR>"` as its own step, after you have confirmed that. On a partial failure the recovery below re-runs `gh pr create` for the layers that did not land, and those still need their body files; the bodies carry each layer's deferred CRITICAL and IMPORTANT findings.
 
 `gh stack link` takes branch names, PR numbers, or PR URLs in stack order and reuses any
-open PR a branch already has, so nothing is duplicated. To append to a stack that already
+open PR a branch already has, so nothing is duplicated. Pass PR numbers, as above: given a
+branch with no PR, `link` creates one itself with a generated title, outside the conventions
+Step 3 composed. To append to a stack that already
 exists, pass the stack number first, and keep `--base` on this form too:
 `gh stack link --base "<stack base>" <stack-number> <new-pr>`. `--base` names the base for
 the _bottom_ of the stack, which an append does not re-list, so it is easy to read as
@@ -95,7 +99,7 @@ and a `gh pr edit` that fails partway leaves the stack inconsistent.
 Use this path only when Path A is blocked, and verify every layer's title and labels
 afterwards rather than assuming the edits landed.
 
-**Never on a security fix.** On a `Yes` verdict the generated titles are public before the
+**Never on a security fix, with or without `--auto`.** On a `Yes` verdict the generated titles are public before the
 edits replace them and stay in the PR history afterwards, which is the disclosure the wording
 rules exist to prevent. If Path A is blocked on a security fix, stop and report why.
 
