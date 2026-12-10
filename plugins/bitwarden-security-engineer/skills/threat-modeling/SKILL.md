@@ -1,6 +1,6 @@
 ---
 name: threat-modeling
-description: This skill should be used when the user asks to "create a threat model", "define security goals", "generate a data flow diagram", "write security definitions", "perform an initial security assessment", or needs to produce threat model artifacts for new features or architecture changes. For evidence-backed security findings on a proposed change before implementation, use assessing-design-security.
+description: This skill should be used when the user asks to "create a threat model", "define security goals", "generate a data flow diagram", "write security definitions", "produce initial security assessment artifacts", or needs to produce threat model artifacts for new features or architecture changes. For evidence-backed security findings on a proposed change before implementation, use assessing-design-security.
 ---
 
 ## Bitwarden's Engagement Model

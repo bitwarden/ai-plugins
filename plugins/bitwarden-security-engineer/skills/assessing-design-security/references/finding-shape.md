@@ -9,16 +9,17 @@ The template for the assessment's output. Return one block per finding, in markd
 
 ## Clones read
 
-<which repos were read, at which commit, per the caller's clone rules when given; repo rule files matched, with or without security content>
+<which repos were read, at which resolved default branch and commit, read through a local clone or `gh api`, per the caller's clone rules when given; repo rule files matched, with or without security content>
 
 ## Seed corrections
 
-- `<seed as given>`: <resolved path, or "does not exist on origin/<default>">
+- `<seed as given>`: <resolved path, the corrected `file:line` where a line reference has drifted, or "does not exist on origin/<default>">
 
 ## Protected asset: <asset> (<VD | EK | AT | entitlement | signed artifact>)
 
 - **Operation:** <creates | reads | moves | stores | logs | caches | exposes>, and everywhere it goes
 - **Evidence:** `<file>:<line>`
+- **Channel:** <secure | trusted | neither> for each channel the change adds or alters that carries the asset, and whether the asset leaves the Bitwarden secure environment, or "not applicable"
 - **Principle:** <P01-P06>, <upheld | at risk | violated>, with one sentence why, or the requirement that applies when no principle does
 - **Confidence:** <High | Medium | Low>
 
