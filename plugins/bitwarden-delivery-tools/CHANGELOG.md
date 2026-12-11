@@ -5,6 +5,27 @@ All notable changes to the `bitwarden-delivery-tools` plugin will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.2.0] - 2026-12-09
+
+### Added
+
+- **`stacking-pull-requests` skill** — Bitwarden's per-PR conventions across a chain of dependent pull requests, with `gh stack` mechanics delegated to GitHub's `gh-stack` extension and skill, documented against `gh-stack` v0.3.0.
+- `stacking-pull-requests` trigger eval and baseline.
+- `stacking-pull-requests` adds the AI review label only after every layer's PR exists and is linked, so `bitwarden-code-review` can confirm lower layers.
+- `perform-preflight`: a Stacked Branches section for the current layer, with its reasoning in `references/stacked-branches.md`.
+
+### Changed
+
+- `creating-pull-request` routes chain requests, and branches `gh stack view --json` reports as a layer, to `stacking-pull-requests`, and runs its review gate alone per layer when that skill calls it.
+- `committing-changes`: `description` excludes stack-level requests.
+- `docs/commit-and-pr-flows.md` diagrams the stack routing and the stack flow.
+- `committing-changes` and `creating-pull-request` trigger evals gain stack cases.
+
+### Security
+
+- `stacking-pull-requests` settles the disclosure verdict once for the stack, checks every layer's branch name and the commits not yet pushed on a security fix, and never uses `gh stack submit --auto` on one.
+- Branch names and PR numbers composed into stack commands, the preflight rebase check, and the per-layer review scope are validated against an allowlist.
+
 ## [4.1.0] - 2026-11-23
 
 ### Added
