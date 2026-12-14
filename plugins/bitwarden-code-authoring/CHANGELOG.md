@@ -8,4 +8,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Initial release of the `bitwarden-code-authoring` plugin. A `SessionStart` hook injects twelve code authoring habits into every session, so they are in view before any code is written.
+- Initial release of the `bitwarden-code-authoring` plugin. A `SessionStart` hook injects sixteen code authoring habits into every session, so they are in view before any code is written.

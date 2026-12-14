@@ -35,7 +35,7 @@ The plugin needs no invocation. To confirm it is active, ask Claude in a new ses
 
 ## Changing the habits
 
-Edit [`hooks/code-authoring-instructions.md`](./hooks/code-authoring-instructions.md). Add a habit only when it applies in every repository and reviewers have raised it more than once. Keep the list to about a dozen habits.
+Edit [`hooks/code-authoring-instructions.md`](./hooks/code-authoring-instructions.md). Add a habit only when it applies in every repository and reviewers have raised it more than once. Keep the list under twenty habits.
 
 ## Testing
 
