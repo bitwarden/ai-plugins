@@ -37,6 +37,14 @@ The plugin needs no invocation. To confirm it is active, ask Claude in a new ses
 
 Edit [`hooks/code-authoring-instructions.md`](./hooks/code-authoring-instructions.md). Add a habit only when it applies in every repository and reviewers have raised it more than once. Keep the list to about a dozen habits.
 
+## Testing
+
+```bash
+./hooks/code-authoring-context.test.sh
+```
+
+The test checks the JSON the hook emits and that it exits quietly when `jq` or the instructions file is missing.
+
 ## Requirements
 
 - `bash` and `jq` on `PATH`. The hook fails open: when either is missing, sessions proceed without the text.
