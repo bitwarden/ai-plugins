@@ -8,7 +8,7 @@
     "bitwarden-atlassian-mcp": "./build/index.js"
   },
   "scripts": {
-    "build": "tsc && chmod +x build/index.js",
+    "build": "tsc",
     "watch": "tsc --watch",
     "dev": "tsc && node build/index.js",
     "inspector": "pnpm dlx @modelcontextprotocol/inspector@0.22.0 build/index.js",
@@ -26,7 +26,7 @@
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.0",
-    "@types/node": "24.13.3",
+    "@types/node": "26.6.6",
     "axios": "1.20.0",
     "marked": "16.4.2",
     "marklassian": "1.2.1",

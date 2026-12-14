@@ -5,6 +5,36 @@ All notable changes to the `bitwarden-abacus-tools` plugin will be documented in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-02
+
+### Added
+
+- `"source_updates": { "comment": true }` in the profile, which turns on status comments on the Jira ticket a bead came from. Abacus queues a comment only when the company profile declares it, so without the key `abacus-board source-event` refused with "declares no source_updates; source updates are off". The planner and orchestrators queue the comments, and Abacus's Jira agent posts them; the profile adds no Jira access of its own.
+
+## [1.4.0] - 2026-11-20
+
+### Added
+
+- `assess-risk` mapped to `bitwarden-code-review:assessing-change-risk`, so Abacus rates lane changes with Bitwarden's risk skill rather than its own built-in checklist. The planner runs the slot on each draft, so `bitwarden-code-review` is listed for the planner too. The plugin now depends on `bitwarden-code-review` 3.1.0 or later, the first release with that skill, so installing or updating it brings the skill along.
+
+## [1.3.0] - 2026-11-16
+
+### Added
+
+- `review` mapped to Bitwarden's code review: the `standard-review` skill for low and medium risk changes, the `substantial-review` workflow for high, critical and unassessed ones, and `bitwarden-code-review:addressing-code-review-comments` to judge the findings. Abacus lands a change only once that review covers it, so lane work meets the same review bar as a Bitwarden engineer's. Requires Abacus 0.21 or later; earlier versions don't run the review, and their `abacus doctor` reports the slot as unreadable.
+- `standard-review` skill, which forks as the `bitwarden-code-review:bitwarden-code-reviewer` agent and reviews the uncommitted change in local mode against the base Abacus passes, writing its summary and inline comments into the git-ignored run folder Abacus names. New files outside the reviewer's code and markdown types are named in its summary as unreviewed, as in any local review. The reviewer itself is unchanged, so local and CI reviews behave as before.
+- `claude-config-validator` and `plugin-dev` listed for workers, since `substantial-review` adds its configuration and skill reviewers only when they are installed, and `abacus doctor` now names either one a machine is missing.
+
+### Changed
+
+- The profile now asks for Abacus 0.21 or later, up from 0.15, because a `review` entry that names a skill arrived in 0.21. On 0.15 to 0.20 the other slots keep working and `review` is unreadable.
+
+## [1.2.0] - 2026-11-12
+
+### Added
+
+- `composing-abacus-pull-requests` skill, now mapped as `land.pr`. It composes the pull request through `bitwarden-delivery-tools:applying-pr-conventions` and settles that skill's AI review label question as `ai-review` for a pull request created as a draft, which an unattended Abacus stage can't ask a person, so each draft PR Abacus opens in a Bitwarden repository is labeled for AI review. Abacus's own body requirements still win over the PR template. It is hidden from the `/` menu, since only the Abacus stage calls it.
+
 ## [1.1.0] - 2026-11-03
 
 ### Added

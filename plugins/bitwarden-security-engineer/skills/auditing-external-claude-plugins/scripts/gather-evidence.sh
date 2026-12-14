@@ -11,6 +11,11 @@ fi
 
 repo_url=$1
 commit_sha=$2
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+
+# Use the git on PATH for every npm call below.
+npm_config_git=$(command -v git) || { echo "git not found on PATH" >&2; exit 1; }
+export npm_config_git
 
 case "$repo_url" in
   https://*|git@*) ;;
@@ -98,14 +103,12 @@ if [ -n "$pkg_spec" ]; then
       curl -fsS --max-time 60 "https://registry.npmjs.org/-/npm/v1/attestations/${encoded}@${pkg_spec##*@}" -o "$pkg_dir/attestations.json" \
         || { rm -f "$pkg_dir/attestations.json"; mark ATTESTATIONS_UNAVAILABLE "no attestations retrieved; treat the package as unsigned unless proven otherwise."; }
 
-      # A published tarball almost never ships its own lockfile, so `npm audit`
-      # fails with ENOLOCK unless the package happens to bundle one. Generate a
-      # lockfile from package.json first so audit has a dependency tree to
-      # check.
-      if [ -f "$pkg_dir/package/npm-shrinkwrap.json" ] || [ -f "$pkg_dir/package/package-lock.json" ] \
-        || (cd "$pkg_dir/package" && npm install --package-lock-only --ignore-scripts --registry https://registry.npmjs.org > /dev/null 2>&1); then
-        (cd "$pkg_dir/package" && npm audit --registry https://registry.npmjs.org --json > "$pkg_dir/audit.json") || true
-      fi
+      # Record any packaged .npmrc files so the audit can review them.
+      find "$pkg_dir" -type f -name .npmrc > "$pkg_dir/npmrc-files.txt" || true
+
+      # The helper copies the dependency manifests to a fresh directory
+      # outside $pkg_dir and generates the lockfile and audit there.
+      "$script_dir/audit-npm-package.sh" "$pkg_dir/package" "$scratch/npm-audit" "$pkg_dir/audit.json" || true
 
       # npm audit exits non-zero both when it finds vulnerabilities, which is
       # a real report, and when it fails outright, in which case it writes an
@@ -141,8 +144,8 @@ count_lines() {
 
 # A failed fetch can still leave a zero-byte file behind (the redirect
 # creates it before the command runs), so evidence files must be non-empty
-# to be advertised as collected. The symlink inventories are the exception:
-# an empty one is a positive result worth stating.
+# to be advertised as collected. The symlink and .npmrc inventories are the
+# exception: an empty one is a positive result worth stating.
 row() {
   local path="$scratch/$1"
   case "$1" in
@@ -171,6 +174,7 @@ fi
 row "pkg/tarball.sha512" "sha512 of the published tarball"
 row "pkg/package/" "extracted tarball contents"
 row_any "pkg/symlinks.txt" "packaged symlinks removed: $(count_lines "$scratch/pkg/symlinks.txt")"
+row_any "pkg/npmrc-files.txt" "packaged .npmrc files: $(count_lines "$scratch/pkg/npmrc-files.txt")"
 row "pkg/attestations.json" "npm provenance attestations"
 row "pkg/audit.json" "npm audit output"
 if [ -n "$not_collected" ]; then
