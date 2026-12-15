@@ -1,15 +1,18 @@
 {
-  "should_trigger_pass_rate": 1.0,
+  "model": "claude-opus-5",
+  "plugin_dirs": ["bitwarden-delivery-tools"],
+  "runs_per_query": 3,
+  "should_trigger_pass_rate": 0.6666666666666666,
   "should_not_trigger_pass_rate": 1.0,
-  "should_trigger_pass": "8/8",
+  "should_trigger_pass": "6/9",
   "should_not_trigger_pass": "5/5",
   "results": [
     {
       "query": "commit my staged changes with a feat: message about the new passkey enrollment flow",
       "should_trigger": true,
-      "triggers": 3,
+      "triggers": 0,
       "runs": 3,
-      "trigger_rate": 1.0
+      "trigger_rate": 0.0
     },
     {
       "query": "I've got some changes ready, help me write a commit message for the PM-45213 fix",
@@ -35,30 +38,30 @@
     {
       "query": "git commit this, keep it short since it's just a followup to my last commit",
       "should_trigger": true,
-      "triggers": 3,
+      "triggers": 0,
       "runs": 3,
-      "trigger_rate": 1.0
+      "trigger_rate": 0.0
     },
     {
       "query": "help me commit this security patch, not sure if it should be a fix or security type message",
       "should_trigger": true,
-      "triggers": 3,
+      "triggers": 2,
       "runs": 3,
-      "trigger_rate": 1.0
+      "trigger_rate": 0.6666666666666666
     },
     {
       "query": "I'm on main and want to commit this fix real quick",
       "should_trigger": true,
-      "triggers": 3,
+      "triggers": 0,
       "runs": 3,
-      "trigger_rate": 1.0
+      "trigger_rate": 0.0
     },
     {
       "query": "wrap up these changes into a commit \u2014 should I run anything before staging?",
       "should_trigger": true,
-      "triggers": 3,
+      "triggers": 2,
       "runs": 3,
-      "trigger_rate": 1.0
+      "trigger_rate": 0.6666666666666666
     },
     {
       "query": "open a draft pr for me \u2014 the branch is fix/sync-crash and it tracks origin already, nothing left to commit",
@@ -91,9 +94,16 @@
     {
       "query": "create a new branch for the PM-33210 work before I start coding, nothing to commit yet",
       "should_trigger": false,
-      "triggers": 1,
+      "triggers": 0,
       "runs": 3,
-      "trigger_rate": 0.3333333333333333
+      "trigger_rate": 0.0
+    },
+    {
+      "query": "commit what I have on this layer before I start the next one",
+      "should_trigger": true,
+      "triggers": 3,
+      "runs": 3,
+      "trigger_rate": 1.0
     }
   ]
 }

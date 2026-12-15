@@ -13,22 +13,45 @@ Does the skill activate on the right phrasings and stay silent on near-misses? `
 
 **Not measurable here:** the `stacking-pull-requests` boundary. A correctly-routed stack phrasing invokes this skill once per layer, and the runner matches its token anywhere in the response, so a should-trigger stack query passes whether or not the exclusion has any effect.
 
-**Baseline is stale** as of the stack-scope description change: `baseline.json` holds 13 results against the current 14 queries. The 14th is listed under Pending baseline below, and the carve-out there explains why it is not re-recorded in the same PR.
+The runner sets no permission mode and the should-trigger queries are imperative ("stage these files and commit them"). Run it from a disposable repository with a local bare remote and uncommitted work, so a subprocess that acts on a query commits and pushes nowhere real:
 
 ```bash
-python3 run_real_eval.py --eval-set trigger-eval.json --runs-per-query 3 \
-  --num-workers 8 --timeout 60 --model claude-opus-4-7 > result.json
-
-diff <(jq -S . baseline.json) <(jq -S . result.json)
+S=$(mktemp -d) && cd "$S" && git init -q --bare origin.git
+git init -q -b main work && cd work
+git config user.email e@x && git config user.name t
+mkdir -p .github src
+printf '## Tracking\n\n## Objective\n' > .github/PULL_REQUEST_TEMPLATE.md
+printf 'export const noop = () => {};\n' > src/index.ts
+git add -A && git commit -qm "chore: scaffold"
+git remote add origin ../origin.git && git push -q -u origin main
+git checkout -q -b feat/example
+printf 'export const feature = () => true;\n' > src/feature.ts
+git add -A && git commit -qm "feat: add feature"
+git push -q -u origin feat/example
+printf 'export const fix = () => 1;\n' > src/fix.ts && git add src/fix.ts
+printf 'export const noop = () => null;\n' > src/index.ts
 ```
+
+```bash
+python3 <evals>/run_real_eval.py \
+  --eval-set <evals>/trigger-eval.json \
+  --plugin-dir <repo>/plugins/bitwarden-delivery-tools \
+  --runs-per-query 3 \
+  --num-workers 8 \
+  --timeout 90 \
+  --model claude-opus-5 \
+  > result.json
+
+diff <(jq -S . <evals>/baseline.json) <(jq -S . result.json)
+```
+
+Spell out `<evals>` and `<repo>` as absolute paths; a relative `--plugin-dir` only resolves from inside this repository, which is where the run must not happen. `--plugin-dir` loads this plugin from the working tree rather than the installed cache, so a run measures the description under change. The summary records the model, plugin set, and runs per query, so changing any of them diffs against the baseline by design.
 
 Empty diff means no regression. Fix the description rather than the eval set; if a change is intentional, replace `baseline.json` in the same PR.
 
-**One carve-out, for `description` changes only.** This runner takes no `--plugin-dir` and loads the installed plugin cache, so a run made before release measures the description the change replaces, not the new one. When a PR edits the `description`, add the new queries and record them as `pending-baseline` in the list below rather than replacing `baseline.json` in that PR; re-record once the version ships. Every other kind of change replaces the baseline in the same PR as above. A query under `pending-baseline` is expected to be missing from `baseline.json`, so the diff stays meaningful for the rest of the set.
+**Three should-trigger queries score 0/3**, and `baseline.json` records them that way: `commit my staged changes with a feat: message…`, `git commit this, keep it short…`, and `I'm on main and want to commit this fix real quick`. Given a terse request to commit, the model runs `git commit` itself without loading the skill. The pre-stack-scope description scores the same, so the gap is not from that change.
 
-**Pending baseline:** `commit what I have on this layer before I start the next one` (added with the stack-scope `description` change; baseline holds 13 results against 14 queries until re-recorded).
-
-**Known flaky query:** `create a new branch for the PM-33210 work before I start coding, nothing to commit yet` sits near the decision boundary and `baseline.json` records it at 1-of-3. A clean re-run can diff non-empty with no regression — judge that query by whether it stayed under the 0.5 threshold, not by byte equality.
+**Known flaky query:** `create a new branch for the PM-33210 work before I start coding, nothing to commit yet` sits near the decision boundary and has scored both 0-of-3 and 1-of-3. Judge it by whether it stayed under the 0.5 threshold, not by byte equality.
 
 ## Behavior eval
 
