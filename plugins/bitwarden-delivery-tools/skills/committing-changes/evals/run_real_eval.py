@@ -153,7 +153,7 @@ def main():
     parser.add_argument("--runs-per-query", type=int, default=3)
     parser.add_argument("--num-workers", type=int, default=8)
     parser.add_argument("--timeout", type=int, default=60)
-    parser.add_argument("--model", default="claude-opus-5")
+    parser.add_argument("--model", default="claude-opus-5-5")
     # Repeatable: every plugin whose skills compete for these queries must be
     # loaded, or a near-miss scores as a pass against a skill that wasn't there.
     parser.add_argument("--plugin-dir", action="append", default=[], dest="plugin_dirs")

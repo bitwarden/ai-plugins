@@ -13,21 +13,18 @@ Does the skill activate on the right phrasings and stay silent on near-misses? `
 
 **Not measurable here:** the `stacking-pull-requests` boundary. A correctly-routed stack phrasing invokes this skill once per layer, and the runner matches its token anywhere in the response, so a should-trigger stack query passes whether or not the exclusion has any effect.
 
-The runner sets no permission mode and the should-trigger queries are imperative ("stage these files and commit them"). Run it from a disposable repository with a local bare remote and uncommitted work, so a subprocess that acts on a query commits and pushes nowhere real:
+The runner sets no permission mode and the should-trigger queries are imperative ("stage these files and commit them"). Run it from a disposable repository with a local bare remote and uncommitted work, so a subprocess that acts on a query commits and pushes nowhere real. The fixture has to read as a Bitwarden repository, which its `CLAUDE.md` does, and leave `main` checked out, since one query says so:
 
 ```bash
 S=$(mktemp -d) && cd "$S" && git init -q --bare origin.git
 git init -q -b main work && cd work
 git config user.email e@x && git config user.name t
 mkdir -p .github src
+printf '# Bitwarden example service\n\nA Bitwarden repository.\n' > CLAUDE.md
 printf '## Tracking\n\n## Objective\n' > .github/PULL_REQUEST_TEMPLATE.md
 printf 'export const noop = () => {};\n' > src/index.ts
 git add -A && git commit -qm "chore: scaffold"
 git remote add origin ../origin.git && git push -q -u origin main
-git checkout -q -b feat/example
-printf 'export const feature = () => true;\n' > src/feature.ts
-git add -A && git commit -qm "feat: add feature"
-git push -q -u origin feat/example
 printf 'export const fix = () => 1;\n' > src/fix.ts && git add src/fix.ts
 printf 'export const noop = () => null;\n' > src/index.ts
 ```
@@ -49,7 +46,7 @@ Spell out `<evals>` and `<repo>` as absolute paths; a relative `--plugin-dir` on
 
 Empty diff means no regression. Fix the description rather than the eval set; if a change is intentional, replace `baseline.json` in the same PR.
 
-**Two should-trigger queries fall below the threshold**, and `baseline.json` records them that way: `git commit this, keep it short…` at 1/3 and `I'm on main and want to commit this fix real quick` at 0/3. Given a terse request to commit, the model often runs `git commit` itself without loading the skill. The pre-stack-scope description scores the same, so the gap is not from that change.
+Without the `CLAUDE.md`, the skill's "Bitwarden repositories" scope does not match, and terse requests such as `git commit this, keep it short…` get a plain `git commit` instead. With another branch checked out, `I'm on main and want to commit this fix real quick` contradicts the repository and scores 0/3.
 
 **Known flaky query:** `create a new branch for the PM-33210 work before I start coding, nothing to commit yet` sits near the decision boundary and has scored both 0-of-3 and 1-of-3. Judge it by whether it stayed under the 0.5 threshold, not by byte equality.
 
