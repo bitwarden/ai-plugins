@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `perform-preflight` asks before rebasing and restacking a layer with no pull request, and stops when `gh-stack` is not resolvable.
+- `perform-preflight` asks before rebasing and restacking a layer with no pull request, and stops when `gh-stack` is not resolvable; `stacking-pull-requests` halts its gate walk when that restack is declined.
 - `committing-changes` trigger eval runner takes `--plugin-dir`; baseline re-recorded on `claude-opus-5`.
 
 ## [4.2.0] - 2026-12-09
