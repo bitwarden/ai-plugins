@@ -28,14 +28,14 @@ Run these steps in a single pass. Never stop to ask the user a question. When so
 1. **Check the save path first.** If `${CLAUDE_PLUGIN_DATA}` in this skill's text was not replaced with a real path (the save directory `${CLAUDE_PLUGIN_DATA}/writing-manual-test-cases/` still contains `${` or starts with `/writing-manual-test-cases`), stop with a clear error that this skill must run from the installed plugin. Do not check it with `echo`, `printenv`, or any Bash command; Claude Code fills in the variable in the skill text and does not pass it to Bash. Do not fall back to any other folder.
 2. **Read the input** (see [Resolving the input](#resolving-the-input)).
 3. **Write the cases** following the rules below.
-4. **List gaps:** anything the input does not state that a case would need (clients, tiers, roles, flag state, exact behavior), plus every item from the plan's Unspecified table if a plan was given.
+4. **List gaps:** if the input has no acceptance criteria, say so as the first gap. Then list anything the input does not state that a case would need (clients, tiers, roles, flag state, exact behavior), plus every item from the plan's Unspecified table if a plan was given.
 5. **Write both output files** (see [Output files](#output-files)) and give their full paths. If a write fails, say so and return the full contents of both files in the reply instead.
 
 ## Gherkin best practices
 
 - **Background** sets the stage with all preconditions, written as a single "and"-separated sentence.
 - **Given** is the starting point of the test action, moving the narrative forward from Background. It must never restate anything Background already established — if Background says the user is logged in, Given does not.
-- **When** is the action under test.
+- **When** is the one action under test. Steps that lead up to it, such as changing a value before saving, go in Given. Never join two actions with "and" in a When line.
 - **Then** is the expected outcome.
 - **And** statements each go on their own line, never combined into a `Given`/`When`/`Then` line, and never stacked consecutively.
 
@@ -59,7 +59,7 @@ And appears in the vault list
 - Do not write cases for browser compatibility, for confirming pages still load, or for internet connectivity loss.
 - When quoting a requirement, reference it by its source (ticket field, AC number, PR).
 - From a plan: one planned test becomes exactly one case. Never add a case the plan doesn't have, and never merge two planned tests into one case.
-- Nothing invented: do not state exact messages, field lists, button labels, limits, or behavior the input does not state. Edge and negative cases built from stated behavior are allowed when working from a story without a plan.
+- Nothing invented: do not state exact messages, field lists, button labels, limits, user feedback, or behavior the input does not state. From a bug report, write cases only for the defect: when it does not state the fixed behavior, assert only that the defect no longer happens, and add no positive-control cases. Edge and negative cases built from stated behavior are allowed when working from a story without a plan, but not when their expected outcome is something you list under Gaps.
 - Never write a case for something you list under Gaps. If the input doesn't name another client, existing items, organizations, roles, tiers, or a flag state, list it as a gap and write no case for it.
 
 ## Classification

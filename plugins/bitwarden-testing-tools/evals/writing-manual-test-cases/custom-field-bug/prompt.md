@@ -2,7 +2,15 @@
 tags: [writing-manual-test-cases]
 max_turns: 20
 timeout_seconds: 600
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+allowed_tools:
+  - Read
+  - Write
+  - Glob
+  - Grep
+  - Skill
+  - "Bash(date:*)"
+  - "Bash(gh pr view:*)"
+  - "Bash(gh pr diff:*)"
 ---
 
 Write manual test cases for the story in story.md.

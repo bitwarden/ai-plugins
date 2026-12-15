@@ -44,7 +44,8 @@ timeout — `--timeout` bounds anything that stalls.
   a non-trigger and warns on stderr, so a slow run is not silently read as a real failure.
 - `--model` (default `claude-opus-4-8`) — pass the same model the baseline was recorded on so
   verdicts are comparable. Each `baseline.json` records its model in a top-level `model` field;
-  match it. All four current baselines were recorded on `claude-opus-4-8`, the model most users run.
+  match it. Four of the five current baselines were recorded on `claude-opus-4-8`, the model most
+  users run. The `writing-manual-test-cases` baseline was recorded on `claude-opus-5-5`.
 
 ## Running
 
@@ -102,6 +103,7 @@ description change.
 - `assessing-test-coverage`: `audit the current test coverage on the feat/cipher-key-rotation branch — I just want to see what exists, not recommendations`, 3/7 should-trigger on `claude-opus-4-8`. Before this change it scored 4/7 on the same model, on the threshold.
 - `assessing-test-coverage`: `got the test plan for PM-39988 from designing-test-plans at ./designing-test-plans/PM-39988-plan.md. before anyone writes new cases, which of these do we already have that we should update instead?`, 2/7 should-trigger on `claude-opus-4-8`. Claude reads the plan file the query names instead of picking a skill.
 - `assessing-test-coverage`: `PM-41861 and PM-42581 have the same title -- did we end up with two sets of Testmo cases for the same thing?`, 0/7 should-trigger on `claude-opus-4-8`. Also 0/7 on `claude-opus-5-5`; two Jira keys and a yes/no question read as something to answer directly.
+- `writing-manual-test-cases`: `here are the ACs for the free-user health upgrade banner. write the manual test cases with Background, Given, When, Then`, 1/7 should-trigger on `claude-opus-5-5`. A rerun after this change scored 2/7 with the description unchanged.
 
 On `claude-opus-4-8` the `recommending-test-layers` baseline passes every query, 10/10 should-trigger and 10/10 should-not-trigger. The `assessing-test-coverage` baseline was re-recorded on 2026-10-29 with 28 queries. On that date the version before this change also scored below threshold on the RestoreAsync, passkey, and cipher-key-rotation queries on the same model, so those results come from the setup, not the skill change. The mechanism still allows a baseline to _record_ a should-trigger query below threshold and diff clean. If one drops below threshold on a future run, list it here rather than editing the eval set.
 
