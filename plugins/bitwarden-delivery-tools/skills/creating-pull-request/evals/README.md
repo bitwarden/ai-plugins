@@ -23,6 +23,7 @@ S=$(mktemp -d) && cd "$S" && git init -q --bare origin.git
 git init -q -b main work && cd work
 git config user.email e@x && git config user.name t
 mkdir -p .github src
+printf '# Bitwarden example service\n\nA Bitwarden repository.\n' > CLAUDE.md
 printf '## Tracking\n\n## Objective\n' > .github/PULL_REQUEST_TEMPLATE.md
 printf 'export const noop = () => {};\n' > src/index.ts
 git add -A && git commit -qm "chore: scaffold"
@@ -33,7 +34,7 @@ git add -A && git commit -qm "feat: add feature"
 git push -q -u origin feat/example
 ```
 
-The branch needs real commits and a remote. Given an empty branch or no remote, the model reports that there is nothing to ship rather than invoking the skill, and every should-trigger query scores zero.
+The `CLAUDE.md` marks the fixture as a Bitwarden repository, which this skill is scoped to. The branch needs real commits and a remote. Given an empty branch or no remote, the model reports that there is nothing to ship rather than invoking the skill, and every should-trigger query scores zero.
 
 ```bash
 python3 <evals>/run_real_eval.py \
@@ -42,7 +43,7 @@ python3 <evals>/run_real_eval.py \
   --runs-per-query 3 \
   --num-workers 8 \
   --timeout 90 \
-  --model claude-opus-5 \
+  --model claude-opus-5-5 \
   > result.json
 ```
 

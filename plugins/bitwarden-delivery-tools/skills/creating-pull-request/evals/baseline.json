@@ -1,5 +1,5 @@
 {
-  "model": "claude-opus-5",
+  "model": "claude-opus-5-5",
   "plugin_dirs": ["bitwarden-delivery-tools"],
   "runs_per_query": 3,
   "should_trigger_pass_rate": 1.0,
@@ -10,9 +10,9 @@
     {
       "query": "package this up into a draft pr",
       "should_trigger": true,
-      "triggers": 2,
+      "triggers": 3,
       "runs": 3,
-      "trigger_rate": 0.6666666666666666
+      "trigger_rate": 1.0
     },
     {
       "query": "ok this branch is done \u2014 ship it for review",
