@@ -39,7 +39,7 @@ python3 <evals>/run_real_eval.py \
   --runs-per-query 3 \
   --num-workers 8 \
   --timeout 90 \
-  --model claude-opus-5 \
+  --model claude-opus-5-5 \
   > result.json
 
 diff <(jq -S . <evals>/baseline.json) <(jq -S . result.json)
@@ -49,7 +49,7 @@ Spell out `<evals>` and `<repo>` as absolute paths; a relative `--plugin-dir` on
 
 Empty diff means no regression. Fix the description rather than the eval set; if a change is intentional, replace `baseline.json` in the same PR.
 
-**Three should-trigger queries score 0/3**, and `baseline.json` records them that way: `commit my staged changes with a feat: message…`, `git commit this, keep it short…`, and `I'm on main and want to commit this fix real quick`. Given a terse request to commit, the model runs `git commit` itself without loading the skill. The pre-stack-scope description scores the same, so the gap is not from that change.
+**Two should-trigger queries fall below the threshold**, and `baseline.json` records them that way: `git commit this, keep it short…` at 1/3 and `I'm on main and want to commit this fix real quick` at 0/3. Given a terse request to commit, the model often runs `git commit` itself without loading the skill. The pre-stack-scope description scores the same, so the gap is not from that change.
 
 **Known flaky query:** `create a new branch for the PM-33210 work before I start coding, nothing to commit yet` sits near the decision boundary and has scored both 0-of-3 and 1-of-3. Judge it by whether it stayed under the 0.5 threshold, not by byte equality.
 

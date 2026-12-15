@@ -1,18 +1,18 @@
 {
-  "model": "claude-opus-5",
+  "model": "claude-opus-5-5",
   "plugin_dirs": ["bitwarden-delivery-tools"],
   "runs_per_query": 3,
-  "should_trigger_pass_rate": 0.6666666666666666,
+  "should_trigger_pass_rate": 0.7777777777777778,
   "should_not_trigger_pass_rate": 1.0,
-  "should_trigger_pass": "6/9",
+  "should_trigger_pass": "7/9",
   "should_not_trigger_pass": "5/5",
   "results": [
     {
       "query": "commit my staged changes with a feat: message about the new passkey enrollment flow",
       "should_trigger": true,
-      "triggers": 0,
+      "triggers": 3,
       "runs": 3,
-      "trigger_rate": 0.0
+      "trigger_rate": 1.0
     },
     {
       "query": "I've got some changes ready, help me write a commit message for the PM-45213 fix",
@@ -38,16 +38,16 @@
     {
       "query": "git commit this, keep it short since it's just a followup to my last commit",
       "should_trigger": true,
-      "triggers": 0,
+      "triggers": 1,
       "runs": 3,
-      "trigger_rate": 0.0
+      "trigger_rate": 0.3333333333333333
     },
     {
       "query": "help me commit this security patch, not sure if it should be a fix or security type message",
       "should_trigger": true,
-      "triggers": 2,
+      "triggers": 3,
       "runs": 3,
-      "trigger_rate": 0.6666666666666666
+      "trigger_rate": 1.0
     },
     {
       "query": "I'm on main and want to commit this fix real quick",
@@ -59,9 +59,9 @@
     {
       "query": "wrap up these changes into a commit \u2014 should I run anything before staging?",
       "should_trigger": true,
-      "triggers": 2,
+      "triggers": 3,
       "runs": 3,
-      "trigger_rate": 0.6666666666666666
+      "trigger_rate": 1.0
     },
     {
       "query": "open a draft pr for me \u2014 the branch is fix/sync-crash and it tracks origin already, nothing left to commit",
