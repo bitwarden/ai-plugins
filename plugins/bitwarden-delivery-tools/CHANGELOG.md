@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `committing-changes` trigger eval runner takes `--plugin-dir`; baseline re-recorded on `claude-opus-5-5`.
+- `committing-changes` trigger eval runner takes `--plugin-dir`.
+- `committing-changes`, `creating-pull-request`, and `stacking-pull-requests` trigger evals run on `claude-opus-5-5` in a fixture marked as a Bitwarden repository; baselines re-recorded.
 
 ## [4.2.0] - 2026-12-09
 

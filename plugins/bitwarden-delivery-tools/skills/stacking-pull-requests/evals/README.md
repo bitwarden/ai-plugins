@@ -23,6 +23,7 @@ S=$(mktemp -d) && cd "$S" && git init -q --bare origin.git
 git init -q -b main work && cd work
 git config user.email e@x && git config user.name t
 mkdir -p .github src
+printf '# Bitwarden example service\n\nA Bitwarden repository.\n' > CLAUDE.md
 printf '## Tracking\n\n## Objective\n' > .github/PULL_REQUEST_TEMPLATE.md
 printf 'export const noop = () => {};\n' > src/index.ts
 git add -A && git commit -qm "chore: scaffold"
@@ -37,7 +38,9 @@ done
 
 Each layer branches off the one below it, which is what makes the chain real. Given a single branch, the model reports there is nothing to stack and every should-trigger query scores zero.
 
-**Three planning queries score 0/3 in this fixture**, and `baseline.json` records them that way: `split it into dependent PRs, models at the bottom…`, `put the API change under the UI change…`, and `break this into reviewable layers…`. Each describes one oversized branch, and on a repository that is already a chain the model reports the mismatch instead of invoking any skill. Leaving an oversized branch checked out instead costs the chain queries more than it recovers, so this fixture serves the chain shape and the baseline still catches a regression on the other seven.
+The `CLAUDE.md` marks the fixture as a Bitwarden repository, which these skills are scoped to; without it, the model is less likely to reach for Bitwarden's conventions at all.
+
+**One near-miss fails in this fixture**, and `baseline.json` records it that way: `I finished PM-23456, put together a pull request with the usual template…` invokes this skill on 2 of 3 runs. The checked-out branch is the top of a three-layer chain, so routing a pull request request there to the stack workflow is defensible.
 
 ```bash
 python3 <evals>/run_real_eval.py \
@@ -46,7 +49,7 @@ python3 <evals>/run_real_eval.py \
   --runs-per-query 3 \
   --num-workers 8 \
   --timeout 120 \
-  --model claude-opus-5 \
+  --model claude-opus-5-5 \
   > result.json
 ```
 
