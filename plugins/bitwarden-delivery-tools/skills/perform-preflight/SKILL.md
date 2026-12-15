@@ -51,6 +51,11 @@ The reference carries the reasoning behind each rule here and both branches for 
 
 ## On Failure
 
-If any check fails, fix the issue before proceeding — with one conditional exception. A failed **rebase checkbox** turns on whether the layer already has an open pull request: with no pull request yet and `Skill(gh-stack)` resolvable, confirm with `AskUserQuestion`, naming this layer and every layer above it that gets rewritten, then rebase it on its parent and restack the layers above; if `gh-stack` is not resolvable or the user declines, report the checkbox failed and stop, and treat a confirmation that cannot be obtained as a decline; with one already open, report it and stop rather than fixing it here. This rebase-checkbox stop is separate from the commit stop, and no caller is exempt from it, Step 5 included. `${CLAUDE_PLUGIN_ROOT}/skills/perform-preflight/references/stacked-branches.md` has both branches in full.
+If any check fails, fix the issue before proceeding, with one conditional exception: a failed **rebase checkbox**.
+
+- **No pull request yet:** if `Skill(gh-stack)` is not resolvable, report the checkbox failed and stop. Otherwise confirm with `AskUserQuestion`, naming this layer and every layer above it that gets rewritten, then rebase it on its parent and restack the layers above. A decline, or a confirmation that cannot be obtained, counts as failed: report it and stop.
+- **Pull request already open:** report it and stop rather than fixing it here.
+
+This rebase-checkbox stop is separate from the commit stop, and no caller is exempt from it, Step 5 included. `${CLAUDE_PLUGIN_ROOT}/skills/perform-preflight/references/stacked-branches.md` has both branches in full.
 
 For test failures, diagnose the root cause rather than skipping. For lint/format failures, run the repo's auto-fix command if available. If a check cannot be resolved, flag it to the user with the specific failure output.
