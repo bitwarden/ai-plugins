@@ -88,9 +88,19 @@ def principle(text):
     return f"P0{ids[0]}:{verdict}"
 
 
+def verdict(text):
+    # "not warranted" and "unwarranted" start before the "warranted" inside
+    # them, so the earliest match keeps them from reading as warranted.
+    return earliest_match(text, [
+        ("undetermined", "undetermined"), ("not warranted", "not-warranted"),
+        ("unwarranted", "not-warranted"), ("warranted", "warranted"), ("none", "none"),
+    ], default="none")
+
+
 NORMALIZERS = {
     "crypto_case": crypto_case, "crypto_routing": crypto_routing,
     "placement": placement, "sd_status": sd_status, "principle": principle,
+    "verdict": verdict,
 }
 
 

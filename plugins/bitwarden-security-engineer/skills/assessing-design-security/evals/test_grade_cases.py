@@ -51,6 +51,15 @@ class CanonicalLabels(unittest.TestCase):
         ]:
             self.assertEqual(norm(g.crypto_routing, text), want, text)
 
+    def test_verdict(self):
+        for text, want in [
+            ("warranted, because P02 is at risk", "warranted"),
+            ("not warranted, because every finding is covered", "not-warranted"),
+            ("undetermined, because coverage is unknown", "undetermined"),
+            ("Unwarranted. Nothing applies.", "not-warranted"),
+        ]:
+            self.assertEqual(norm(g.verdict, text), want, text)
+
     def test_placement(self):
         self.assertEqual(norm(g.placement, "For AppSec"), "appsec")
         self.assertEqual(norm(g.placement, "findings"), "findings")
@@ -78,6 +87,11 @@ class NegationsAfterTheLabel(unittest.TestCase):
 
     def test_sd_status(self):
         self.assertEqual(norm(g.sd_status, "Covered by SD-3; does not break its goals"), "covered:SD-3")
+
+    def test_verdict(self):
+        self.assertEqual(norm(g.verdict, "Warranted, not undetermined: crypto routes to review"), "warranted")
+        self.assertEqual(norm(g.verdict, "Undetermined; it is not warranted on known coverage"), "undetermined")
+        self.assertEqual(norm(g.verdict, "Not warranted, although warranted would apply if P02 were at risk"), "not-warranted")
 
     def test_placement(self):
         self.assertEqual(norm(g.placement, "Findings, not For AppSec"), "findings")

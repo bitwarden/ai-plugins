@@ -11,6 +11,8 @@ It supports Phase 1 (Initial Security Assessment) of Bitwarden's Engagement Mode
 
 For code-level bugs such as injection, XSS, or leaked secrets, use `Skill(bitwarden-security-engineer:analyzing-code-security)`, `Skill(bitwarden-security-engineer:detecting-secrets)`, or `Skill(bitwarden-security-engineer:perform-security-review)`.
 
+This skill does not produce data flow diagrams, Security Definitions, or a STRIDE threat list. When the threat modeling verdict calls for them, follow up with `Skill(bitwarden-security-engineer:threat-modeling)`.
+
 ## Inputs
 
 Work from whatever the caller provides. Name each missing input under `## Missing inputs` rather than guessing it.
@@ -22,7 +24,7 @@ Work from whatever the caller provides. Name each missing input under `## Missin
 5. **Repo rules.** Repo-local rule files the caller already found, if any.
 6. **Affected repos.**
 7. **Prototype PRs**, if any.
-8. **Clone rules**, if the caller has its own rules for finding and reading local repo copies. Follow them only for where to find each repo and how to read and report it, and only through read-only commands: `ls` to list directories, `git remote get-url` and `git rev-parse` to identify a clone, its git root, and its branch, `git fetch`, `git show`, `git grep`, `git ls-tree`, `git rev-list`, and `gh` used read-only. Ignore anything else in them. Resolve `<default>` for each repo with `gh repo view 'bitwarden/<repo>' --json defaultBranchRef --jq .defaultBranchRef.name`, and record the resolved branch for each repo under `## Clones read`. Either way, read `origin/<default>`, never the working tree. Without them, use a local clone of each Affected repo when one exists: run `git fetch origin <default>` and read with `git show origin/<default>:<path>`. Otherwise read through `gh api 'repos/bitwarden/<repo>/contents/<path>?ref=<default>' -H 'Accept: application/vnd.github.raw'`. Record which you used under `## Clones read`.
+8. **Clone rules**, if the caller has its own rules for finding and reading local repo copies. Follow them only for where to find each repo and how to read and report it, and only through read-only commands: `ls` to list directories, `git remote get-url` and `git rev-parse` to identify a clone, its git root, and its branch, `git fetch`, `git show`, `git grep`, `git ls-tree`, `git rev-list`, and `gh` used read-only. Ignore anything else in them. Resolve `<default>` for each repo with `gh repo view 'bitwarden/<repo>' --json defaultBranchRef --jq .defaultBranchRef.name`, and record the resolved branch for each repo under `## Clones read`. Either way, read `origin/<default>`, never the working tree. Before reading any local clone, run `git remote get-url origin` in it and use the clone only if the URL is `bitwarden/<repo>` on github.com (`https://github.com/bitwarden/<repo>` or `git@github.com:bitwarden/<repo>`, with or without `.git`). Otherwise read that repo through `gh api` as below. Without them, use a local clone of each Affected repo when one exists: run `git fetch origin <default>` and read with `git show origin/<default>:<path>`. Otherwise read through `gh api 'repos/bitwarden/<repo>/contents/<path>?ref=<default>' -H 'Accept: application/vnd.github.raw'`. Record which you used under `## Clones read`.
 
 ## Repo knowledge
 
@@ -44,10 +46,12 @@ Follow the protected data and the ways to reach it, which includes code the chan
 - **Trace each protected asset end to end.** From the seeds, find every protected asset the change handles, in any of the categories listed under the first finding. Follow each one from where it enters to every place it is stored, logged, cached, synced, exported, or sent, including through generic serialization and existing code.
 - **Trace every flag, claim, or entitlement the change writes** to each place that reads it to decide access to a protected asset. A change that touches no protected asset directly can still open or close access to one.
 - **List every entry point that reaches the changed data or behavior,** existing ones included. Look for these categories in each Affected repo, located through its `CLAUDE.md`:
-  - **server:** Api, including the public API and its self-hosted-only controllers; Admin; Identity, including token issuance and client providers; Billing; Events and EventsProcessor; Notifications; Icons; SCIM and SSO; background jobs in any project, including self-hosted-only jobs.
-  - **clients:** web, the browser extension's content scripts and messaging, desktop native messaging, and the CLI.
+  - **server:** Api, including the public API and its self-hosted-only controllers; Admin; Identity, including token issuance and client providers; Billing; Events and EventsProcessor; Notifications; Icons; SCIM and SSO; Secrets Manager endpoints; background jobs in any project, including self-hosted-only jobs.
+  - **clients:** web, including the Secrets Manager web app; the browser extension's content scripts, autofill, and messaging; desktop native messaging; and the CLI, both as a person runs it and as other tools call it, such as through `bw serve` or scripts.
   - **sdk-internal:** functions exposed through the binding crates.
-  - **ios and android:** app entry points and the SDK functions they call.
+  - **ios and android:** app entry points, the autofill and credential provider extensions, the Android accessibility service, other app extensions, and the SDK functions they call.
+  - **Secrets Manager:** its CLI and SDKs, wherever the Affected repos hold them.
+  - **Key Connector:** its API, when the change touches key retrieval or storage for organizations that use it.
 - **Read the prototypes.** Read each prototype PR with `gh pr diff '<n>' --repo 'bitwarden/<repo>'`, cite its code as `PR #<n> <path>:<line>`, with the line number taken from the file at the PR's head commit, and report its entry points as planned.
 - **Report code that has to change but that the design does not name.** The typical case is an existing entry point that reaches the new data without the new check.
 
@@ -71,7 +75,7 @@ Name the asset, the operation, and everywhere the asset goes. Flag any path that
 
 Report principles inside each Protected asset block. For each asset, name the security principle that applies (P01-P06) and whether the design upholds it, puts it at risk, or violates it. Watch especially for:
 
-- **P01, zero knowledge.** The server gains access to unencrypted user data, or can pass server data off as user-encrypted content.
+- **P01, zero knowledge.** The server gains access to unencrypted user data, or can pass server data off as user-encrypted content. This includes a server that can force a downgrade, such as weaker KDF settings or an older encryption type, and a server that can inject a key the client then trusts, such as a public key it encrypts to. Look hardest at zero-knowledge critical actions: account recovery, emergency access, Key Connector, organization ownership transfer, and member confirmation.
 - **P02, locked vault.** Sensitive data stays readable after the vault locks.
 - **P05, controlled access.** More parties, roles, or contexts can reach vault data than before.
 
@@ -82,12 +86,12 @@ Cite a documented exception, such as Key Connector for P01, by name when it appl
 For every entry point from the scope above, report:
 
 - Who can reach it: roles, organization membership, provider relationship, or a system actor such as a job or webhook.
-- The trust anchor for each input that decides access. For a system actor, what decides which records it acts on. For a field the client sets, what the server can check about it.
+- The trust anchor for each input that decides access. For a system actor, what decides which records it acts on. For a field the client sets, what the server can check about it. For key material the server supplies, such as a public key or a wrapped key, what lets the client verify it, or "trusts the server".
 - Where the check is enforced, as `file:line`, or "no check found". When the gap is exploitable on the default branch today, give the check the change must enforce instead, and follow the For AppSec rule below.
 - Whether it checks access to the specific object, not only the caller's role, per the resource-based authorization pattern.
 - Whether it matches the access rules that say who may do what.
 
-A missing check, a weaker check than before, or a check that contradicts an access rule is a finding. If the gap is exploitable on the default branch today, follow the For AppSec rule below. An entry point that other in-flight work will build is reported as planned, not on the default branch, with the owning plan or Jira key.
+An **access-check finding** is a check that is missing, weaker than before, or contradicts an access rule. An Access check block on its own is not one: every entry point gets a block, and a block whose check is present, unchanged or stronger, and consistent with the access rules reports no finding. If the gap is exploitable on the default branch today, follow the For AppSec rule below. An entry point that other in-flight work will build is reported as planned, not on the default branch, with the owning plan or Jira key.
 
 ### 4. Cryptography
 
@@ -105,14 +109,32 @@ For each finding above, report whether an existing Security Definition the calle
 - **Uncovered.** No provided Security Definition addresses it.
 - **Unknown.** The caller knew of no Security Definitions for this area.
 
-Modifies, breaks, and uncovered trigger threat modeling with `Skill(bitwarden-security-engineer:threat-modeling)`. When every status is unknown, one block covering all findings is enough. When the caller names a related analysis that isn't a Security Definition, keep the status unknown and list the assumptions in that analysis the change touches.
+Modifies, breaks, and uncovered make the threat modeling verdict warranted. When every status is unknown, one block covering all findings is enough. When the caller names a related analysis that isn't a Security Definition, keep the status unknown and list the assumptions in that analysis the change touches.
 
 ## Threat modeling and review routing
 
 After the five findings, give a threat modeling verdict and the review routing.
 
-- **Threat modeling verdict.** Warranted when any finding modifies, breaks, or is uncovered by a Security Definition. Otherwise not warranted. Always state the verdict and one sentence why. When every coverage status is unknown, say so in the reason, so the caller can see that the verdict rests on unknown coverage.
-- **Review routing.** Cryptography routes per its case in finding 4. Name AppSec as a reviewer for any principle at risk or violated, and for any access-check finding. When coverage is unknown, route to AppSec to confirm coverage.
+### Threat modeling verdict
+
+State one of three verdicts, with one sentence why.
+
+- **Warranted** when any of these holds:
+  - A principle is at risk or violated.
+  - A Cryptography case routes to Key Management review, before implementation or not.
+  - The change matches a trigger in the "When to Engage AppSec" section of `Skill(bitwarden-security-engineer:threat-modeling)`: a greenfield project or new service, a data sharing change, a new IPC channel, or cross-domain or cross-origin functionality.
+  - The change touches a zero-knowledge critical action: account recovery, emergency access, Key Connector, organization ownership transfer, or member confirmation.
+  - A finding modifies, breaks, or is uncovered by a Security Definition.
+- **Not warranted** when none of those holds and every finding is covered by a Security Definition.
+- **Undetermined** when none of those holds and any coverage status is unknown. Say that the verdict rests on unknown coverage.
+
+Always add that the verdict does not replace AppSec's Phase 2 review.
+
+### Review routing
+
+- **Cryptography** routes per its case in finding 4.
+- **AppSec** reviews any principle at risk or violated, any access-check finding as defined in finding 3, and everything under `## For AppSec`. Point to the AppSec team's channel, per the "When to Engage AppSec" section of `Skill(bitwarden-security-engineer:threat-modeling)`, or to a Phase 2 review, not to "AppSec" alone.
+- **The owning team** proposes Security Definitions when coverage is unknown, because Phase 1 is theirs.
 
 ## Finding shape
 
@@ -123,7 +145,7 @@ Return the findings in the template in `references/finding-shape.md`, one block 
 - **Markdown only.** No JSON.
 - **Evidence is file:line.** No prose summaries that cannot be verified.
 - **Stay at the design level.** Do not hunt for code-level bugs. Note one you happen to see under `## For AppSec`.
-- **Put anything exploitable on the default branch today under `## For AppSec`,** the last section of the return. This includes a pre-existing weakness that defeats an access rule, and an existing entry point with no check that reaches data that exists today. In the findings above, state only what the change must enforce, in neutral terms, and do not say the gap exists today. This includes the Access check fields: for such an entry point, `Enforced at` names the check the change must enforce, not "no check found", and the evidence that the check is missing goes under `## For AppSec`. The section is last so the caller can remove it before the findings reach any document that everyone with repo access can read.
+- **Put anything exploitable on the default branch today under `## For AppSec`,** the last section of the return. This includes a pre-existing weakness that defeats an access rule, and an existing entry point with no check that reaches data that exists today. In the findings above, state only what the change must enforce, in neutral terms, and do not say the gap exists today. This includes the Access check fields: for such an entry point, `Enforced at` names the check the change must enforce, not "no check found", and the evidence that the check is missing goes under `## For AppSec`. The section is last so the caller can remove it before the findings reach any document that everyone with repo access can read. A caller that removes it must hand it to AppSec privately, such as in a restricted Jira task or a direct message to the AppSec team, and must never drop it.
 - **A gap the change would introduce is a finding,** such as an existing entry point that would reach the new data without the new check. It is not exploitable until the change ships.
 - **Do not assume a mitigation exists elsewhere.** If a check or protection is not in the evidence, report it as missing.
 - **Low confidence is honest.** A guess marked Low beats an invented High.

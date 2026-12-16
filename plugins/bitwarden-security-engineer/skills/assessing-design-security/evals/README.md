@@ -6,7 +6,7 @@ These evals moved from `bitwarden/tech-breakdowns`, where this logic lived as th
 
 ## Files
 
-- `evals.json`: the four cases (crypto classification, AppSec split, Security Definition coverage, principles).
+- `evals.json`: the five cases (crypto classification, AppSec split, Security Definition coverage, principles, threat modeling verdict).
 - `fixtures/*-cases.md`: the case inputs a run sees.
 - `*-answer-key.json`: the expected answers. A run must not see these.
 - `grade_cases.py`: grades a run's markdown output against an answer key. Each field is graded by the label the run wrote first, so a later negation such as "does not break" does not change the grade.

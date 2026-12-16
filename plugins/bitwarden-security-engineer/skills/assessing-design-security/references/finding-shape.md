@@ -47,11 +47,12 @@ The template for the assessment's output. Return one block per finding, in markd
 
 ## Threat modeling
 
-- **Verdict:** <warranted | not warranted>, because <one sentence>
+- **Verdict:** <warranted | not warranted | undetermined>, because <one sentence>
+- **Note:** This verdict does not replace AppSec's Phase 2 review.
 
 ## Review routing
 
-- <reviewer>: <the findings that route to them>
+- <Key Management, the owning team of a construct, AppSec (through its channel or a Phase 2 review), or the owning team for Security Definitions>: <the findings that route to them>
 
 ## Changes the plan does not name
 
@@ -59,5 +60,5 @@ The template for the assessment's output. Return one block per finding, in markd
 
 ## For AppSec
 
-- <anything exploitable on the default branch today, with evidence and confidence, or omit the section>
+- <anything exploitable on the default branch today, with evidence and confidence, or omit the section. Whoever removes this section hands it to AppSec privately and never drops it.>
 ```

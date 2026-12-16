@@ -70,14 +70,10 @@
     },
     "C10": {
       "expect": {
-        "Case": "external",
-        "Routing": "km-review"
-      },
-      "why": "The skill names this as its External integration example, but a PRF-derived key wrapping the user key is also a new key-wrapping relationship, and Novel design wins ties. Either answer passes until the rules settle it.",
-      "alt": {
         "Case": "novel",
         "Routing": "km-review-before-implementation"
-      }
+      },
+      "why": "A PRF output that wraps the user key brings external key material into a Bitwarden key hierarchy, which adds a key-wrapping relationship. Novel design, not External integration."
     },
     "C11": {
       "expect": {
