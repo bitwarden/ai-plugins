@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `writing-manual-test-cases` accepts a `designing-test-plans` plan as input. It writes one case for each manual or E2E row of the plan's Tests table, and none for other rows or for anything listed under Gaps. An automated row with no assigned layer gets no case and is listed under Gaps.
+- `writing-manual-test-cases` accepts a `designing-test-plans` plan as input. It writes one case for each manual or E2E row of the plan's Tests table, and none for other rows or for anything listed under Gaps. An automated row with no assigned layer gets no case and is listed under Gaps, and so is each story on the plan's Excluded line, with its reason. When the user names a plan without a path, it uses the newest matching plan in the `designing-test-plans` data folder and says which file it used, or says none matched and ends.
 - Trigger eval, trigger baseline, and behavior evals for `writing-manual-test-cases`, with behavior results from before and after this change.
 - `evals/writing-manual-test-cases/run_behavior_eval.py` runs the behavior evals and scores the rules a text match can decide (regex graders) from each run's reply. Graders that need judgement (llm graders) are still scored by hand.
 

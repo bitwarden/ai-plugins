@@ -25,11 +25,11 @@ A grader counts as passed when it passed in all 3 runs.
 
 Total grader runs passed: 87 of 87 (39 regex, 48 llm). The no-stopping grader passed in all 6 runs of the two cases that carry it, against 0 of 9 in the baseline.
 
-This round reworked the graders: rules a text match can decide became regex graders, a rule shared by several cases now lives in one or two of them, and license-thin-story gained a grader that no case covers an operation the story does not state. The baseline graded a different set, so its per-case scores are not comparable and are left in baseline-2026-11-05.md. Earlier rounds on the old graders: 46 of 51 on 2026-11-09, then 75 of 75 on 2026-12-17 before the rework.
+This round reworked the graders: rules a text match can decide became regex graders, a rule shared by several cases now lives in one or two of them, and license-thin-story gained a grader that no case covers an operation the story does not state. The baseline graded a different set, so its per-case scores are not comparable and are left in baseline-2026-11-05.md. Earlier rounds on the old graders: 46 of 51 on 2026-11-09, then 75 of 75 on 2026-12-17 before the rework. A round on the reworked graders, before the last SKILL.md fixes (the example tag, the Type rule for any input other than a plan, a plan named without a path, and excluded stories under Gaps), also scored 87 of 87.
 
 ## Plan input
 
-plan-mixed-rows gives the skill a designing-test-plans plan with six rows. All 3 runs handled every row the same way:
+plan-mixed-rows gives the skill a designing-test-plans plan with six rows and one excluded story. All 3 runs handled every row the same way:
 
 | Row | Plan row                      | Result                                                  |
 | --- | ----------------------------- | ------------------------------------------------------- |
@@ -40,7 +40,7 @@ plan-mixed-rows gives the skill a designing-test-plans plan with six rows. All 3
 | T-5 | automated, Layer integration  | no case                                                 |
 | T-6 | automated, Layer not assigned | no case, listed under Gaps as "layer not assigned: T-6" |
 
-Every run also listed the plan's Unspecified item (no maximum folder name length) under Gaps, and every trace line included the story. No run assigned Smoke.
+Every run also listed the plan's Unspecified item (no maximum folder name length) and the excluded story (PM-90002, NOT READY, with its reason) under Gaps, and every trace line included the story. No run assigned Smoke.
 
 ## Trigger result
 

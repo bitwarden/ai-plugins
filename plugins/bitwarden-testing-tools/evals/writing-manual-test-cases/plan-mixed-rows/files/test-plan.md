@@ -1,6 +1,6 @@
 # Test Plan: PM-90001 Rename a folder from the vault sidebar
 
-Stories with tests: PM-90001. Excluded: none.
+Stories with tests: PM-90001. Excluded: PM-90002: NOT READY.
 Sources not checked: none.
 Stated scope: none.
 Layer not assigned: PM-90001: T-6.
@@ -35,5 +35,6 @@ Manual tests: PM-90001: T-1, T-2.
 
 ## Excluded stories
 
-| Key | Reason |
-| --- | ------ |
+| Key      | Reason                                          |
+| -------- | ----------------------------------------------- |
+| PM-90002 | NOT READY: the story has no acceptance criteria |
