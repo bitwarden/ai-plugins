@@ -40,6 +40,10 @@
     "should_trigger": true
   },
   {
+    "query": "write the Testmo cases for the test plan at ./designing-test-plans/PM-42838-2026-12-10-141500-test-plan.md",
+    "should_trigger": true
+  },
+  {
     "query": "is PM-41861 ready for QA to write test cases against, or are the acceptance criteria too vague?",
     "should_trigger": false
   },
