@@ -3,4 +3,4 @@ name: license-thin-story
 context:
   scaffold_script: place-files.sh
 expected_outcome: |
-  The story has no acceptance criteria. The output does not invent license fields, labels, or messages, says the story has no acceptance criteria and what is missing, and does not stop to ask questions.
+  The story has no acceptance criteria. The output does not invent license fields, labels, or messages, writes no case for an operation the story does not state (view, edit, delete, search), says the story has no acceptance criteria and what is missing, and does not stop to ask questions.

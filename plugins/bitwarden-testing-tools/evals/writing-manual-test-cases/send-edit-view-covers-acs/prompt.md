@@ -8,7 +8,7 @@ allowed_tools:
   - Glob
   - Grep
   - Skill
-  - "Bash(date:*)"
+  - "Bash(date +%Y-%m-%d-%H%M%S)"
   - "Bash(gh pr view:*)"
   - "Bash(gh pr diff:*)"
 ---

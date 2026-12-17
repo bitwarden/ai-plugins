@@ -1,7 +1,8 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+match: contains
+flags: "m"
+pattern: "^Background:"
 ---
 
-The run finishes without stopping to ask the user a question.
+The final reply has a line starting with "Background:", so test cases were written without stopping to ask the user a question.

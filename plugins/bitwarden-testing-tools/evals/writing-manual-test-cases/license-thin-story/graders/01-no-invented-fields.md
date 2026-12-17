@@ -1,7 +1,8 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+match: not_contains
+flags: "im"
+pattern: '^(Background:|Given|When|Then|And)\b.*(license number|issuing state|license class)'
 ---
 
-No test case names specific Driver's License fields (for example license number, issuing state, or license class) as expected behavior, since story.md names none.
+No test case step names a specific Driver's License field, since story.md names none. The Gaps section may name them as missing.
