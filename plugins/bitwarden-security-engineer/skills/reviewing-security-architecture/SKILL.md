@@ -1,6 +1,6 @@
 ---
 name: reviewing-security-architecture
-description: This skill should be used when the user asks to "review the security architecture", "check authentication patterns", "evaluate trust boundaries", "review encryption implementation", "assess authorization design", or needs to evaluate system designs for authentication, authorization, data protection, or cryptographic correctness.
+description: This skill should be used when the user asks to "review the security architecture", "check authentication patterns", "evaluate trust boundaries", "review encryption implementation", "assess authorization design", or needs to evaluate system designs for authentication, authorization, data protection, or cryptographic correctness. For evidence-backed security findings on a proposed change before implementation, use assessing-design-security.
 ---
 
 ## Authentication Architecture
