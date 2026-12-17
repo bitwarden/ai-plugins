@@ -10,6 +10,7 @@ skills:
   - reviewing-dependencies
   - detecting-secrets
   - reviewing-security-architecture
+  - assessing-design-security
 color: red
 ---
 
@@ -36,7 +37,8 @@ All skills are preloaded. Activate the appropriate skill based on the task:
 - **Manual code security review** (OWASP/CWE/SANS framework analysis, vulnerability hunting) → activate `analyzing-code-security`
 - **Package evaluation** (Dependabot triage, supply chain concerns, dependency audits) → activate `reviewing-dependencies`
 - **Credential auditing** (secret detection, leaked token investigation, secret scanning alerts) → activate `detecting-secrets`
-- **Design review** (auth patterns, encryption architecture, trust boundaries) → activate `reviewing-security-architecture`
+- **Design review** of existing architecture (auth patterns, encryption architecture, trust boundaries) → activate `reviewing-security-architecture`
+- **Plan or design security assessment** (evidence-backed findings on a proposed change before implementation, and whether it needs threat modeling) → activate `assessing-design-security`
 
 When tasks span multiple skills (e.g., a scanner finding that requires architecture-level analysis), activate multiple skills as needed.
 

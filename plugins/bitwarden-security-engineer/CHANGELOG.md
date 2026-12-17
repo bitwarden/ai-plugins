@@ -5,6 +5,22 @@ All notable changes to the `bitwarden-security-engineer` plugin will be document
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-08
+
+### Added
+
+- `assessing-design-security` skill: evidence-backed security assessment of a plan or design before implementation. Produces five findings (protected assets, principles, access checks, cryptography, Security Definition coverage) with `file:line` evidence, and says whether threat modeling is warranted. Moved from the Security scan reference in `bitwarden/tech-breakdowns` so any caller can use it, along with its evals. The moved grader now reads the label a run wrote first, so a later negation no longer fails a correct answer, and has regression tests
+- `assessing-design-security` threat modeling verdict: it is warranted when a principle is at risk or violated, cryptography routes to Key Management review, the change matches an Engagement Model trigger, or it touches a zero-knowledge critical action, as well as when a finding modifies, breaks, or is uncovered by a Security Definition. When none of those holds and coverage is unknown, the verdict is undetermined instead of not warranted, because Security Definitions usually aren't known. Every verdict notes that it does not replace Phase 2. A new verdict eval covers these rules
+- `assessing-design-security` review routing: AppSec reviews principles at risk or violated, access-check findings (a check that is missing, weaker, or contradicts an access rule), and the `## For AppSec` section, through its channel or a Phase 2 review. Unknown coverage routes to the owning team to propose Security Definitions. A caller that removes `## For AppSec` must hand it to AppSec privately and never drop it
+- `assessing-design-security` only reads a local clone whose `origin` is `bitwarden/<repo>` on github.com, and falls back to `gh api` otherwise. It names more entry points (autofill, accessibility, credential providers, app extensions, the CLI as other tools call it, Secrets Manager, Key Connector), watches for server-forced downgrades, server-injected keys, and zero-knowledge critical actions under P01, and asks what lets the client verify server-supplied key material. It also says it does not produce data flow diagrams, Security Definitions, or STRIDE
+- `assessing-design-security` cryptography routing: external key material that enters a Bitwarden key hierarchy, such as a WebAuthn PRF output, is Novel design, so the External integration case no longer uses it as an example. The crypto eval's C10 case now expects Novel design only
+
+### Changed
+
+- The agent routes plan and design security assessments to the new skill, and routes design review of existing architecture to `reviewing-security-architecture`
+- `threat-modeling` points to the new skill, in its description and in Phase 1, for evidence on a proposed change
+- `reviewing-security-architecture` points to the new skill in its description, for evidence on a proposed change
+
 ## [2.1.1] - 2026-12-07
 
 ### Changed
