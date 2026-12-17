@@ -1,6 +1,6 @@
 ---
 name: creating-pull-request
-description: 'Open a pull request from a branch in a Bitwarden repository. Use whenever the user wants a branch turned into a pull request, however they phrase it — "create a PR", "open a PR", "ship a draft", "ship it", "ready for review", "put it up for review", "get this in front of reviewers", "send it over to the team", "throw together a pull request", "wrap this branch up". Use it too when the user says the title and body are already settled and only the PR needs opening — the gate, the preview, and the submission still apply. Runs the required local code-review gate, takes the title, template body, and ai-review label from applying-pr-conventions, confirms a full submission preview, then pushes and runs gh pr create. Not for composing a title, body, or label when no PR is being opened (that is applying-pr-conventions), conceptual questions ("how do PRs work"), or managing existing PRs (status, merging, addressing comments).'
+description: 'Open a pull request from a branch in a Bitwarden repository. Use whenever the user wants a branch turned into a pull request, however they phrase it — "create a PR", "open a PR", "ship a draft", "ship it", "ready for review", "put it up for review", "get this in front of reviewers", "send it over to the team", "throw together a pull request", "wrap this branch up". Use it too when the user says the title and body are already settled and only the PR needs opening — the gate, the preview, and the submission still apply. Runs the required local code-review gate, takes the title, template body, and ai-review label from applying-pr-conventions, confirms a full submission preview, then pushes and runs gh pr create. Not for composing a title, body, or label when no PR is being opened (that is applying-pr-conventions), a chain of dependent pull requests (stacking-pull-requests), conceptual questions ("how do PRs work"), or managing existing PRs (status, merging, addressing comments).'
 ---
 
 # Creating a Pull Request
@@ -12,6 +12,17 @@ Neither is cheap to undo. A PR opened on unreviewed work buries the real problem
 ## Workflow
 
 Follow these steps in order. Each one produces information the next step needs, and the preview in Step 3 depends on all of them.
+
+**First, is this one pull request or a stack?** A **user-originated** request for a chain of dependent pull requests belongs to `Skill(stacking-pull-requests)` — hand off. Two invocations come from that skill rather than from the user, and neither is handed back; handing either one back is the loop this question exists to prevent:
+
+- **The stack path was tried and is unavailable for this run.** That skill is handing a single ordinary pull request _here_, so run the whole workflow, gate included.
+- **A single layer's gate, once per layer.** That skill runs Step 1b alone and returns — see the note under Step 1. It names itself when it calls; run 1b and its "After the review" bullets, then return rather than routing the layer back.
+
+**On a user-originated entry, phrasing is not the only signal — check the branch here, before anything else runs.** A user sitting on a layer of an existing stack reaches for this skill's own trigger phrases ("put it up for review"), and nothing about that wording says stack. Check `gh extension list` for a `github/gh-stack` row. Without it, continue into Step 1 as a single pull request and do not ask the user about stacks. With it, run `gh stack view --json`: if it exits `0` **and** its payload names the current branch, this branch is a layer, so hand off to `Skill(stacking-pull-requests)`. Exit `9` means the repository does not have stacked PRs enabled and says nothing about the branch, so ask the user whether this branch is one layer of a stack and hand off on yes or cannot say, passing their answer along. Any other status means not a layer, so continue into Step 1. Do not pipe the command when you need that status — the shell reports the last command's exit code, not `gh`'s.
+
+Two reasons this probe sits here rather than next to the submission. Step 4 passes no `--base`, so a layer submitted from this workflow opens against the repository default branch, carrying every lower layer's diff and landing outside the `gh stack` submission sequence that skill later tries to run. And a probe placed any later spends the whole gate first: preflight, a review scoped to every layer below, composed conventions, and a submission preview the user confirms — only to hand off and have the stack path re-gate all of it.
+
+**Skip the probe on the two entries above.** Both arrive already routed, and a handoff from here is the loop this question exists to prevent. The fallback entry is the one that bites: `stacking-pull-requests` Step 0 takes it after the user answered "no" to an exit `9`, and probing here would get `9` again and put the same question to a user who just answered it.
 
 ### Step 1 — Confirm preflight, then run the code-review gate
 
@@ -33,15 +44,21 @@ If preflight cannot be made to pass, stop and report the failure rather than ope
   - `Standard` — a typical feature, fix, docs, or config change: run `/bitwarden-code-review:code-review-local` (tell it to review the current branch's changes; there is no PR yet)
   - `Substantial` — architectural, cross-cutting, or security-touching: run `Skill(performing-multi-agent-code-review)`, telling it to review the full branch diff against `origin/HEAD` (not just uncommitted changes); there is no PR yet
 
+**Scoping to one layer of a stack.** When `stacking-pull-requests` drives this per layer, scope the review to that layer or it re-reviews every layer below. `Standard` takes `--base <parent-branch>`, unquoted, since `code-review-local` accepts no other form; `Substantial` takes its commit-range mode with `<parent-branch>..<layer-head>`. Validate both names against `^[A-Za-z0-9][A-Za-z0-9._/-]*$` before composing either, whichever source they came from, since they reach `git diff` in a shell. If either fails, run the review unscoped and report that back to the caller: the per-layer entry returns after 1b and never reaches Step 2, so `stacking-pull-requests` carries it into that layer's body itself.
+
 Present only these two options; do not add a skip option. Honor a skip only if the user volunteers one unprompted, then record it in the PR body's AI-assisted review section (Step 2) and surface it in the Step 3 preview. Never skip on your own initiative.
 
 After the review:
 
 - Assess the findings with the user before acting on any of them; a CRITICAL or IMPORTANT classification can still be scope creep, or wrong. `Skill(addressing-code-review-comments)` has the evaluation posture to apply — skip its comment-fetching section, since the findings are already in hand and there is no PR yet. Then address every finding that survives, or record why each is deferred in the PR body's AI-assisted review section (Step 2).
 - On the `Substantial` path only, you may re-run `Skill(performing-multi-agent-code-review)` with a different `--model-*` value for the highest-risk changes (auth, crypto, data handling, migrations); findings vary by model, so a second pass can catch what the first missed. Optional, never required.
-- If a review path wrote output into the repo, remove it before pushing so it never lands in a commit — but only files this run created (a `??` in `git status --porcelain`). Both review paths write outside the repo by default and print the full path of each file they wrote; cleanup is needed only when a printed path is inside the repo, and then remove only those files. Also remove `review-summary.md` and `review-inline-comments.md` from the repo root if an older `code-review-local` left them there. Never delete a tracked file of the same name.
+- If a review path wrote output into the repo, remove it before pushing, or before returning on the per-layer entry, so it never lands in a commit — but only files this run created (a `??` in `git status --porcelain`). Both review paths write outside the repo by default and print the full path of each file they wrote; cleanup is needed only when a printed path is inside the repo, and then remove only those files. Also remove `review-summary.md` and `review-inline-comments.md` from the repo root if an older `code-review-local` left them there. Never delete a tracked file of the same name.
 
 Each review path checks its own prerequisites and reports what to install if something is missing. If a path can't run, install what it reports or fall back to the other path and note the limitation in the PR body. If neither path is available, stop and prompt the user to install `bitwarden-code-review` (`/plugin install bitwarden-code-review@bitwarden-marketplace`) before continuing. Never silently skip the review.
+
+**One thing another delivery skill may do with this step:** run 1b alone. `stacking-pull-requests` does, once per layer, because the review gate is per pull request and a stack has N of them. It runs `perform-preflight` itself per layer, so do not also run 1a. Return after 1b's "After the review" bullets, including the cleanup, with the review path, deferred findings, and any scoping limitation, rather than continuing into Step 2.
+
+Otherwise the gate runs on every entry, including the stack-fallback case above, which bailed before its own gate.
 
 ### Step 2 — Compose the title, body, and label
 

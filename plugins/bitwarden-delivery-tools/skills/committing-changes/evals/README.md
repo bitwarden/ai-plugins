@@ -9,18 +9,46 @@ Two eval sets. Run the one that matches what changed.
 
 ## Trigger eval
 
-Does the skill activate on the right phrasings and stay silent on near-misses? `trigger-eval.json` holds 13 queries; `run_real_eval.py` runs them (see `../../creating-pull-request/evals/run_real_eval.py` for why this runner exists instead of the skill-creator harness); `baseline.json` is the last known-good run. Requires Python 3.10+ and an authenticated `claude` CLI.
+Does the skill activate on the right phrasings and stay silent on near-misses? `trigger-eval.json` holds 14 queries and `run_real_eval.py` runs them. See `../../creating-pull-request/evals/run_real_eval.py` for why this runner exists instead of the skill-creator harness. Requires Python 3.10+ and an authenticated `claude` CLI.
+
+**Not measurable here:** the `stacking-pull-requests` boundary. A correctly-routed stack phrasing invokes this skill once per layer, and the runner matches its token anywhere in the response, so a should-trigger stack query passes whether or not the exclusion has any effect.
+
+The runner sets no permission mode and the should-trigger queries are imperative ("stage these files and commit them"). Run it from a disposable repository with a local bare remote and uncommitted work, so a subprocess that acts on a query commits and pushes nowhere real. The fixture has to read as a Bitwarden repository, which its `CLAUDE.md` does, and leave `main` checked out, since one query says so:
 
 ```bash
-python3 run_real_eval.py --eval-set trigger-eval.json --runs-per-query 3 \
-  --num-workers 8 --timeout 60 --model claude-opus-4-7 > result.json
-
-diff <(jq -S . baseline.json) <(jq -S . result.json)
+S=$(mktemp -d) && cd "$S" && git init -q --bare origin.git
+git init -q -b main work && cd work
+git config user.email e@x && git config user.name t
+mkdir -p .github src
+printf '# Bitwarden example service\n\nA Bitwarden repository.\n' > CLAUDE.md
+printf '## Tracking\n\n## Objective\n' > .github/PULL_REQUEST_TEMPLATE.md
+printf 'export const noop = () => {};\n' > src/index.ts
+git add -A && git commit -qm "chore: scaffold"
+git remote add origin ../origin.git && git push -q -u origin main
+printf 'export const fix = () => 1;\n' > src/fix.ts && git add src/fix.ts
+printf 'export const noop = () => null;\n' > src/index.ts
 ```
+
+```bash
+python3 <evals>/run_real_eval.py \
+  --eval-set <evals>/trigger-eval.json \
+  --plugin-dir <repo>/plugins/bitwarden-delivery-tools \
+  --runs-per-query 3 \
+  --num-workers 8 \
+  --timeout 90 \
+  --model claude-opus-5-5 \
+  > result.json
+
+diff <(jq -S . <evals>/baseline.json) <(jq -S . result.json)
+```
+
+Spell out `<evals>` and `<repo>` as absolute paths; a relative `--plugin-dir` only resolves from inside this repository, which is where the run must not happen. `--plugin-dir` loads this plugin from the working tree rather than the installed cache, so a run measures the description under change. The summary records the model, plugin set, and runs per query, so changing any of them diffs against the baseline by design.
 
 Empty diff means no regression. Fix the description rather than the eval set; if a change is intentional, replace `baseline.json` in the same PR.
 
-**Known flaky query:** `create a new branch for the PM-33210 work before I start coding, nothing to commit yet` sits near the decision boundary and `baseline.json` records it at 1-of-3. A clean re-run can diff non-empty with no regression — judge that query by whether it stayed under the 0.5 threshold, not by byte equality.
+Without the `CLAUDE.md`, the skill's "Bitwarden repositories" scope does not match, and terse requests such as `git commit this, keep it short…` get a plain `git commit` instead. With another branch checked out, `I'm on main and want to commit this fix real quick` contradicts the repository and scores 0/3.
+
+**Known flaky query:** `create a new branch for the PM-33210 work before I start coding, nothing to commit yet` sits near the decision boundary and has scored both 0-of-3 and 1-of-3. Judge it by whether it stayed under the 0.5 threshold, not by byte equality.
 
 ## Behavior eval
 
