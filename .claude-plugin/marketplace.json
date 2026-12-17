@@ -164,6 +164,12 @@
       "source": "./plugins/bitwarden-code-authoring",
       "version": "0.1.0",
       "description": "Code authoring habits loaded into every session before any code is written: match the surrounding file, comment only the non-obvious, prove each test can fail, keep feature code with its owning team. A session-start hook, with no skills to invoke."
+    },
+    {
+      "name": "bitwarden-writing-tools",
+      "source": "./plugins/bitwarden-writing-tools",
+      "version": "1.0.0",
+      "description": "Technical writing tools for Bitwarden: lints engineering prose for AI-sounding language and unsupported claims, and fixes it in place"
     }
   ]
 }

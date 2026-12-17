@@ -1,0 +1,74 @@
+[
+  {
+    "query": "our changelog entry for 4.2 is super vague, 'various improvements and enhanced stability'. tighten docs/CHANGELOG.md so it only says what tools/diff-notes.txt backs up",
+    "should_trigger": true,
+    "files": {
+      "docs/CHANGELOG.md": "## 4.2\n\n- Various improvements and enhanced stability across the board.\n- Sync is now dramatically faster.\n",
+      "tools/diff-notes.txt": "- SyncService retries twice on HTTP 503.\n- No benchmarks were run.\n"
+    }
+  },
+  {
+    "query": "can you de-slop the onboarding wiki page at docs/wiki/onboarding.md? way too many 'delve' and 'in today's fast-paced landscape' vibes",
+    "should_trigger": true,
+    "files": {
+      "docs/wiki/onboarding.md": "# Notes\n\nIn today's fast-paced landscape, our robust platform seamlessly empowers teams. It is important to note that the sync service retries twice.\n"
+    }
+  },
+  {
+    "query": "Before I post this to #eng-announce, tone down the hype in my postmortem summary at docs/postmortems/2026-11-14-sync-outage.md. Keep the timeline exactly as is.",
+    "should_trigger": true,
+    "files": {
+      "docs/postmortems/2026-11-14-sync-outage.md": "# Notes\n\nIn today's fast-paced landscape, our robust platform seamlessly empowers teams. It is important to note that the sync service retries twice.\n\n## Timeline\n\n- 02:14 UTC alert fired.\n- 02:31 UTC rollback finished.\n"
+    }
+  },
+  {
+    "query": "I wrote the intro of rfcs/0007-device-trust.md at 1am and it's full of em dashes and 'this isn't just X, it's Y'. make it sound like an engineer wrote it, not a press release",
+    "should_trigger": true,
+    "files": {
+      "rfcs/0007-device-trust.md": "# Device trust\n\nThis isn't just a login change — it's a rethink of trust. Devices are approved by an admin before first unlock.\n"
+    }
+  },
+  {
+    "query": "make our README more exciting for the Product Hunt launch next week, add some punch and a tagline at the top",
+    "should_trigger": false,
+    "files": {
+      "README.md": "# vault-export\n\nExports a vault to CSV.\n"
+    }
+  },
+  {
+    "query": "Rewrite docs/api/auth.md for a non-technical audience, our sales team needs to be able to explain SSO to customers",
+    "should_trigger": false,
+    "files": {
+      "docs/api/auth.md": "# Auth\n\nThe API accepts OIDC tokens from the configured IdP.\n"
+    }
+  },
+  {
+    "query": "check everything under docs/ for broken relative links and dead anchors and give me a list",
+    "should_trigger": false,
+    "files": {
+      "docs/a.md": "See [b](b.md#setup).\n",
+      "docs/b.md": "# B\n"
+    }
+  },
+  {
+    "query": "is the decision in docs/adr/0044-outbox.md actually sound? I'm worried the outbox pattern is overkill for our message volume",
+    "should_trigger": false,
+    "files": {
+      "docs/adr/0044-outbox.md": "# Outbox\n\nWe will use a transactional outbox for audit events.\n"
+    }
+  },
+  {
+    "query": "Add XML doc comments to every public method in src/Core/Services/DeviceService.cs, there are none right now",
+    "should_trigger": false,
+    "files": {
+      "src/Core/Services/DeviceService.cs": "public class DeviceService\n{\n    public Task ApproveAsync(Guid id) => Task.CompletedTask;\n}\n"
+    }
+  },
+  {
+    "query": "convert docs/runbooks/failover.md from markdown to Confluence wiki markup so I can paste it into the ops space",
+    "should_trigger": false,
+    "files": {
+      "docs/runbooks/failover.md": "# Failover\n\n1. Promote the replica.\n2. Update DNS.\n"
+    }
+  }
+]

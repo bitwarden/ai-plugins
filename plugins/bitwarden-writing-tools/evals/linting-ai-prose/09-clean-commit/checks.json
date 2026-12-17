@@ -1,0 +1,9 @@
+{
+  "source": "files/commit-msg.txt",
+  "post": [
+    {
+      "id": "09-byte-identical",
+      "type": "byte_identical"
+    }
+  ]
+}

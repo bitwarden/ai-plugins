@@ -1,0 +1,9 @@
+{
+  "source": "files/local-storage.md",
+  "post": [
+    {
+      "id": "04-byte-identical",
+      "type": "byte_identical"
+    }
+  ]
+}
