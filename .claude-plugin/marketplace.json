@@ -48,7 +48,7 @@
     {
       "name": "bitwarden-atlassian-tools",
       "source": "./plugins/bitwarden-atlassian-tools",
-      "version": "2.9.1",
+      "version": "2.9.2",
       "description": "Atlassian access via MCP server with deep Jira issue research skill, JQL search, Confluence pages, CQL search, attachments, and opt-in Jira write tools"
     },
     {
@@ -158,6 +158,12 @@
       "source": "./plugins/bitwarden-beads-tools",
       "version": "0.1.0",
       "description": "Tools that complement the beads (bd) issue tracker in Claude Code, including a live pane and status line of the project's open, in-progress, and blocked beads."
+    },
+    {
+      "name": "bitwarden-code-authoring",
+      "source": "./plugins/bitwarden-code-authoring",
+      "version": "0.1.0",
+      "description": "Code authoring habits loaded into every session before any code is written: match the surrounding file, comment only the non-obvious, prove each test can fail, keep feature code with its owning team. A session-start hook, with no skills to invoke."
     },
     {
       "name": "bitwarden-writing-tools",

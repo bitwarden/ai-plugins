@@ -71,6 +71,18 @@ Every `graders` list opens with a copy of the three graders in `universal.json`:
 
 `tools/postgrade.py` reads the kept workspaces and runs each case's `checks.json` on the edited file (the reply for 06), plus deletion hygiene: no empty bullet or heading, no heading that lost its blank line, no stray space, word count within 5 percent. `word_growth` in `checks.json` raises that limit for one case; 10 sets 1.15, because correcting its false guarantee from the notes adds about 25 words to a 166-word file. A check with `"section": "## Heading"` runs on that section only, and one with `"outside_section"` runs on the file without it. Both arms are graded, so the report shows what the skill adds.
 
+## Baselines
+
+`baseline.json` holds the trigger results and `behavior-baseline.json` the with and without counts per case, both keyed by model. Only Opus 5.5 and Sonnet 5.5 have one. Refresh both whenever `SKILL.md`, including its description, changes. `content` counts every check except the with-only indicators and `U3-one-line-reply`, and `exact_reply` counts `U3-one-line-reply` for the with-skill arm.
+
+After a run with `--out $OUT/triggers.json` and an A/B run into `$OUT/ab`, diff against the stored numbers:
+
+```bash
+diff <(jq -S '.["claude-opus-5-5"]["trigger-evals.json"]' $S/baseline.json) <(jq -S . $OUT/triggers.json)
+diff <(jq -S '.["claude-opus-5-5"] | del(.recorded, .grader_model, .skill_ref, .runs_per_arm)' $S/behavior-baseline.json) \
+  <(python3 $S/tools/summarize_ab.py $OUT/ab/results.json | jq -S .)
+```
+
 ## Add a case
 
 1. `NN-name/` with `files/`, `prompt.md`, `prompt-baseline.md`, `scaffold.sh` (copy one), `case.yaml`, `checks.json`. A pasted-text case takes `source.txt` instead of `files/` and `scaffold.sh`, with the input inlined in `prompt.md`. `name` in `case.yaml` equals the directory name.
