@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: plan-mixed-rows
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  One case for each manual or E2E row of the plan and none for the unit, integration, or layer-not-assigned rows. Type and Automation Type follow Method and Kind, no case is Smoke, the layer-not-assigned row, the Unspecified item, and the excluded story with its reason are listed under Gaps, and the run does not stop to ask questions.
