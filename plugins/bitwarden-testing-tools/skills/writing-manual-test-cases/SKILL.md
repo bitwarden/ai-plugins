@@ -28,7 +28,7 @@ Run these steps in a single pass. Never stop to ask the user a question. When so
 1. **Check the save path first.** If `${CLAUDE_PLUGIN_DATA}` in this skill's text was not replaced with a real path (the save directory `${CLAUDE_PLUGIN_DATA}/writing-manual-test-cases/` still contains `${` or starts with `/writing-manual-test-cases`), stop with a clear error that this skill must run from the installed plugin. Do not check it with `echo`, `printenv`, or any Bash command; Claude Code fills in the variable in the skill text and does not pass it to Bash. Do not fall back to any other folder.
 2. **Read the input** (see [Resolving the input](#resolving-the-input)).
 3. **Write the cases** following the rules below.
-4. **List gaps:** if the input has no acceptance criteria, say so as the first gap. Then list anything the input does not state that an expected result depends on (another client, tier, role, flag state, exact behavior), plus every item from the plan's Unspecified table, every automated row on its Layer not assigned line, and every story on its Excluded line with its reason, if a plan was given. The default tier and client in Background are not gaps.
+4. **List gaps:** if the input has no acceptance criteria, say so as the first gap. Then list anything the input does not state that an expected result depends on (another client, tier, role, flag state, exact behavior), plus every item from the plan's Unspecified table, every automated row on its Layer not assigned line, and every row of its Excluded stories table with its Reason, if a plan was given. The default tier and client in Background are not gaps.
 5. **Write both output files** (see [Output files](#output-files)) and give their full paths. If a write fails, say so and return the full contents of both files in the reply instead.
 
 ## Gherkin best practices
@@ -55,12 +55,12 @@ And appears in the vault list
 - Many separate scenarios, one behavior per case.
 - Keep test data generic — no specific emails, passwords, item names, or org names.
 - Keep steps concise. Form submissions are one step ("submits the form with valid credentials"), not a field-by-field walkthrough.
-- Use the lowest subscription tier sufficient to exercise the feature (Free over Premium over Enterprise).
+- Use the lowest subscription tier sufficient to exercise the feature (Free over Premium over Enterprise). If the input names no client, use the Web Vault.
 - Do not write cases for browser compatibility, for confirming pages still load, or for internet connectivity loss.
 - When quoting a requirement, reference it by its source (ticket field, AC number, PR).
 - From a plan: each qualifying Tests-table row (manual Method or E2E Layer, including suffixed rows such as T-3a) becomes exactly one case. Never add a case the plan doesn't have, and never merge two rows into one case.
 - Nothing invented: do not state exact messages, field lists, button labels, limits, user feedback, or behavior the input does not state. From a bug report, write cases only for the defect: when it does not state the fixed behavior, assert only that the defect no longer happens, and add no positive-control cases. From a story, write cases only for operations the story states; list other operations (view, edit, delete, search and the like) under Gaps. Edge and negative cases built from stated behavior are allowed when working from a story without a plan, but not when their expected outcome is something you list under Gaps.
-- Never write a case for something you list under Gaps. If the input doesn't name another client, existing items, organizations, roles, tiers, or a flag state that the expected result depends on, list it as a gap and write no case for it. The default tier and client in Background (see the lowest-tier rule above) are not invention and are not gaps.
+- Never write a case for something you list under Gaps. If the input doesn't name another client, existing items, organizations, roles, tiers, or a flag state that the expected result depends on, list it as a gap and write no case for it. The default tier and client in Background (see the lowest-tier and default-client rule above) are not invention and are not gaps.
 
 ## Classification
 

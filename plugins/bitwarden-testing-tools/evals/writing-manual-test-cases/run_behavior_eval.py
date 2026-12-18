@@ -77,6 +77,16 @@ def prompt_tools(prompt_path: Path) -> list:
     return tools
 
 
+def prompt_setting(prompt_path: Path, key: str) -> int:
+    """Read a number such as max_turns from the prompt's settings block."""
+    for line in prompt_path.read_text().splitlines()[1:]:
+        if line.strip() == "---":
+            break
+        if line.startswith(key + ":"):
+            return int(line.split(":", 1)[1])
+    sys.exit(f"{prompt_path}: {key} is missing")
+
+
 def input_paths(files_dir: Path) -> set:
     if not files_dir.is_dir():
         return set()
@@ -141,6 +151,7 @@ def run_once(prompt: str, files_dir: Path, run_dir: Path, args) -> dict:
             # A headless run cannot answer a permission prompt.
             "--permission-mode", "dontAsk",
             "--allowedTools", *args.tools,
+            "--max-turns", str(args.max_turns),
             # Leaves out user settings, personal skills, installed plugins and
             # the user CLAUDE.md. --plugin-dir still loads the plugin.
             "--setting-sources", "project,local",
@@ -154,7 +165,7 @@ def run_once(prompt: str, files_dir: Path, run_dir: Path, args) -> dict:
                 env=env, start_new_session=True,
             )
             try:
-                process.wait(timeout=args.timeout)
+                process.wait(timeout=args.case_timeout)
             except subprocess.TimeoutExpired:
                 timed_out = True
             finally:
@@ -179,6 +190,7 @@ def run_once(prompt: str, files_dir: Path, run_dir: Path, args) -> dict:
             "exit_code": None if timed_out else process.returncode,
             "duration_seconds": duration,
             "timed_out": timed_out,
+            "timeout_seconds": args.case_timeout,
             "created_files": created,
         }
     finally:
@@ -191,7 +203,8 @@ def main():
     parser.add_argument("--plugin-dir", default=str(PLUGIN_DIR))
     parser.add_argument("--model", default="claude-opus-5-5")
     parser.add_argument("--runs", type=int, default=3)
-    parser.add_argument("--timeout", type=int, default=600)
+    parser.add_argument("--timeout", type=int,
+                        help="Override each prompt.md timeout_seconds.")
     parser.add_argument("--case", help="Only run cases whose folder name contains this string.")
     args = parser.parse_args()
 
@@ -207,6 +220,9 @@ def main():
                  + (f" matching '{args.case}'" if args.case else ""))
 
     tools = {case.name: prompt_tools(case / "prompt.md") for case in cases}
+    settings = {case.name: (prompt_setting(case / "prompt.md", "max_turns"),
+                            args.timeout or prompt_setting(case / "prompt.md", "timeout_seconds"))
+                for case in cases}
 
     summary = {
         "started": datetime.now().isoformat(timespec="seconds"),
@@ -221,6 +237,7 @@ def main():
     for case in cases:
         prompt = prompt_body(case / "prompt.md")
         args.tools = tools[case.name]
+        args.max_turns, args.case_timeout = settings[case.name]
         print(f"[{case.name}] allowedTools: {args.tools}", file=sys.stderr, flush=True)
         summary["cases"][case.name] = []
         for n in range(1, args.runs + 1):

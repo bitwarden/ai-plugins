@@ -142,14 +142,15 @@ checks what it writes. A case folder has:
 `claude plugin eval` reads this layout but cannot log in from its sandbox here (it stops with
 `auth_failed`), so `writing-manual-test-cases/run_behavior_eval.py` runs the cases instead. It runs
 each prompt through `claude -p` in a fresh temp directory with `--plugin-dir`,
-`--permission-mode dontAsk`, the prompt's `allowed_tools`, and `--setting-sources project,local`, so
+`--permission-mode dontAsk`, the prompt's `allowed_tools` and `max_turns`, and `--setting-sources project,local`, so
 no user settings, personal skills, installed plugins, or user CLAUDE.md load. Run it from a
 separate terminal, not inside a Claude Code session, and keep the Mac awake: the timeout counts
-only awake time, so a sleep stalls the run.
+only awake time, so a sleep stalls the run. Each run's timeout is the prompt's `timeout_seconds`
+unless `--timeout` overrides it.
 
 ```bash
 cd writing-manual-test-cases
-caffeinate -i python3 -I run_behavior_eval.py --runs 3 --model claude-opus-5-5 --timeout 600 \
+caffeinate -i python3 -I run_behavior_eval.py --runs 3 --model claude-opus-5-5 \
   --out-dir <results dir>
 ```
 

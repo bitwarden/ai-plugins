@@ -1,10 +1,10 @@
 # Behavior baseline: writing-manual-test-cases, 2026-12-17
 
 Skill under test: plugins/bitwarden-testing-tools/skills/writing-manual-test-cases/SKILL.md with this change.
-Model: claude-opus-5-5. Runs per case: 3. Timeout: 600s.
+Model: claude-opus-5-5. Runs per case: 3. Timeout 600s and 20 turns, from each case's prompt.md.
 Runner: run_behavior_eval.py in this folder (claude -p with --plugin-dir and --permission-mode dontAsk).
 Scoring: run_behavior_eval.py scores the regex graders against each run's final reply and writes them to summary.json. The llm graders were scored by hand from the same reply.
-Behavior runs: 2026-12-17. The eval prompts allow only the skill's own tools (Read, Write, Glob, Grep, its three Bash commands) plus Skill to load it.
+Behavior runs: 2026-12-18. The eval prompts allow only the skill's own tools (Read, Write, Glob, Grep, its three Bash commands) plus Skill to load it.
 Setting sources: project,local only, so no user-level settings, personal skills, installed plugins, or user CLAUDE.md were loaded.
 The runs ran from a separate terminal, not inside a Claude Code session, with the Mac kept awake. The runner's timeout counts only awake time, so a sleep stalls a run.
 
@@ -25,7 +25,7 @@ A grader counts as passed when it passed in all 3 runs.
 
 Total grader runs passed: 87 of 87 (39 regex, 48 llm). The no-stopping grader passed in all 6 runs of the two cases that carry it, against 0 of 9 in the baseline.
 
-This round reworked the graders: rules a text match can decide became regex graders, a rule shared by several cases now lives in one or two of them, and license-thin-story gained a grader that no case covers an operation the story does not state. The baseline graded a different set, so its per-case scores are not comparable and are left in baseline-2026-11-05.md. Earlier rounds on the old graders: 46 of 51 on 2026-11-09, then 75 of 75 on 2026-12-17 before the rework. A round on the reworked graders, before the last SKILL.md fixes (the example tag, the Type rule for any input other than a plan, a plan named without a path, and excluded stories under Gaps), also scored 87 of 87.
+This round reworked the graders: rules a text match can decide became regex graders, a rule shared by several cases now lives in one or two of them, and license-thin-story gained a grader that no case covers an operation the story does not state. The baseline graded a different set, so its per-case scores are not comparable and are left in baseline-2026-11-05.md. Earlier rounds on the old graders: 46 of 51 on 2026-11-09, then 75 of 75 on 2026-12-17 before the rework. Two rounds on the reworked graders also scored 87 of 87: one before the example tag, the Type rule for any input other than a plan, a plan named without a path, and excluded stories under Gaps, and one before the Web Vault default client and the Excluded stories table rule.
 
 ## Plan input
 
