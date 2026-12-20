@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `committing-changes` writes the commit body's reason only from the user, the ticket, the code or a code comment, and leaves the body out when none of them gives it.
-- `applying-pr-conventions` writes the reason for the change in the PR body from the same sources, and leaves it out when none of them gives it.
+- `committing-changes` takes the commit body's reason from, in order of precedence, the user, the work in the session, the ticket, a code comment, and facts the code shows. It leaves the body out when none of them gives a reason, and the first commit on a branch needs a body only when one does.
+- `applying-pr-conventions` takes the reason for the change in the PR body from the same list, and leaves it out when none of them gives one.
 
 ## [4.2.1] - 2026-12-15
 

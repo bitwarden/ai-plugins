@@ -39,7 +39,14 @@ A caller that can't show the message to the author, such as an unattended landin
 1. **Ticket prefix**: Always include `[PM-XXXXX]` matching the Jira ticket
 2. **Type keyword**: Invoke `Skill(labeling-changes)` to pick the conventional commit type.
 3. **Never a `VULN-*` key**: whatever the security verdict, don't use a `VULN-*` key as the ticket prefix. It links a public commit to the vulnerability record. Use the engineering ticket, or drop the bracket.
-4. **Reason from a source**: write the why from the user, the ticket, the code or a code comment. If none of them gives it, leave the body out.
+4. **Reason from a source**: take the why from these sources. When they disagree, the earlier one wins.
+   1. What the user said or confirmed.
+   2. The work in this session: the changes made and the tool output, not your own explanations of them.
+   3. The ticket.
+   4. A code comment.
+   5. The code, for a fact it shows, such as the defect that a fix removes, never for the motive behind the change.
+
+   If none of them gives the why, leave the body out.
 
 ### Examples
 
@@ -62,7 +69,7 @@ Ambiguous cases — choosing between similar types:
 
 ### Followup Commits
 
-Only the first commit on a branch needs the full format (ticket prefix, type keyword, body). Subsequent commits can use a short, descriptive summary with no prefix or body required. When the disclosure policy applied to the change, its wording rules still govern what that summary says; the prefix stays optional.
+Only the first commit on a branch needs the full format: ticket prefix, type keyword, and a body when rule 4 gives a reason. Subsequent commits can use a short, descriptive summary with no prefix or body required. When the disclosure policy applied to the change, its wording rules still govern what that summary says; the prefix stays optional.
 
 ```
 Update error handling in login flow
