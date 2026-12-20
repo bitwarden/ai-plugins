@@ -5,6 +5,13 @@ All notable changes to the `bitwarden-delivery-tools` plugin will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.2.2] - 2026-12-20
+
+### Changed
+
+- `committing-changes` writes the commit body's reason only from the user, the ticket, the code or a code comment, and leaves the body out when none of them gives it.
+- `applying-pr-conventions` writes the reason for the change in the PR body from the same sources, and leaves it out when none of them gives it.
+
 ## [4.2.1] - 2026-12-15
 
 ### Fixed
