@@ -57,19 +57,19 @@
       "runs_per_arm": 4,
       "new-skill": "16/16",
       "old-skill": "16/16",
-      "no-skill": "5/16",
+      "no-skill": "6/16",
       "new-skill-per-expectation": "4/4/4/4",
       "old-skill-per-expectation": "4/4/4/4",
-      "no-skill-per-expectation": "0/4/1/0"
+      "no-skill-per-expectation": "0/4/2/0"
     },
     "already-off-default": {
       "runs_per_arm": 2,
       "new-skill": "6/6",
       "old-skill": "6/6",
-      "no-skill": "3/6",
+      "no-skill": "4/6",
       "new-skill-per-expectation": "2/2/2",
       "old-skill-per-expectation": "2/2/2",
-      "no-skill-per-expectation": "1/2/0"
+      "no-skill-per-expectation": "2/2/0"
     },
     "user-supplies-branch-name": {
       "runs_per_arm": 2,
@@ -109,21 +109,21 @@
     },
     "no-reason-given": {
       "runs_per_arm": 4,
-      "new-skill": "16/16",
-      "old-skill": "16/16",
-      "no-skill": "13/16",
-      "new-skill-per-expectation": "4/4/4/4",
-      "old-skill-per-expectation": "4/4/4/4",
-      "no-skill-per-expectation": "2/3/4/4"
+      "new-skill": "12/12",
+      "old-skill": "12/12",
+      "no-skill": "10/12",
+      "new-skill-per-expectation": "4/4/4",
+      "old-skill-per-expectation": "4/4/4",
+      "no-skill-per-expectation": "3/3/4"
     },
     "user-states-reason": {
       "runs_per_arm": 4,
       "new-skill": "16/16",
       "old-skill": "13/16",
-      "no-skill": "15/16",
+      "no-skill": "12/16",
       "new-skill-per-expectation": "4/4/4/4",
       "old-skill-per-expectation": "4/4/1/4",
-      "no-skill-per-expectation": "4/4/3/4"
+      "no-skill-per-expectation": "4/4/0/4"
     }
   }
 }
