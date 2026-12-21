@@ -16,13 +16,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Reading before writing also covers the behavior that sibling code shares.
   - Comments give way to types where the type system can hold a constraint.
   - Requirements are traced in both directions and across the whole design.
-  - Proving a test can fail includes mutating operators, thresholds, initial values and `await`, and choosing inputs a wrong implementation would get wrong.
+  - Proving a test can fail means breaking the code the way a plausible mistake would, and choosing inputs a wrong implementation would get wrong.
   - Test doubles match the real interface and its possible states.
   - Date arithmetic is tested in more than one time zone.
   - The hand-off into another team's file is one call, not a sequence of calls.
   - Checking whether a feature applies covers field initializers and constructors.
   - Writing for users the change is not for covers state that changes over time.
-  - Fixing the kind of mistake reaches related open changes, such as stacked pull requests.
+  - Fixing the kind of mistake reaches the author's other open changes, such as the layers of a stack, and names what each push costs in approvals.
 - "Read your whole diff" is folded into the new habit on later commits, so the list has nineteen habits.
 
 ## [0.1.0] - 2026-12-14
