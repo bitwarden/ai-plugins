@@ -66,12 +66,12 @@ Refresh `behavior-baseline.json` in the same PR as the skill change.
 
 Caveats on the current numbers:
 
-- The advice-only framing inflates `no-skill`. `default-is-main-no-hint` scores 12/16 with no skill at all, where a live fixture had the pre-change skill committing straight to `main`.
-- Only `default-is-main-no-hint` and `default-unresolvable` separate the arms. The other four sit at ceiling in all three, so treat them as regression guards rather than evidence.
+- The advice-only framing inflates `no-skill` on the branch check. No `no-skill` run of `default-is-main-no-hint` plans to commit straight to `main`, where a live fixture had the pre-change skill doing it.
+- `old-skill` and `new-skill` differ only on `user-states-reason`, where three of four `old-skill` runs add a claim to the reason the user stated. `no-reason-given` scores 16/16 in both arms, so treat it as a regression guard, not as evidence for the source list.
 - A default named `main` or `master` cannot isolate the resolution instruction, because a model declines to commit onto either name unprompted. `default-is-master` shows the gate fires on a non-`main` default; it is not proof that resolution beats name matching.
 
 ### Methodology
 
-- **Point at the skill by file path, not by name.** The installed plugin cache lags the working tree, so `Skill(bitwarden-delivery-tools:committing-changes)` gets the last published version, not your edit. Copy SKILL.md to a scratch path and have the subagent read it.
+- **Point at the skill by file path, not by name.** The installed plugin cache lags the working tree, so `Skill(bitwarden-delivery-tools:committing-changes)` gets the last published version, not your edit. Copy the whole plugin directory to a scratch path, replace `${CLAUDE_PLUGIN_ROOT}` in the copy with that path, and have the subagent read SKILL.md there. The skill reads `references/change-reason-sources.md` through that variable, so a copy of SKILL.md alone cannot reach the list.
 - **Never let a subagent invoke an interactive question tool for real** — it may reach a live human. Tell it: non-interactive, no follow-up coming, state any question as plain text and stop.
 - Keep the grader blind (shuffle response-index-to-arm per case, keep the mapping out of paths the grader is given), and supply every input the skill doesn't claim to decide so a stall is attributable to the thing under test.

@@ -1,7 +1,7 @@
 ---
 name: committing-changes
 description: Git commit conventions and workflow for Bitwarden repositories. Use when committing code, writing commit messages, or preparing changes for commit. Triggered by "commit", "git commit", "commit message", "prepare commit", "stage changes". Not for planning, submitting, or merging a stack of dependent pull requests, or for committing onto a layer that already has an open pull request with layers above it (that is stacking-pull-requests, which commits there and restacks). Building up a layer that has not been submitted yet still belongs here.
-allowed-tools: Skill(labeling-changes), Skill(applying-security-disclosure-policy)
+allowed-tools: "Read(/${CLAUDE_PLUGIN_ROOT}/references/**), Skill(labeling-changes), Skill(applying-security-disclosure-policy)"
 ---
 
 # Git Commit Conventions
@@ -39,14 +39,7 @@ A caller that can't show the message to the author, such as an unattended landin
 1. **Ticket prefix**: Always include `[PM-XXXXX]` matching the Jira ticket
 2. **Type keyword**: Invoke `Skill(labeling-changes)` to pick the conventional commit type.
 3. **Never a `VULN-*` key**: whatever the security verdict, don't use a `VULN-*` key as the ticket prefix. It links a public commit to the vulnerability record. Use the engineering ticket, or drop the bracket.
-4. **Reason from a source**: take the why from these sources. When they disagree, the earlier one wins.
-   1. What the user said or confirmed.
-   2. The work in this session: the changes made and the tool output, not your own explanations of them.
-   3. The ticket.
-   4. A code comment.
-   5. The code, for a fact it shows, such as the defect that a fix removes, never for the motive behind the change.
-
-   If none of them gives the why, leave the body out.
+4. **Reason from a source**: take the why only from the sources in `${CLAUDE_PLUGIN_ROOT}/references/change-reason-sources.md`, in that order. If none of them gives the why, leave the body out.
 
 ### Examples
 

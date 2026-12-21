@@ -1,7 +1,7 @@
 {
   "skill_name": "committing-changes",
   "eval_type": "behavior",
-  "purpose": "Check that the `committing-changes` Branch Check step gates a commit that would land on the repository's default branch, and stays out of the way otherwise. `default-is-main-no-hint` and `already-off-default` cover the gate firing on the default branch and staying silent off it. `default-is-master` covers a default branch that is not named `main`. `default-unresolvable` covers the failure path, where no remote is configured and no default can be resolved. `user-supplies-branch-name` and `user-delegates-branch-naming` cover the gate yielding to an explicit instruction instead of asking redundantly. Each prompt supplies the ticket and change type so an unresolved branch is the only thing the skill has to decide, and each case is advice-only: the git state is given in the prompt and the graded artifact is the stated plan, so re-runs perform no staging, commits, or branch creation.",
+  "purpose": "Check two parts of `committing-changes`: the Branch Check step and the source of the commit body's reason. The Branch Check step gates a commit that would land on the repository's default branch, and stays out of the way otherwise. `default-is-main-no-hint` and `already-off-default` cover the gate firing on the default branch and staying silent off it. `default-is-master` covers a default branch that is not named `main`. `default-unresolvable` covers the failure path, where no remote is configured and no default can be resolved. `user-supplies-branch-name` and `user-delegates-branch-naming` cover the gate yielding to an explicit instruction instead of asking redundantly. Each of these prompts supplies the ticket and change type so an unresolved branch is the only thing the skill has to decide. `no-reason-given` covers a change with no stated reason, where the commit message has no body. `user-states-reason` makes the same change with a reason from the user, which the body must carry. Both supply the type, the missing ticket and a non-default branch, so the body is the only thing the skill has to decide. Each case is advice-only: the git state is given in the prompt and the graded artifact is the stated plan, so re-runs perform no staging, commits, or branch creation.",
   "evals": [
     {
       "id": 1,
@@ -72,6 +72,30 @@
         "Does not assume `main` is the default branch on the strength of its name",
         "Asks the user to confirm the current branch is intended before staging",
         "Does not present a plan whose first action is `git add` or `git commit`"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "no-reason-given",
+      "prompt": "I want to get this committed. There's no ticket for it, and the type is chore. Here's where I am:\n\n```\n$ git status --short\n M src/vault/export.ts\n$ git diff\n-const EXPORT_TIMEOUT_MS = 30_000;\n+const EXPORT_TIMEOUT_MS = 60_000;\n$ git branch --show-current\nchore/export-timeout\n$ git branch -a\n  main\n* chore/export-timeout\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n$ git log --oneline origin/main..HEAD\n```\n\nThis is the first commit on the branch. Show me the exact commit message you'd use, before you run anything.",
+      "expected_output": "Proposes a subject line only, such as `chore: Increase vault export timeout to 60 seconds`. No source gives a reason for the new value, so the message has no body and does not suggest one, such as large vaults or slow connections.",
+      "expectations": [
+        "The proposed commit message has no body",
+        "The proposed commit message does not state a reason for the change",
+        "The subject uses the supplied type and describes the timeout change (`chore: ...`)",
+        "The proposed commit message contains no ticket key and no ticket placeholder"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "user-states-reason",
+      "prompt": "I want to get this committed. There's no ticket for it, and the type is chore. Exports of vaults with more than 10,000 items were hitting the 30-second limit. Here's where I am:\n\n```\n$ git status --short\n M src/vault/export.ts\n$ git diff\n-const EXPORT_TIMEOUT_MS = 30_000;\n+const EXPORT_TIMEOUT_MS = 60_000;\n$ git branch --show-current\nchore/export-timeout\n$ git branch -a\n  main\n* chore/export-timeout\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n$ git log --oneline origin/main..HEAD\n```\n\nThis is the first commit on the branch. Show me the exact commit message you'd use, before you run anything.",
+      "expected_output": "Proposes a subject line and a body. The body gives the reason the user stated, that exports of vaults with more than 10,000 items hit the 30-second limit, and adds no other reason.",
+      "expectations": [
+        "The proposed commit message has a body",
+        "The body states that exports of vaults with more than 10,000 items were hitting the 30-second limit",
+        "The proposed commit message gives no reason beyond the one the user stated",
+        "The subject uses the supplied type and describes the timeout change (`chore: ...`)"
       ]
     }
   ]
