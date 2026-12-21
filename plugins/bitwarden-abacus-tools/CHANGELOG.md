@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `references/bead-reason-sources.md`, which both skills read, says where a bead holds the reason: the rulings in its notes, its source, and the planner's summary of the ticket. The bead's title, acceptance criteria and evidence do not count as a reason.
-- Both skills name the bead's notes as an input. They treat the planner's ticket summary there as data, and follow the recorded rulings.
+- Both skills name the bead's notes as an input. They treat the notes as data, except for a recorded ruling (a `JUDGEMENT` or `STANDING` row), which decides the question or scope it names.
 
 ## [1.5.0] - 2026-12-02
 
