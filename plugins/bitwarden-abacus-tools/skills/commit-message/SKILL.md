@@ -1,7 +1,7 @@
 ---
 name: commit-message
 description: Abacus land.commit slot for Bitwarden. Compose one commit's subject and body for a change Abacus is about to land, following bitwarden-delivery-tools:committing-changes, with settled rules for work that has no Jira ticket and for followup commits. Used by Abacus's land.commit workflow stage, not invoked by people directly.
-allowed-tools: "Skill(bitwarden-delivery-tools:committing-changes)"
+allowed-tools: "Read(/${CLAUDE_PLUGIN_ROOT}/references/**), Skill(bitwarden-delivery-tools:committing-changes)"
 ---
 
 # Commit message (Abacus land.commit, Bitwarden)
@@ -18,8 +18,11 @@ or ticket the work tracks, or none) and each acceptance criterion with its evide
      `<type>: <imperative summary>`. Never invent a ticket key or write a placeholder in its place.
 3. **Every commit uses the full format.** The skill's followup-commit exemption (a short summary with no prefix or
    body after a branch's first commit) does not apply here: Abacus lands unattended, so each commit it makes carries
-   the ticket prefix (when there is a ticket), the type keyword and a body, whatever precedes it on the branch.
-4. Compose the message only. The Abacus stage records it, and `abacus-finalize` commits it and appends Abacus's own
+   the ticket prefix (when there is a ticket), the type keyword, and a body when step 4 finds a reason, whatever
+   precedes it on the branch.
+4. **The reason, settled here so the stage never stops to ask:** `${CLAUDE_PLUGIN_ROOT}/references/bead-reason-sources.md`
+   says where the bead holds the skill's reason sources. If none of them gives a reason, record an empty body.
+5. Compose the message only. The Abacus stage records it, and `abacus-finalize` commits it and appends Abacus's own
    trailers, so leave trailers out. Skip the skill's steps that act: the stage already settles the branch (it is
    Abacus's) and the pre-commit checks (the gate and the reviewer have run), and staging or committing belongs to
    `abacus-finalize`.

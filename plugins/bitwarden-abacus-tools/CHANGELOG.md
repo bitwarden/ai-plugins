@@ -5,6 +5,17 @@ All notable changes to the `bitwarden-abacus-tools` plugin will be documented in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.1] - 2026-12-21
+
+### Fixed
+
+- `commit-message` required a body on every commit, which contradicted `committing-changes` when no source gives a reason for the change. It now records an empty body in that case.
+- `composing-abacus-pull-requests` states the reason for the change in the Objective only when a source gives it, although the `land.pr` stage always asks for one.
+
+### Added
+
+- `references/bead-reason-sources.md`, which both skills read, says where a bead holds the reason: the rulings in its notes, its source, and the planner's summary of the ticket. The bead's title, acceptance criteria and evidence do not count as a reason.
+
 ## [1.5.0] - 2026-12-02
 
 ### Added

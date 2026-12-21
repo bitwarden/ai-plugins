@@ -34,6 +34,8 @@ Abacus's Jira agent posts it. Abacus accepts only this exact value; remove the k
 key or writing a placeholder, the same rule `applying-pr-conventions` uses for pull request titles, so a bead's commit
 and its PR title agree. The rule is settled in `skills/commit-message`, so Abacus never stops to ask.
 
+**The reason for a change.** The commit body and the pull request's Objective state a reason only when one of the sources in `bitwarden-delivery-tools` gives it. In a bead, the user's words are in the recorded rulings, and the ticket is in the source and the planner's summary. Without a reason, the commit has no body and the Objective describes only the outcome. `references/bead-reason-sources.md` holds this mapping for both skills.
+
 **The AI review label.** `applying-pr-conventions` asks a person whether to add an AI review label, and nobody attends an Abacus stage to answer. `skills/composing-abacus-pull-requests` settles it as `ai-review`, which belongs only on a pull request created as a draft, and Abacus opens every pull request as one, so every draft PR Abacus opens in a Bitwarden repository is queued for AI review, and the bead's recorded answers say the profile chose it. The body shape Abacus asks for (gherkin acceptance criteria with their test names, review guidance, the AI-assisted review section) wins over the PR template wherever the two differ.
 
 Abacus still opens the pull request itself (through `abacus-finalize`), so stacking, cleanup on failure and the
