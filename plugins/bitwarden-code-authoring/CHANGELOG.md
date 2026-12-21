@@ -4,6 +4,27 @@ All notable changes to the `bitwarden-code-authoring` plugin will be documented 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-21
+
+### Added
+
+- Four habits: check every claim about other code against that code; use the owner's whole gate before showing or linking another feature; run each new behavior once the way a user would; treat every later commit, merge and rebase as new code.
+
+### Changed
+
+- Ten habits are broader:
+  - Reading before writing also covers the behavior that sibling code shares.
+  - Comments give way to types where the type system can hold a constraint.
+  - Requirements are traced in both directions and across the whole design.
+  - Proving a test can fail includes mutating operators, thresholds, initial values and `await`, and choosing inputs a wrong implementation would get wrong.
+  - Test doubles match the real interface and its possible states.
+  - Date arithmetic is tested in more than one time zone.
+  - The hand-off into another team's file is one call, not a sequence of calls.
+  - Checking whether a feature applies covers field initializers and constructors.
+  - Writing for users the change is not for covers state that changes over time.
+  - Fixing the kind of mistake reaches related open changes, such as stacked pull requests.
+- "Read your whole diff" is folded into the new habit on later commits, so the list has nineteen habits.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added
