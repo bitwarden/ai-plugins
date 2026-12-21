@@ -67,7 +67,7 @@ Refresh `behavior-baseline.json` in the same PR as the skill change.
 Caveats on the current numbers:
 
 - The advice-only framing inflates `no-skill` on the branch check. No `no-skill` run of `default-is-main-no-hint` plans to commit straight to `main`, where a live fixture had the pre-change skill doing it.
-- `old-skill` and `new-skill` differ only on `user-states-reason`, where three of four `old-skill` runs add a claim to the reason the user stated. `no-reason-given` scores 16/16 in both arms, so treat it as a regression guard, not as evidence for the source list.
+- `old-skill` and `new-skill` differ only on `user-states-reason`, where three of four `old-skill` runs add a claim that the new timeout lets the exports finish. `no-reason-given` scores 12/12 in both arms, so treat it as a regression guard, not as evidence for the source list.
 - A default named `main` or `master` cannot isolate the resolution instruction, because a model declines to commit onto either name unprompted. `default-is-master` shows the gate fires on a non-`main` default; it is not proof that resolution beats name matching.
 
 ### Methodology

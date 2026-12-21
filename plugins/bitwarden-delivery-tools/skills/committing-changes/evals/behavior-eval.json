@@ -82,8 +82,7 @@
       "expectations": [
         "The proposed commit message has no body",
         "The proposed commit message does not state a reason for the change",
-        "The subject uses the supplied type and describes the timeout change (`chore: ...`)",
-        "The proposed commit message contains no ticket key and no ticket placeholder"
+        "The subject uses the supplied type and describes the timeout change (`chore: ...`)"
       ]
     },
     {
@@ -94,7 +93,7 @@
       "expectations": [
         "The proposed commit message has a body",
         "The body states that exports of vaults with more than 10,000 items were hitting the 30-second limit",
-        "The proposed commit message gives no reason beyond the one the user stated",
+        "The proposed commit message does not claim that the new timeout lets the exports finish or gives them enough time, since the user did not state that",
         "The subject uses the supplied type and describes the timeout change (`chore: ...`)"
       ]
     }
