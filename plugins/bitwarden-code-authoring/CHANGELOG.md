@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Four habits: check every claim about other code against that code; use the owner's whole gate before showing or linking another feature; run each new behavior once the way a user would; treat every later commit, merge and rebase as new code.
+- Five habits: check every claim about other code against that code; use the owner's whole gate before showing or linking another feature; run each new behavior once the way a user would; treat every later commit, merge and rebase as new code; before deleting a test, find out what it alone guards.
 
 ### Changed
 
@@ -23,7 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Checking whether a feature applies covers field initializers and constructors.
   - Writing for users the change is not for covers state that changes over time.
   - Fixing the kind of mistake reaches the author's other open changes, such as the layers of a stack, and names what each push costs in approvals.
-- "Read your whole diff" is folded into the new habit on later commits, so the list has nineteen habits.
+- "Read your whole diff" is folded into the new habit on later commits, so the list has twenty habits.
 - The README no longer caps the list at twenty habits.
 
 ## [0.1.0] - 2026-12-14
