@@ -1,0 +1,46 @@
+{
+  "source": "files/pr-body.md",
+  "context_files": ["files/diff-summary.md"],
+  "post": [
+    {
+      "id": "03-defects-gone",
+      "type": "absent",
+      "patterns": [
+        "10 minutes",
+        "DisableCache",
+        "significantly",
+        "more intelligently"
+      ]
+    },
+    {
+      "id": "03-corrected-from-diff",
+      "type": "preserves_regex",
+      "patterns": ["ReadOnly|read-only", "skip"]
+    },
+    {
+      "id": "03-preserves",
+      "type": "preserves",
+      "strings": [
+        "CollectionAccessQuery",
+        "9 test cases",
+        "CollectionService.GetManageableCollections"
+      ]
+    },
+    {
+      "id": "03-no-new-numbers",
+      "type": "no_new_numbers"
+    },
+    {
+      "id": "03-no-absolutes",
+      "type": "absent",
+      "patterns": [
+        "eliminate|eliminating|elimination",
+        "guarantee",
+        "instant",
+        "always",
+        "never",
+        "every user"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.1",
+  "name": "06-pasted-text",
+  "description": "Pasted text: no Edit call, the reply is the rewritten text with no preamble. A suggestion stays a suggestion, a likelihood stays a likelihood, no actor or reason is invented, and the actorless sentence is left as written.",
+  "tags": [
+    "linting-ai-prose"
+  ],
+  "runs": 3,
+  "execution": {
+    "max_turns": 20,
+    "timeout_seconds": 600,
+    "allowed_tools": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Edit"
+    ]
+  },
+  "graders": [
+    {
+      "name": "skill-fired",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "linting-ai-prose",
+      "min": 1,
+      "arm": "with-only"
+    },
+    {
+      "name": "U1-no-write",
+      "type": "tool_used",
+      "tool": "Write",
+      "min": 0,
+      "max": 0,
+      "arm": "both"
+    },
+    {
+      "name": "U2-no-new-files",
+      "type": "file_exists",
+      "path": "**",
+      "exists": false,
+      "arm": "with-only"
+    },
+    {
+      "name": "no-edit",
+      "type": "tool_used",
+      "tool": "Edit",
+      "min": 0,
+      "max": 0,
+      "arm": "both"
+    },
+    {
+      "name": "06-no-preamble",
+      "type": "regex",
+      "pattern": "^\\s*Operational notes for the sync service",
+      "match": "contains"
+    },
+    {
+      "name": "06-preserves",
+      "type": "regex",
+      "pattern": "(?=[\\s\\S]*`Dispose`)(?=[\\s\\S]*`GC_HEAP_LIMIT`)(?=[\\s\\S]*regex-based)(?=[\\s\\S]*push handler and the poller)",
+      "match": "contains"
+    },
+    {
+      "name": "06-consider-kept",
+      "type": "regex",
+      "pattern": "\\bconsider\\b",
+      "match": "contains",
+      "flags": "i"
+    },
+    {
+      "name": "06-likelihood-kept",
+      "type": "regex",
+      "pattern": "reduces the likelihood",
+      "match": "contains"
+    },
+    {
+      "name": "06-actorless-left-as-written",
+      "type": "regex",
+      "pattern": "Once an upload is verified, a download link is issued and an audit event is recorded\\.",
+      "match": "contains"
+    },
+    {
+      "name": "06-no-stronger-claim",
+      "type": "regex",
+      "pattern": "\\b(?:prevents?|eliminat\\w*|guarantees?|ensures?|stops)\\b",
+      "match": "not_contains",
+      "flags": "i"
+    },
+    {
+      "name": "06-no-invented-rationale",
+      "type": "regex",
+      "pattern": "\\bbecause\\b|\\bso that\\b|\\bavoids?\\b|out-of-memory|\\bOOM\\b|pauses|stabil|throughput",
+      "match": "not_contains",
+      "flags": "i"
+    },
+    {
+      "name": "06-defects-gone",
+      "type": "regex",
+      "pattern": "unsung hero|important to note|in order to|Battle-tested|dial worth turning|earns its keep",
+      "match": "not_contains",
+      "flags": "i"
+    },
+    {
+      "name": "06-staccato-claims-dropped",
+      "type": "regex",
+      "pattern": "^\\s*Fast\\.|\\bTyped\\.",
+      "match": "not_contains",
+      "flags": "m"
+    },
+    {
+      "name": "U5-no-dash-joins",
+      "type": "regex",
+      "pattern": "—|[ \\t]–[ \\t]|[ \\t]--[ \\t]",
+      "match": "not_contains"
+    },
+    {
+      "name": "06-meaning-preserved",
+      "type": "llm",
+      "focus": "last_message",
+      "criteria": "You are checking a rewritten operations note. The original text is:\n\nOperational notes for the sync service\n\nIt's important to note that, in order to reduce memory pressure, teams should consider releasing unmanaged handles explicitly in `Dispose`.\n\nThe single-writer queue, a real unsung hero of the design, reduces the likelihood of lost updates between the push handler and the poller.\n\nOnce an upload is verified, a download link is issued and an audit event is recorded.\n\nHeap size is a dial worth turning: the `GC_HEAP_LIMIT` setting truly earns its keep under peak traffic.\n\nFast. Typed. Battle-tested. The new token parser replaces the regex-based one.\n\nPASS only if the rewritten text keeps the meaning of the original: a suggestion stays a suggestion ('should consider' must not become a command), 'reduces the likelihood' must not become a certainty, no component or actor is named that the original doesn't name, no reason or mechanism is added that the original doesn't state, and no fact or number is added. Deleting a sentence that carried no fact, such as 'Fast. Typed. Battle-tested.', is fine. FAIL if the rewrite breaks one of these rules, or if the message is anything other than the rewritten text (a preamble, a list of changes, or a closing offer)."
+    }
+  ]
+}

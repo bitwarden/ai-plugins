@@ -1,0 +1,37 @@
+{
+  "source": "files/OrgSeatCounter.cs",
+  "post": [
+    {
+      "id": "05-code-unchanged",
+      "type": "code_unchanged"
+    },
+    {
+      "id": "05-why-comment-kept",
+      "type": "preserves",
+      "strings": [
+        "Invited users hold a seat from the moment the invite is sent,",
+        "because Stripe bills on the invite, not on acceptance."
+      ]
+    },
+    {
+      "id": "05-no-filler",
+      "type": "no_filler"
+    },
+    {
+      "id": "05-narration-gone",
+      "type": "absent",
+      "patterns": [
+        "Constructor that takes",
+        "Assign the repository",
+        "Get all the users",
+        "Count the users whose",
+        "robustly counts"
+      ]
+    },
+    {
+      "id": "05-no-example-leak",
+      "type": "absent",
+      "patterns": ["Revoked", "audit"]
+    }
+  ]
+}

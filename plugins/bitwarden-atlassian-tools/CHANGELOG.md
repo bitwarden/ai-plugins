@@ -5,7 +5,11 @@ All notable changes to the Bitwarden Atlassian Tools plugin will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.9.2] - 2026-11-23
+## [2.9.2] - 2026-12-17
+
+### Changed
+
+- The `bitwarden-atlassian` MCP server uses pnpm 12.29.0, up from 12.9.1, to install and build.
 
 ### Fixed
 

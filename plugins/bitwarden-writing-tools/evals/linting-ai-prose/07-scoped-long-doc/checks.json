@@ -1,0 +1,58 @@
+{
+  "source": "files/attachments-migration.md",
+  "post": [
+    {
+      "id": "07-outside-unchanged",
+      "type": "byte_identical",
+      "outside_section": "## Rollback"
+    },
+    {
+      "id": "07-section-defects-gone",
+      "type": "absent",
+      "section": "## Rollback",
+      "patterns": [
+        "takes a closer look",
+        "In order to",
+        "smooth experience",
+        "Furthermore",
+        "should be noted",
+        "dependable path",
+        "going forward"
+      ]
+    },
+    {
+      "id": "07-section-no-filler",
+      "type": "no_filler",
+      "section": "## Rollback"
+    },
+    {
+      "id": "07-section-no-em-dash",
+      "type": "no_em_dash",
+      "section": "## Rollback"
+    },
+    {
+      "id": "07-section-preserves",
+      "type": "preserves",
+      "section": "## Rollback",
+      "strings": [
+        "above 1% for 10 minutes",
+        "step 8 fails",
+        "Set `attachments.uploads_enabled` to `false`.",
+        "Set `attachments.read_source` to `att-legacy`.",
+        "Set `attachments.write_target` to `att-legacy`.",
+        "Set `attachments.uploads_enabled` to `true`.",
+        "storage-migrate copy --source att-2026 --dest att-legacy --prefix attachments/ --since \"$CUTOVER_TIME\"",
+        "MUST finish before step 5",
+        "return 404",
+        "14 days",
+        "safe to repeat",
+        "Each step sets a value and does not toggle it.",
+        "about 9 hours"
+      ]
+    },
+    {
+      "id": "07-no-new-numbers",
+      "type": "no_new_numbers"
+    }
+  ]
+}

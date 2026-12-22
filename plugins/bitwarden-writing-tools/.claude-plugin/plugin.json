@@ -1,0 +1,18 @@
+{
+  "name": "bitwarden-writing-tools",
+  "version": "1.0.0",
+  "description": "Technical writing tools for Bitwarden: lints engineering prose for AI-sounding language and unsupported claims, and fixes it in place",
+  "author": {
+    "name": "Bitwarden",
+    "url": "https://github.com/bitwarden"
+  },
+  "homepage": "https://github.com/bitwarden/ai-plugins/tree/main/plugins/bitwarden-writing-tools",
+  "repository": "https://github.com/bitwarden/ai-plugins",
+  "keywords": [
+    "writing",
+    "technical-writing",
+    "prose",
+    "linting",
+    "documentation"
+  ]
+}

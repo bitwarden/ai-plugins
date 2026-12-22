@@ -44,7 +44,8 @@ timeout — `--timeout` bounds anything that stalls.
   a non-trigger and warns on stderr, so a slow run is not silently read as a real failure.
 - `--model` (default `claude-opus-4-8`) — pass the same model the baseline was recorded on so
   verdicts are comparable. Each `baseline.json` records its model in a top-level `model` field;
-  match it. All four current baselines were recorded on `claude-opus-4-8`, the model most users run.
+  match it. Four of the five current baselines were recorded on `claude-opus-4-8`, the model most
+  users run. The `writing-manual-test-cases` baseline was recorded on `claude-opus-5-5`.
 
 ## Running
 
@@ -102,6 +103,7 @@ description change.
 - `assessing-test-coverage`: `audit the current test coverage on the feat/cipher-key-rotation branch — I just want to see what exists, not recommendations`, 3/7 should-trigger on `claude-opus-4-8`. Before this change it scored 4/7 on the same model, on the threshold.
 - `assessing-test-coverage`: `got the test plan for PM-39988 from designing-test-plans at ./designing-test-plans/PM-39988-plan.md. before anyone writes new cases, which of these do we already have that we should update instead?`, 2/7 should-trigger on `claude-opus-4-8`. Claude reads the plan file the query names instead of picking a skill.
 - `assessing-test-coverage`: `PM-41861 and PM-42581 have the same title -- did we end up with two sets of Testmo cases for the same thing?`, 0/7 should-trigger on `claude-opus-4-8`. Also 0/7 on `claude-opus-5-5`; two Jira keys and a yes/no question read as something to answer directly.
+- `writing-manual-test-cases`: `here are the ACs for the free-user health upgrade banner. write the manual test cases with Background, Given, When, Then`, 3/7 should-trigger on `claude-opus-5-5`. Recorded runs have scored it 1/7, 2/7, 5/7, and 3/7, so it moves around the threshold from run to run.
 
 On `claude-opus-4-8` the `recommending-test-layers` baseline passes every query, 10/10 should-trigger and 10/10 should-not-trigger. The `assessing-test-coverage` baseline was re-recorded on 2026-10-29 with 28 queries. On that date the version before this change also scored below threshold on the RestoreAsync, passkey, and cipher-key-rotation queries on the same model, so those results come from the setup, not the skill change. The mechanism still allows a baseline to _record_ a should-trigger query below threshold and diff clean. If one drops below threshold on a future run, list it here rather than editing the eval set.
 
@@ -121,3 +123,40 @@ No engine copy, no token to set:
    model it was measured on with no manual step.
 3. If the skill has a should-trigger query recorded below threshold, add a line for it under
    _Known below-threshold queries_ above. No per-skill README — this one covers every skill.
+
+## Behavior evals
+
+<!-- cspell:ignore caffeinate -->
+
+`writing-manual-test-cases/` holds behavior evals: each case runs the skill on a fixed input and
+checks what it writes. A case folder has:
+
+- `case.yaml`: case name, `scaffold_script`, and the expected outcome in plain words.
+- `prompt.md`: a settings block (`allowed_tools`, `max_turns`, `timeout_seconds`) and the prompt.
+- `files/`: the input the prompt names, such as `story.md` or `test-plan.md`.
+- `place-files.sh`: copies `files/` into the run directory. Only `claude plugin eval --scaffold`
+  calls it; the runner below copies `files/` itself.
+- `graders/`: one rule per file. A `type: regex` grader checks the final reply with `pattern`,
+  `flags`, and `match` (`contains` or `not_contains`). A `type: llm` grader needs judgement.
+
+`claude plugin eval` reads this layout but cannot log in from its sandbox here (it stops with
+`auth_failed`), so `writing-manual-test-cases/run_behavior_eval.py` runs the cases instead. It runs
+each prompt through `claude -p` in a fresh temp directory with `--plugin-dir`,
+`--permission-mode dontAsk`, the prompt's `allowed_tools` and `max_turns`, and `--setting-sources project,local`, so
+no user settings, personal skills, installed plugins, or user CLAUDE.md load. Run it from a
+separate terminal, not inside a Claude Code session, and keep the Mac awake: the timeout counts
+only awake time, so a sleep stalls the run. Each run's timeout is the prompt's `timeout_seconds`
+unless `--timeout` overrides it.
+
+```bash
+cd writing-manual-test-cases
+caffeinate -i python3 -I run_behavior_eval.py --runs 3 --model claude-opus-5-5 \
+  --out-dir <results dir>
+```
+
+`--case <name part>` runs one case. Each run writes `trace.jsonl`, `final.txt`, and `stderr.txt`
+under `<results dir>/<case>/run-<n>/`. dontAsk denies the skill's writes to its plugin data
+folder, so the reply carries both files. The runner scores the regex graders against `final.txt`
+and writes each run's results to `regex_graders` in `summary.json`. The llm graders are scored by
+hand from `final.txt`. A grader counts as passed when it passes in all 3 runs. Record the result in
+`writing-manual-test-cases/behavior-baseline.md`.
