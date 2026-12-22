@@ -66,7 +66,7 @@ graph TD
     policyStop[Stop: policy unavailable or unusable,<br/>no message written]
     first{First commit on the branch?}
     typeKeyword[labeling-changes:<br/>type keyword and t: label]
-    full[Ticket prefix, type keyword,<br/>imperative summary, why body]
+    full[Ticket prefix, type keyword,<br/>imperative summary,<br/>why body when a source gives a reason]
     short[Short descriptive summary,<br/>worded per the rules on a security fix]
     done[Commit]
 

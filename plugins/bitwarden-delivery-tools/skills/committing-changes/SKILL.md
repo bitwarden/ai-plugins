@@ -1,7 +1,7 @@
 ---
 name: committing-changes
 description: Git commit conventions and workflow for Bitwarden repositories. Use when committing code, writing commit messages, or preparing changes for commit. Triggered by "commit", "git commit", "commit message", "prepare commit", "stage changes". Not for planning, submitting, or merging a stack of dependent pull requests, or for committing onto a layer that already has an open pull request with layers above it (that is stacking-pull-requests, which commits there and restacks). Building up a layer that has not been submitted yet still belongs here.
-allowed-tools: Skill(labeling-changes), Skill(applying-security-disclosure-policy)
+allowed-tools: "Read(/${CLAUDE_PLUGIN_ROOT}/references/**), Skill(labeling-changes), Skill(applying-security-disclosure-policy)"
 ---
 
 # Git Commit Conventions
@@ -39,6 +39,7 @@ A caller that can't show the message to the author, such as an unattended landin
 1. **Ticket prefix**: Always include `[PM-XXXXX]` matching the Jira ticket
 2. **Type keyword**: Invoke `Skill(labeling-changes)` to pick the conventional commit type.
 3. **Never a `VULN-*` key**: whatever the security verdict, don't use a `VULN-*` key as the ticket prefix. It links a public commit to the vulnerability record. Use the engineering ticket, or drop the bracket.
+4. **Reason from a source**: take the why only from the sources in `${CLAUDE_PLUGIN_ROOT}/references/change-reason-sources.md`. When they disagree, the earlier one wins. If none of them gives the why, leave the body out.
 
 ### Examples
 
@@ -61,7 +62,7 @@ Ambiguous cases — choosing between similar types:
 
 ### Followup Commits
 
-Only the first commit on a branch needs the full format (ticket prefix, type keyword, body). Subsequent commits can use a short, descriptive summary with no prefix or body required. When the disclosure policy applied to the change, its wording rules still govern what that summary says; the prefix stays optional.
+Only the first commit on a branch needs the full format: ticket prefix, type keyword, and a body when rule 4 gives a reason. Subsequent commits can use a short, descriptive summary with no prefix or body required. When the disclosure policy applied to the change, its wording rules still govern what that summary says; the prefix stays optional.
 
 ```
 Update error handling in login flow
