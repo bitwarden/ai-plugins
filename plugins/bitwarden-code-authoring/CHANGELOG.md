@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Writing for users the change is not for covers state that changes over time.
   - Fixing the kind of mistake reaches the author's other open changes, such as the layers of a stack, and names what each push costs in approvals.
 - "Read your whole diff" is folded into the new habit on later commits, so the list has nineteen habits.
+- The README no longer caps the list at twenty habits.
 
 ## [0.1.0] - 2026-12-14
 
