@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The `bitwarden-atlassian` MCP server uses pnpm 12.29.0, up from 12.9.1, to install and build.
 
+### Fixed
+
+- `get_confluence_page` and `get_confluence_page_comments` now keep the body of Confluence code macros. The storage formatter removed leftover tags with a regex that also swallowed `<![CDATA[ … ]]>`, so a code macro came back as just its language parameter. Code bodies are now extracted before that pass and returned as fenced blocks, with the macro's `language` parameter as the fence language. The closing fence also ends on its own line, so text after the macro no longer runs into it.
+
 ## [2.9.1] - 2026-11-17
 
 ### Fixed
