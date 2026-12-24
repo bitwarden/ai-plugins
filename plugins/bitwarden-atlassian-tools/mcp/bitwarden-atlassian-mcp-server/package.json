@@ -27,7 +27,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.0",
     "@types/node": "26.6.6",
-    "axios": "1.20.0",
+    "axios": "1.21.0",
     "marked": "16.4.2",
     "marklassian": "1.2.1",
     "typescript": "7.0.2",
