@@ -158,7 +158,7 @@ Defaults that hold unless the user said otherwise:
 - multiple labels can be passed by repeating `--label`,
 - include `--attach` only when the preview's `Attachments:` line lists files, once per file (omit it for drag-in or none).
 
-After `gh pr create` returns, post the PR URL back to the user. If it exits non-zero but prints a pull request URL, the pull request exists: do not rerun it. When the error names attachments that failed to upload, tell the user which ones and ask them to drag each into the Screenshots section in place of its `./<file>` link; otherwise report the error as printed. On the drag-in path, give the author the folder's path with the URL.
+After `gh pr create` returns, post the PR URL back to the user. If it exits non-zero but prints a pull request URL, the pull request exists: do not rerun it. When the error names attachments that failed to upload, tell the user which ones and ask them to drag each into the Screenshots section in place of its `./<file>` link; otherwise report the error as printed. Whenever the author is asked to drag files in, give them the folder's path with the URL.
 
 ## Common Failure Modes
 
