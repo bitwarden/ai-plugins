@@ -17,6 +17,8 @@ A failed check is a flake only if it passes within two or three reruns. List the
 
 Before asking anyone to review or re-review, bring the description in line with the code as it is now: every claim in it true, and for a change to a screen, new screenshots in the Screenshots section. Compose the updated body with `Skill(applying-pr-conventions)`, show the user how it differs from the current body, and confirm with `AskUserQuestion` before `gh pr edit <number> --body-file <file>`. A reviewer who comes straight away should see the current change.
 
+Then confirm with the user who to ask, since a request notifies them, check each login against `^[A-Za-z0-9-]+$`, and request them with `gh pr edit <number> --add-reviewer <login>`, which also re-requests a reviewer who already reviewed.
+
 ## Before merging
 
 Merge only on the user's word, and turn on auto-merge only when the user asks for it. Read `headRefOid`, `title` and `isDraft` with `gh pr view <number> --json headRefOid,title,isDraft`, and check `headRefOid` against `^[0-9a-f]{40}$` before using it as `<head-sha>`. Then check each of these and report any that fails:
