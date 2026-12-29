@@ -1,6 +1,6 @@
 ---
 name: drafting-review-comments
-description: Use when the user is reviewing a colleague's pull request and wants help drafting the review comments they will post under their own name, choosing each comment's emoji, or picking the review status (Approve, Request changes or Comment). Follows Bitwarden's code review guide. Not for the automated review that posts its own findings (that is code-review or code-review-local), or for answering comments on the user's own pull request (that is addressing-code-review-comments).
+description: Use when the user is reviewing a colleague's pull request and wants help drafting the review comments they will post under their own name, choosing each comment's emoji, or picking the review status (Approve, Request changes or Comment). Use for "help me review <name>'s PR", "draft my review comments", "which emoji should my comment use", "should I approve or request changes". Follows Bitwarden's code review guide. Not for the automated review that posts its own findings (that is code-review or code-review-local), or for answering comments on the user's own pull request (that is addressing-code-review-comments).
 ---
 
 # Drafting Review Comments
