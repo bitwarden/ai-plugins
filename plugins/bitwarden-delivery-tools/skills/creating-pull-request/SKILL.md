@@ -147,11 +147,13 @@ gh pr create --draft \
 
 Defaults that hold unless the user said otherwise:
 
-- create as **draft** — only skip `--draft` if the user explicitly asked for a ready-for-review PR,
+- create as **draft** — only skip `--draft` if the user explicitly asked for a ready-for-review PR. Ready for review means a colleague should review it now, so unless the user says otherwise, a change to a screen stays in draft until Design signs off on its screenshots,
 - include `--label` only if a label was picked in Step 2 (omit it for "No label"),
 - multiple labels can be passed by repeating `--label`.
 
 After `gh pr create` returns, post the PR URL back to the user.
+
+For a change to a screen, attach each screenshot with `--attach <file>` on `gh pr create`, which needs `gh` 2.99 or later and write access to the repository. In the Screenshots section, reference each file by a path relative to the body file's folder, such as `![Login, dark theme](./login-dark.png)`, and `gh` replaces the reference with the uploaded image. Where `--attach` is unavailable, such as on an older `gh` or GitHub Enterprise Server, save the screenshots to one folder, give the author its path, and ask them to drag the files into the Screenshots section.
 
 ## Common Failure Modes
 
