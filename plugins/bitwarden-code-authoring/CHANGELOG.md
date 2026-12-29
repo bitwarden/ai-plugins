@@ -12,13 +12,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Ten habits are broader:
+- Twelve habits are broader:
   - Reading before writing also covers the behavior that sibling code shares.
-  - Comments give way to types where the type system can hold a constraint.
+  - Comments give way to types where the type system can hold a constraint, and a comment that justifies a name means the name should change.
   - Requirements are traced in both directions and across the whole design.
   - Proving a test can fail means breaking the code the way a plausible mistake would, and choosing inputs a wrong implementation would get wrong.
-  - Test doubles match the real interface and its possible states.
-  - Date arithmetic is tested in more than one time zone.
+  - Test doubles match the real interface and its possible states, and older tests set a state's new inputs.
+  - Date arithmetic is tested in more than one time zone, and a dependency the repository does not already use needs AppSec's approval.
+  - Logic written in two places goes into one shared function.
+  - Names use the term the code and docs already use.
   - The hand-off into another team's file is one call, not a sequence of calls.
   - Checking whether a feature applies covers field initializers and constructors.
   - Writing for users the change is not for covers state that changes over time.
