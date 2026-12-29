@@ -142,7 +142,7 @@ Never patch a lower layer's problem at the top of the stack. It leaves the lower
 
 ## Step 6 — Merging
 
-Step 4's confirmation authorized submission, not merging. Both actions here span every layer, so confirm again with `AskUserQuestion` before either, showing each PR number, its current draft state, and the merge method. Marking a draft ready notifies reviewers and triggers label automation, and is reversible with `gh pr ready --undo`; the merge lands the whole chain into trunk and is not. Pass the confirmed method explicitly on the merge — a bare `gh stack merge` reuses whichever method was last used, which is not necessarily the one just agreed.
+Before confirming, run the merge checks in `Skill(managing-pull-requests)` on every layer. Step 4's confirmation authorized submission, not merging. Both actions here span every layer, so confirm again with `AskUserQuestion` before either, showing each PR number, its current draft state, and the merge method. Marking a draft ready notifies reviewers and triggers label automation, and is reversible with `gh pr ready --undo`; the merge lands the whole chain into trunk and is not. Pass the confirmed method explicitly on the merge — a bare `gh stack merge` reuses whichever method was last used, which is not necessarily the one just agreed.
 
 Layers are normally created as drafts, and `gh stack merge` refuses a draft. Take the stack out of draft first: check each layer's state and run `gh pr ready <pr>` bottom to top on any still in draft. Check every PR and stack number read back from `gh stack view` against `^[0-9]+$` before composing `gh pr ready` or `gh stack merge` with it. Skipping this stalls the whole chain, since the merge is all-or-nothing.
 

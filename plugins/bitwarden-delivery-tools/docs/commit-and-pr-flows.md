@@ -274,5 +274,6 @@ graph TD
     confirm -->|Cancel| cancel
     edit --> preview
     submit --> feedback
-    feedback --> merge
+    feedback --> mergeChecks[Per layer:<br/>managing-pull-requests<br/>merge checks]
+    mergeChecks --> merge
 ```
