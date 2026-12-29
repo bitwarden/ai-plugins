@@ -19,10 +19,10 @@ Before asking anyone to review or re-review, bring the description in line with 
 
 ## Before merging
 
-Merge only on the user's word, and turn on auto-merge only when the user asks for it. Either way, first check each of these and report any that fails:
+Merge only on the user's word, and turn on auto-merge only when the user asks for it. Read `headRefOid`, `title` and `isDraft` with `gh pr view <number> --json headRefOid,title,isDraft`, and check `headRefOid` against `^[0-9a-f]{40}$` before using it as `<head-sha>`. Then check each of these and report any that fails:
 
 - **Every reviewer's comment is answered.** Read every page of the reviews (`gh api --paginate repos/{owner}/{repo}/pulls/{pr}/reviews`), the inline comments (`gh api --paginate repos/{owner}/{repo}/pulls/{pr}/comments`) and the conversation comments (`gh api --paginate repos/{owner}/{repo}/issues/{pr}/comments`), including dismissed reviews and resolved threads. Each inline comment from another person has a reply in its thread, and each conversation comment or review body from another person that asks for something has an answer. Status reports from bots and comments that only approve or thank need none.
 - **Approvals cover the current head.** Compare each approving review's `commit_id` with the pull request's head commit, and name any approval given before the latest push.
 - **Required checks pass on the current head.** Name the cause of any failure, using the section above.
 
-Confirm with `AskUserQuestion` before merging, showing the pull request number, its title and the merge method. Then run `gh pr merge <number>` with exactly one of `--merge`, `--squash` or `--rebase`, plus `--match-head-commit <head-sha>`, so the merge is refused if anything was pushed after the checks. For auto-merge, add `--auto` to the same command.
+A draft cannot be merged: if the pull request is one, say so and run `gh pr ready <number>` only after the user confirms. Confirm with `AskUserQuestion` before merging, showing the pull request number, its title and the merge method. Then run `gh pr merge <number>` with exactly one of `--merge`, `--squash` or `--rebase`, plus `--match-head-commit <head-sha>`, so the merge is refused if anything was pushed after the checks. For auto-merge, add `--auto` to the same command.
