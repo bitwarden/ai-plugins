@@ -123,7 +123,7 @@ Drafts are plain text the user can paste. If they want to post via `gh`, inline 
 
 ## Bot Comments
 
-Comments from review bots, such as the Claude code review, Aikido and Codecov, get the same evaluation and a reply like any other. For a real finding, propose the fix. Otherwise draft a one-sentence reply saying why the code stays as it is. Once the reply is posted, the bot's thread can be resolved.
+Comments from review bots, such as the Claude code review, Aikido and Codecov, get the same evaluation and a reply like any other. For a real finding, propose the fix. Otherwise draft a one-sentence reply saying why the code stays as it is. When the user asks you to resolve threads, a bot's thread can be resolved once its reply is posted.
 
 ## Bottom Line
 
