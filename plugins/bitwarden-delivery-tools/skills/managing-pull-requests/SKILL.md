@@ -25,6 +25,6 @@ Merge only on the user's word, and turn on auto-merge only when the user asks fo
 - **Approvals cover the current head.** Compare each approving review's `commit_id` with the pull request's head commit, and name any approval given before the latest push.
 - **Required checks pass on the current head.** Read them with `gh pr checks <number> --required`. Name the cause of any failure, using the section above.
 
-A failed check blocks the merge: go ahead only if the user overrides after seeing the failures listed in the confirmation.
+A failed check blocks the merge: go ahead only if the user overrides after seeing the failures listed in the confirmation. For auto-merge, comments must be answered and no required check may have failed yet; pending checks and approvals are what GitHub will wait for, so name them to the user instead of blocking on them.
 
 A draft cannot be merged: if the pull request is one, say so and run `gh pr ready <number>` only after the user confirms. Confirm with `AskUserQuestion` before merging, showing the pull request number, its title and the merge method. Then run `gh pr merge <number>` with exactly one of `--merge`, `--squash` or `--rebase`, plus `--match-head-commit <head-sha>`, so the merge is refused if anything was pushed after the checks. For auto-merge, add `--auto` to the same command.
