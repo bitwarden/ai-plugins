@@ -11,6 +11,9 @@ HOOK="${SCRIPT_DIR}/code-authoring-context.sh"
 FRAGMENT="${SCRIPT_DIR}/code-authoring-instructions.md"
 PLUGIN_ROOT="$(dirname "${SCRIPT_DIR}")"
 BASH_BIN="$(command -v bash)"
+# Claude Code replaces hook context over 10,000 characters with a file path and
+# a 2,000-character preview.
+CONTEXT_BUDGET=9000
 
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "${WORK_DIR}"' EXIT
@@ -37,6 +40,12 @@ carries_fragment() {
         '.hookSpecificOutput.additionalContext == $expected' <<< "$1" > /dev/null
 }
 
+# fits_budget <output> — passes when the context is at most CONTEXT_BUDGET characters
+fits_budget() {
+    jq -e --argjson budget "${CONTEXT_BUDGET}" \
+        '.hookSpecificOutput.additionalContext | length <= $budget' <<< "$1" > /dev/null
+}
+
 # names_session_start <output> — passes when the event name is SessionStart
 names_session_start() {
     jq -e '.hookSpecificOutput.hookEventName == "SessionStart"' <<< "$1" > /dev/null
@@ -50,6 +59,7 @@ silent_success() {
 output="$(CLAUDE_PLUGIN_ROOT="${PLUGIN_ROOT}" "${BASH_BIN}" "${HOOK}")"
 check "names the SessionStart event" names_session_start "${output}"
 check "carries the whole instructions file" carries_fragment "${output}"
+check "keeps the context within 9,000 characters" fits_budget "${output}"
 
 output="$(env -u CLAUDE_PLUGIN_ROOT "${BASH_BIN}" "${HOOK}")"
 check "finds the instructions without CLAUDE_PLUGIN_ROOT" carries_fragment "${output}"
