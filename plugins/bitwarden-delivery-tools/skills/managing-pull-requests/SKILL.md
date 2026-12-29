@@ -17,7 +17,7 @@ A failed check is a flake only if it passes within two or three reruns. List the
 
 Before asking anyone to review or re-review, bring the description in line with the code as it is now: every claim in it true, and for a change to a screen, new screenshots in the Screenshots section. Pass `Skill(applying-pr-conventions)` the current body, say the title and label are settled, and tell it to keep everything still accurate, including the AI-assisted review section and text people edited by hand. For new screenshots, gather them as Step 2 of `Skill(creating-pull-request)` describes. Show the user how the new body differs from the current one, and confirm with `AskUserQuestion` before `gh pr edit <number> --body-file <file>`, adding one `--attach` per screenshot. A reviewer who comes straight away should see the current change.
 
-Then confirm with the user who to ask, since a request notifies them, check each login against `^[A-Za-z0-9-]+$`, and request them with `gh pr edit <number> --add-reviewer <login>`, which also re-requests a reviewer who already reviewed.
+Then confirm with the user who to ask, since a request notifies them, check each against `^[A-Za-z0-9-]+$` for a user or `^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$` for a team, and request them with `gh pr edit <number> --add-reviewer <reviewer>`, which also re-requests a reviewer who already reviewed.
 
 ## Before merging
 
