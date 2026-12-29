@@ -21,7 +21,7 @@ Before asking anyone to review or re-review, bring the description in line with 
 
 Merge only on the user's word, and turn on auto-merge only when the user asks for it. Either way, first check each of these and report any that fails:
 
-- **Every reviewer's comment is answered.** Read the reviews (`repos/{owner}/{repo}/pulls/{pr}/reviews`), the inline comments (`repos/{owner}/{repo}/pulls/{pr}/comments`) and the conversation comments (`repos/{owner}/{repo}/issues/{pr}/comments`), including dismissed reviews and resolved threads. Each inline comment from another person has a reply in its thread, and each conversation comment or review body from another person that asks for something has an answer. Status reports from bots and comments that only approve or thank need none.
+- **Every reviewer's comment is answered.** Read every page of the reviews (`gh api --paginate repos/{owner}/{repo}/pulls/{pr}/reviews`), the inline comments (`gh api --paginate repos/{owner}/{repo}/pulls/{pr}/comments`) and the conversation comments (`gh api --paginate repos/{owner}/{repo}/issues/{pr}/comments`), including dismissed reviews and resolved threads. Each inline comment from another person has a reply in its thread, and each conversation comment or review body from another person that asks for something has an answer. Status reports from bots and comments that only approve or thank need none.
 - **Approvals cover the current head.** Compare each approving review's `commit_id` with the pull request's head commit, and name any approval given before the latest push.
 - **Required checks pass on the current head.** Name the cause of any failure, using the section above.
 
