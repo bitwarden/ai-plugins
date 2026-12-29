@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `applying-pr-conventions` keeps the PR body short, without restating the diff, ticket or design, and adds a line wherever one saves the reviewer a question.
 - `applying-pr-conventions` requires visual evidence for a change that adds or alters a screen: Chromatic snapshots where the repository runs Chromatic, otherwise screenshots of each changed screen and variant, and a recording where stills cannot show a flow.
-- `creating-pull-request` attaches a screen change's screenshots and recordings with `gh pr create --attach`, and hands the author a folder to drag them from where `--attach` is unavailable.
+- `creating-pull-request` gathers a screen change's screenshots and recordings before composing the body, lists them in the submission preview, and attaches them with `gh pr create --attach`, handing the author a folder to drag them from where `--attach` is unavailable.
 
 ## [4.2.2] - 2026-12-20
 
