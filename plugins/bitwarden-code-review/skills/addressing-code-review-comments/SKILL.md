@@ -112,7 +112,7 @@ If you catch yourself about to write "Thanks" or "You're right" — delete it.
 
 ## Drafting Replies the User Will Post
 
-Drafts are plain text the user can paste. If they want to post via `gh`, inline thread replies go to `repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies` (not the top-level PR comment endpoint) — mention this only if asked.
+Drafts are plain text the user can paste. If they want to post via `gh`, inline thread replies go to `repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies` (not the top-level PR comment endpoint) — mention this only if asked. Resolving a thread uses GraphQL, not REST: `gh api graphql` with the `resolveReviewThread` mutation, taking the thread's ID from `pullRequest.reviewThreads`.
 
 ## Answering Every Comment
 
