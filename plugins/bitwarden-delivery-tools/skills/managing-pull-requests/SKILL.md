@@ -11,7 +11,7 @@ Read the pull request number from the user or from `gh pr view --json number`, a
 
 ## When a check fails
 
-A failed check is a flake only if it passes within two or three reruns. Rerun only the failed jobs, with `gh run rerun <run-id> --failed`, after checking the run id against `^[0-9]+$`. If it still fails, treat it as a defect in the change: read the log, reproduce the failure locally, and fix it. Do not keep rerunning a check until it turns green.
+A failed check is a flake only if it passes within two or three reruns. List the checks with `gh pr checks <number> --json name,state,link`. For a GitHub Actions check, take the run id from its link, check it against `^[0-9]+$`, and rerun only the failed jobs with `gh run rerun <run-id> --failed`. Rerun a check from another app through that app, or ask the user to. If it still fails, treat it as a defect in the change: read the log, reproduce the failure locally, and fix it. Do not keep rerunning a check until it turns green.
 
 ## Before asking for review
 
