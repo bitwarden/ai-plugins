@@ -5,6 +5,13 @@ All notable changes to the `bitwarden-delivery-tools` plugin will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.4.0] - 2026-12-29
+
+### Added
+
+- `stacking-pull-requests` runs Step 2's gates on each new layer before the next is written.
+- `stacking-pull-requests` checks, before a restack, whether the stack base's rulesets or classic branch protection dismiss stale reviews on push, names the approvals each force-pushed layer will lose, and asks for re-approval only once the layers below are settled.
+
 ## [4.3.0] - 2026-12-29
 
 ### Added

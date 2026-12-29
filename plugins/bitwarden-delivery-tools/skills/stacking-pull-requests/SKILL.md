@@ -54,7 +54,7 @@ Confirm the planned layers with the user before creating branches. Name each lay
 
 **Then build the layers.** Step 2 assumes every planned layer already exists as a branch with its commits on it, and three entry shapes reach it:
 
-- **Nothing written yet.** Create each branch on the one below it and write the layers bottom-up.
+- **Nothing written yet.** Create each branch on the one below it and write the layers bottom-up. Run Step 2's gates on each layer before writing the next, so a mistake is caught once rather than repeated in every layer above it.
 - **Already in a stack**, which is what exit `0` in Step 0 reports. The layers exist; add to them rather than rebuilding, and see the submission reference for appending a layer to a stack already on GitHub.
 - **One oversized branch already written**, which is how most requests here arrive ("split this into dependent PRs", "I want stacked diffs instead of one 2000-line review"). Decide which existing commits belong to which layer before moving anything, then redistribute them. Whether a commit is foundation or consumer is the planning judgment this skill owns; the branch and rebase mechanics are `Skill(gh-stack)`'s.
 
@@ -133,6 +133,8 @@ A comment on a lower layer gets fixed on that layer. Navigate down to it, commit
 **Say that this step is driving when you commit.** An open pull request plus a commit about to land is exactly what `Skill(perform-preflight)`'s commit stop catches, and `Skill(committing-changes)` runs that checklist before staging. State that `stacking-pull-requests` Step 5 is the caller and that the restack follows behind its own confirmation, and repeat the claim when `committing-changes` invokes `perform-preflight`.
 
 Rebasing the layers above rewrites branches that already carry open pull requests and reviewer comments, and landing it means force-pushing each one. Treat that with the same discipline as Step 4: before rebasing, use `AskUserQuestion` to confirm, listing every layer that will be rewritten and force-pushed. Comments anchored to rewritten commits may be marked outdated, so say which PRs are affected rather than only how many.
+
+A force-push can also cost approvals. Before the confirmation, check whether pushes to a pull request into `<stack base>` dismiss its approvals: the ruleset rules from `gh api repos/<owner>/<repo>/rules/branches/<stack base>` (`dismiss_stale_reviews_on_push`) and classic protection from `gh api repos/<owner>/<repo>/branches/<stack base>/protection` (`required_pull_request_reviews.dismiss_stale_reviews`, readable only with admin access). Validate `<stack base>` against the allowlist in `${CLAUDE_PLUGIN_ROOT}/skills/stacking-pull-requests/references/submitting-a-stack.md` before composing either command. If either says yes, or a call fails or is denied, treat every rewritten layer's approvals as lost: in the confirmation, name each rewritten layer that holds an approval and say it will need re-approval. Ask a reviewer to re-approve a layer only once every layer below it is approved and settled, so the reviewer approves it once.
 
 **Never pass `--accept-base-change`.** When a stack's base branch is deleted, GitHub moves the stack onto the repository default branch, and `gh stack sync` and `gh stack rebase` rebase onto it. On a stack rooted on `rc`, `hotfix-rc`, or a release branch, that moves release work onto trunk. If either command reports a base change or asks to drop commits from the old base, stop and ask the user.
 
