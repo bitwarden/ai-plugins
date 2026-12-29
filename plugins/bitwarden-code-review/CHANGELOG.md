@@ -5,6 +5,13 @@ All notable changes to the Bitwarden Code Review Plugin will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0] - 2026-12-29
+
+### Added
+
+- `addressing-code-review-comments` drafts a reply for every comment, one commit per fix with the commit's SHA in its reply, leans toward a later pull request for a human reviewer's 🌱 and ♻️ comments, and waits for the owning team when a reviewer blocks on authentication or cryptography
+- `addressing-code-review-comments` leaves a human reviewer's thread for that reviewer to resolve, and gives bot comments the same evaluation and a reply before their threads are resolved
+
 ## [3.1.0] - 2026-11-06
 
 ### Added

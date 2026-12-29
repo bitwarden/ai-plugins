@@ -1,6 +1,6 @@
 ---
 name: addressing-code-review-comments
-description: Use when the user is addressing pull request review comments locally and asks for help evaluating, implementing, or drafting responses to reviewer feedback - requires technical rigor and verification, not performative agreement or blind implementation
+description: Use when the user is addressing pull request review comments locally and asks for help evaluating, implementing, or drafting responses to reviewer feedback, or replying to and resolving review threads - requires technical rigor and verification, not performative agreement or blind implementation
 ---
 
 # Addressing Code Review Comments
@@ -113,6 +113,17 @@ If you catch yourself about to write "Thanks" or "You're right" — delete it.
 ## Drafting Replies the User Will Post
 
 Drafts are plain text the user can paste. If they want to post via `gh`, inline thread replies go to `repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies` (not the top-level PR comment endpoint) — mention this only if asked.
+
+## Answering Every Comment
+
+- Draft a reply for every review comment, in that comment's own thread. When a commit fixes the comment, make that fix its own commit and reply with its short SHA, such as `Done 1a2b3c4.`, adding a sentence only where the fix differs from what was asked. A review body that only approves or thanks, and a bot's status report such as a coverage summary, need no reply.
+- A 🌱 or ♻️ comment from a human reviewer marks future work. Acknowledge it with a bias toward doing the work in a later pull request.
+- When a reviewer blocks on authentication or cryptography and asks to involve that area's team, change nothing in the code the comment is about until that team agrees.
+- A human reviewer's thread is that reviewer's to resolve, even after the fix is pushed and the reply posted. When the user asks you to resolve threads, resolve only the ones the user or a bot started, and only after the reply is posted.
+
+## Bot Comments
+
+Comments from review bots, such as the Claude code review, Aikido and Codecov, get the same evaluation and a reply like any other. For a real finding, propose the fix. Otherwise draft a one-sentence reply saying why the code stays as it is. Once the reply is posted, the bot's thread can be resolved.
 
 ## Bottom Line
 
