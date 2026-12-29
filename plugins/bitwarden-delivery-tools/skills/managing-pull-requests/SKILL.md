@@ -15,7 +15,7 @@ A failed check is a flake only if it passes within two or three reruns. List the
 
 ## Before asking for review
 
-Before asking anyone to review or re-review, bring the description in line with the code as it is now: every claim in it true, and for a change to a screen, new screenshots in the Screenshots section. A reviewer who comes straight away should see the current change.
+Before asking anyone to review or re-review, bring the description in line with the code as it is now: every claim in it true, and for a change to a screen, new screenshots in the Screenshots section. Compose the updated body with `Skill(applying-pr-conventions)`, show the user how it differs from the current body, and confirm with `AskUserQuestion` before `gh pr edit <number> --body-file <file>`. A reviewer who comes straight away should see the current change.
 
 ## Before merging
 
