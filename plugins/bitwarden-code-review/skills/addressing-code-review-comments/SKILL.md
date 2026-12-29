@@ -125,7 +125,7 @@ Drafts are plain text the user can paste. If they want to post via `gh`, inline 
 
 A finding a review bot posts, such as one from the Claude code review or Aikido, gets the same evaluation and a reply as any other comment. A bot's status report needs none, as above. For a real finding, propose the fix. Otherwise draft a one-sentence reply saying why the code stays as it is. Resolving its thread follows the rule above.
 
-After the first round of bot findings on a pull request, fix only a finding that is clearly a defect, such as a bug, a security issue or a contradiction in the change, and answer the rest with a one-sentence reply. Each push starts a new bot review.
+After the first round of bot findings on a pull request, propose a fix only for a finding that is clearly a defect, such as a bug, a security issue or a contradiction in the change, and answer the rest with a one-sentence reply. Each push starts a new bot review.
 
 ## Bottom Line
 
