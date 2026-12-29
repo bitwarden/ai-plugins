@@ -54,7 +54,7 @@ Confirm the planned layers with the user before creating branches. Name each lay
 
 **Then build the layers.** Step 2 assumes every planned layer already exists as a branch with its commits on it, and three entry shapes reach it:
 
-- **Nothing written yet.** Create each branch on the one below it and write the layers bottom-up. Run Step 2's gates on each layer before writing the next, so a mistake is caught once rather than repeated in every layer above it.
+- **Nothing written yet.** Create each branch on the one below it and write the layers bottom-up. Run Step 2's gates on each layer before writing the next, so a mistake is caught once rather than repeated in every layer above it. These are early checks: Step 2 still gates the finished stack bottom-up and produces the record Step 4 previews, re-gating any layer changed since its early check.
 - **Already in a stack**, which is what exit `0` in Step 0 reports. The layers exist; add to them rather than rebuilding, and see the submission reference for appending a layer to a stack already on GitHub.
 - **One oversized branch already written**, which is how most requests here arrive ("split this into dependent PRs", "I want stacked diffs instead of one 2000-line review"). Decide which existing commits belong to which layer before moving anything, then redistribute them. Whether a commit is foundation or consumer is the planning judgment this skill owns; the branch and rebase mechanics are `Skill(gh-stack)`'s.
 
