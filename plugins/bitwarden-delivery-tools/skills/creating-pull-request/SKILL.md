@@ -120,7 +120,7 @@ Body:
 ═══════════════════════════════════════
 ```
 
-Omit the `Commits:` block when the security verdict is `No`. On a `Yes` verdict with attachments, ask the author to confirm the screenshots show nothing the wording rules forbid.
+Omit the `Commits:` block when the security verdict is `No`. When there are attachments, ask the author to confirm they show only test data and, on a `Yes` verdict, nothing the wording rules forbid. If they do not, drop or replace the file, update the `Attachments:` line and the body's `./<file>` reference, and redisplay the preview.
 
 Then use the `AskUserQuestion` tool to confirm, passing the complete preview block verbatim as the `preview` field of the `Submit as shown` option.
 
