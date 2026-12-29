@@ -116,7 +116,7 @@ Drafts are plain text the user can paste. If they want to post via `gh`, inline 
 
 ## Answering Every Comment
 
-- Draft a reply for every review comment, in that comment's own thread. When a commit fixes the comment, make that fix its own commit and reply with its short SHA, such as `Done 1a2b3c4.`, adding a sentence only where the fix differs from what was asked. A review body that only approves or thanks, and a bot's status report such as a coverage summary, need no reply.
+- Draft a reply for every review comment: in its own thread for an inline comment, and as a top-level pull request comment that quotes or links the original for a conversation comment or a review body. When a commit fixes the comment, make that fix its own commit and reply with its short SHA, such as `Done 1a2b3c4.`, adding a sentence only where the fix differs from what was asked. A review body that only approves or thanks, and a bot's status report such as a coverage summary, need no reply.
 - A 🌱 or ♻️ comment from a human reviewer marks future work. Acknowledge it with a bias toward doing the work in a later pull request.
 - When a reviewer blocks on authentication or cryptography and asks to involve that area's team, change nothing in the code the comment is about until that team agrees.
 - A human reviewer's thread is that reviewer's to resolve, even after the fix is pushed and the reply posted. When the user asks you to resolve threads, resolve only the ones the user or a bot started, and only after the reply is posted.
