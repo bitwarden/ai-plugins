@@ -35,7 +35,7 @@ The plugin needs no invocation. To confirm it is active, ask Claude in a new ses
 
 ## Changing the habits
 
-Edit [`hooks/code-authoring-instructions.md`](./hooks/code-authoring-instructions.md). Add a habit only when it applies in every repository and reviewers have raised it more than once. Keep the list under twenty habits.
+Edit [`hooks/code-authoring-instructions.md`](./hooks/code-authoring-instructions.md). Add a habit only when it applies in every repository and reviewers have raised it more than once. Keep the file within 9,000 characters: Claude Code shows only a 2,000-character preview of hook context over 10,000.
 
 ## Testing
 
@@ -43,7 +43,7 @@ Edit [`hooks/code-authoring-instructions.md`](./hooks/code-authoring-instruction
 ./hooks/code-authoring-context.test.sh
 ```
 
-The test checks the JSON the hook emits and that it exits quietly when `jq` or the instructions file is missing.
+The test checks the JSON the hook emits, that the context fits the character budget, and that the hook exits quietly when `jq` or the instructions file is missing.
 
 ## Requirements
 
