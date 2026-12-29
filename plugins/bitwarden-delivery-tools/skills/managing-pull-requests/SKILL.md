@@ -21,7 +21,7 @@ Then confirm with the user who to ask, since a request notifies them, check each
 
 ## Before merging
 
-Merge only on the user's word, and turn on auto-merge only when the user asks for it. Read `headRefOid`, `title` and `isDraft` with `gh pr view <number> --json headRefOid,title,isDraft`, and check `headRefOid` against `^[0-9a-f]{40}$` before using it as `<head-sha>`. Then check each of these and report any that fails:
+Merge only on the user's word, and turn on auto-merge only when the user asks for it. Read `baseRefName`, `headRefOid`, `title` and `isDraft` with `gh pr view <number> --json baseRefName,headRefOid,title,isDraft`. Check `headRefOid` against `^[0-9a-f]{40}$` before using it as `<head-sha>`, and `baseRefName` against `^[A-Za-z0-9][A-Za-z0-9._/-]*$` before using it as `<base>`. Then check each of these and report any that fails:
 
 - **Every reviewer's comment is answered.** Read every page of the reviews (`gh api --paginate repos/{owner}/{repo}/pulls/{pr}/reviews`), the inline comments (`gh api --paginate repos/{owner}/{repo}/pulls/{pr}/comments`) and the conversation comments (`gh api --paginate repos/{owner}/{repo}/issues/{pr}/comments`), including dismissed reviews and resolved threads. Each inline comment from another person has a reply in its thread, and each conversation comment or review body from another person that asks for something has an answer. Status reports from bots and comments that only approve or thank need none.
 - **No reviewer still requests changes.** From `gh pr view <number> --json latestReviews`, name any reviewer whose latest review is `CHANGES_REQUESTED`.
