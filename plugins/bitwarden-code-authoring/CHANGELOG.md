@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Fixing the kind of mistake reaches the author's other open changes, such as the layers of a stack, and names what each push costs in approvals.
 - "Read your whole diff" is folded into the new habit on later commits, so the list has twenty habits.
 - The README no longer caps the list at twenty habits.
+- The hook test fails when the habits pass 9,000 characters, below Claude Code's 10,000-character limit for hook context.
 
 ## [0.1.0] - 2026-12-14
 
