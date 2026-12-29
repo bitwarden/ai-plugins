@@ -7,7 +7,7 @@ description: Use when the user is reviewing a colleague's pull request and wants
 
 Bitwarden's [code review guide](https://contributing.bitwarden.com/contributing/pull-requests/code-review) sets how a reviewer marks and words a comment. Draft each comment as plain text for the user to post. Post nothing yourself unless the user asks.
 
-The automated review has its own format, with a bold severity label after the emoji, set in `classifying-review-findings`. That format is for the bot's findings, not for comments a person posts.
+The automated review has its own format, with a bold severity label after the emoji, set in `classifying-review-findings` and `posting-bitwarden-review-comments`. That format is for the bot's findings, not for comments a person posts.
 
 ## Mark each comment with its emoji
 
