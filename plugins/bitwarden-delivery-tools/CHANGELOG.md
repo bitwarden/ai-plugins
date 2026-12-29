@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `applying-pr-conventions` keeps the PR body short, without restating the diff, ticket or design, and adds a line wherever one saves the reviewer a question.
-- `applying-pr-conventions` asks the Screenshots section of a screen change to show each changed screen and variant, in light and dark, and say what the screenshots leave out.
+- `applying-pr-conventions` requires screenshots for a change that adds or alters a screen: each changed screen and variant, in light and dark, with a note of what they leave out.
 - `creating-pull-request` attaches a screen change's screenshots with `gh pr create --attach`, and hands the author a folder to drag them from where `--attach` is unavailable.
 
 ### Changed
