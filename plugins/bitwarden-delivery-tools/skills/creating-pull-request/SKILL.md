@@ -155,7 +155,8 @@ Defaults that hold unless the user said otherwise:
 
 - create as **draft** — only skip `--draft` if the user explicitly asked for a ready-for-review PR,
 - include `--label` only if a label was picked in Step 2 (omit it for "No label"),
-- multiple labels can be passed by repeating `--label`.
+- multiple labels can be passed by repeating `--label`,
+- include `--attach` only when the preview's `Attachments:` line lists files, once per file (omit it for drag-in or none).
 
 After `gh pr create` returns, post the PR URL back to the user. If it exits non-zero but prints a pull request URL, the pull request exists: do not rerun it. Tell the user which files failed to upload and ask them to drag those into the Screenshots section. On the drag-in path, give the author the folder's path with the URL.
 
