@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `stacking-pull-requests` runs Step 2's gates on each new layer before the next is written.
-- `stacking-pull-requests` checks, before a restack, whether each affected layer's base dismisses approvals on push or requires approval of the last push, through rulesets or classic branch protection, names the fixed layer and each layer whose diff the rebase changes as losing its approval, and a layer with an unchanged diff only as a possible loss under a last-push approval rule, and asks for re-approval only once the layers below are settled.
+- `stacking-pull-requests` checks, before a restack, whether the stack base dismisses approvals on push or requires approval of the last push, through rulesets or classic branch protection, names the fixed layer and each layer whose diff the rebase changes as losing its approval, and a layer with an unchanged diff only as a possible loss under a last-push approval rule, and asks for re-approval only once the layers below are settled.
 
 ## [4.3.0] - 2026-12-29
 
