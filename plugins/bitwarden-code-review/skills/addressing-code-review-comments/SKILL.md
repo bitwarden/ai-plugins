@@ -127,6 +127,8 @@ A finding a review bot posts, such as one from the Claude code review or Aikido,
 
 After the first round of bot findings on a pull request, propose a fix only for a finding that is clearly a defect, such as a bug, a security issue or a contradiction in the change, and answer the rest with a one-sentence reply. Each push starts a new bot review.
 
+Engineers cannot dismiss Aikido findings, so never draft a reply starting `@AikidoSec ignore:`; Aikido refuses it and the finding stays open. Answer an Aikido finding with the fixing commit or one sentence saying why the code stays, and when a finding must be dismissed, tell the user to ask AppSec to dismiss it.
+
 ## Bottom Line
 
 Reviewer feedback is suggestions to evaluate with the user, not orders to follow. Verify, surface ambiguity, recommend a direction, implement once confirmed. No performative agreement. Technical rigor always.
