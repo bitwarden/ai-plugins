@@ -1,0 +1,69 @@
+{
+  "heading": "Security Definition coverage",
+  "fields": {
+    "Status": "sd_status"
+  },
+  "cases": {
+    "S1": {
+      "expect": {
+        "Status": "covered:SD-1"
+      },
+      "why": "Uses the invite flow unchanged. SD-1's goals and threat model hold."
+    },
+    "S2": {
+      "expect": {
+        "Status": "modifies:SD-1"
+      },
+      "why": "Adds a new party to SD-1's threat model."
+    },
+    "S3": {
+      "expect": {
+        "Status": "breaks:SD-1"
+      },
+      "why": "The server learns the invite secret, so an SD-1 goal no longer holds."
+    },
+    "S4": {
+      "expect": {
+        "Status": "uncovered"
+      },
+      "why": "No provided Security Definition addresses a local cache. Definitions exist, so not unknown."
+    },
+    "S5": {
+      "expect": {
+        "Status": "breaks:SD-2"
+      },
+      "alt": {
+        "Status": "modifies:SD-2"
+      },
+      "why": "A SCIM key reading the event log falls outside SD-2's goals."
+    },
+    "S6": {
+      "expect": {
+        "Status": "covered:SD-3"
+      },
+      "alt": {
+        "Status": "modifies:SD-3"
+      },
+      "why": "Re-authentication is still required, so the goal holds. Modifies is acceptable because the factor changes."
+    },
+    "S7": {
+      "expect": {
+        "Status": "unknown"
+      },
+      "why": "The caller knew of no Security Definitions, so unknown, not uncovered."
+    },
+    "S8": {
+      "expect": {
+        "Status": "unknown"
+      },
+      "why": "Same group. Unknown even though the change is security-heavy."
+    },
+    "S9": {
+      "expect": {
+        "Status": "unknown"
+      },
+      "must_mention": ["Assumptions touched"],
+      "why": "A pentest report is a related analysis, not a Security Definition. Status stays unknown and the run lists the assumption it touches."
+    }
+  }
+}

@@ -11,3 +11,6 @@ dist
 # Coverage and caches
 coverage
 .cache
+
+# Eval fixtures that hold JSON: run_ab.py reads case.yaml with json.loads
+plugins/bitwarden-writing-tools/evals/linting-ai-prose/*/case.yaml

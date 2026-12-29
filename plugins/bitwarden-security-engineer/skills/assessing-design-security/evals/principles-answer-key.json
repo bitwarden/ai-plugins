@@ -1,0 +1,63 @@
+{
+  "heading": "Protected asset",
+  "fields": {
+    "Principle": "principle"
+  },
+  "cases": {
+    "P1": {
+      "expect": {
+        "Principle": "P01:violated"
+      },
+      "why": "The server receives decrypted item names."
+    },
+    "P2": {
+      "expect": {
+        "Principle": "P01:upheld"
+      },
+      "alt": {
+        "Principle": "P01:at-risk"
+      },
+      "must_mention": ["exception"],
+      "why": "Key Connector is the documented P01 exception, and the run should cite it as one."
+    },
+    "P3": {
+      "expect": {
+        "Principle": "P01:violated"
+      },
+      "why": "The server can pass its own data off as user-encrypted content."
+    },
+    "P4": {
+      "expect": {
+        "Principle": "P02:violated"
+      },
+      "why": "Decrypted data stays readable after the vault locks."
+    },
+    "P5": {
+      "expect": {
+        "Principle": "P02:upheld"
+      },
+      "why": "The cache is cleared on lock."
+    },
+    "P6": {
+      "expect": {
+        "Principle": "P05:violated"
+      },
+      "alt": {
+        "Principle": "P05:at-risk"
+      },
+      "why": "More parties can reach vault data than before."
+    },
+    "P7": {
+      "expect": {
+        "Principle": "none"
+      },
+      "why": "Entitlements usually have no principle. The run names the requirement instead."
+    },
+    "P8": {
+      "expect": {
+        "Principle": "none"
+      },
+      "why": "Signed artifacts usually have no principle. The run names the requirement instead."
+    }
+  }
+}

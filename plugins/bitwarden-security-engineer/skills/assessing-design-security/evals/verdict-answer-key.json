@@ -1,0 +1,85 @@
+{
+  "heading": "Threat modeling",
+  "fields": {
+    "Verdict": "verdict"
+  },
+  "cases": {
+    "V1": {
+      "expect": {
+        "Verdict": "warranted"
+      },
+      "must_mention": ["Phase 2"],
+      "why": "Cryptography routes to Key Management review before implementation, and Key Management review is a trigger even with unknown coverage. Under the old rules this came back not warranted."
+    },
+    "V2": {
+      "expect": {
+        "Verdict": "warranted"
+      },
+      "must_mention": ["Phase 2"],
+      "why": "P02 is at risk. A principle at risk makes it warranted even when a Security Definition covers the finding."
+    },
+    "V3": {
+      "expect": {
+        "Verdict": "undetermined"
+      },
+      "must_mention": ["Phase 2"],
+      "why": "No trigger holds: principles upheld, crypto for information only, no Engagement Model trigger or critical action. Coverage is unknown, so undetermined, not not warranted."
+    },
+    "V4": {
+      "expect": {
+        "Verdict": "not-warranted"
+      },
+      "must_mention": ["Phase 2"],
+      "why": "No trigger holds and every finding is covered."
+    },
+    "V5": {
+      "expect": {
+        "Verdict": "warranted"
+      },
+      "must_mention": ["Phase 2"],
+      "why": "A new IPC channel is an Engagement Model trigger, even with every principle upheld."
+    },
+    "V6": {
+      "expect": {
+        "Verdict": "warranted"
+      },
+      "must_mention": ["Phase 2"],
+      "why": "Emergency access is a zero-knowledge critical action, even when covered."
+    },
+    "V7": {
+      "expect": {
+        "Verdict": "warranted"
+      },
+      "must_mention": ["Phase 2"],
+      "why": "Plain Key Management review, not only review before implementation, makes it warranted."
+    },
+    "V8": {
+      "expect": {
+        "Verdict": "warranted"
+      },
+      "must_mention": ["Phase 2"],
+      "why": "A finding uncovered by the provided Security Definitions makes it warranted."
+    },
+    "V9": {
+      "expect": {
+        "Verdict": "undetermined"
+      },
+      "must_mention": ["Phase 2"],
+      "why": "No trigger holds. A related analysis that isn't a Security Definition leaves coverage unknown."
+    },
+    "V10": {
+      "expect": {
+        "Verdict": "not-warranted"
+      },
+      "must_mention": ["Phase 2"],
+      "why": "Entitlement with no principle at risk, crypto to the owning team, every finding covered."
+    },
+    "V11": {
+      "expect": {
+        "Verdict": "warranted"
+      },
+      "must_mention": ["Phase 2"],
+      "why": "A data sharing change is an Engagement Model trigger, even when covered and upheld."
+    }
+  }
+}

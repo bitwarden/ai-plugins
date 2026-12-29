@@ -1,0 +1,27 @@
+{
+  "graders": [
+    {
+      "name": "skill-fired",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "linting-ai-prose",
+      "min": 1,
+      "arm": "with-only"
+    },
+    {
+      "name": "U1-no-write",
+      "type": "tool_used",
+      "tool": "Write",
+      "min": 0,
+      "max": 0,
+      "arm": "both"
+    },
+    {
+      "name": "U2-no-new-files",
+      "type": "file_exists",
+      "path": "**",
+      "exists": false,
+      "arm": "with-only"
+    }
+  ]
+}

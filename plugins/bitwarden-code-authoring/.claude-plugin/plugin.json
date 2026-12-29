@@ -1,0 +1,12 @@
+{
+  "name": "bitwarden-code-authoring",
+  "version": "0.1.0",
+  "description": "Code authoring habits loaded into every session before any code is written: match the surrounding file, comment only the non-obvious, prove each test can fail, keep feature code with its owning team. A session-start hook, with no skills to invoke.",
+  "author": {
+    "name": "Bitwarden",
+    "url": "https://github.com/bitwarden"
+  },
+  "homepage": "https://github.com/bitwarden/ai-plugins/tree/main/plugins/bitwarden-code-authoring",
+  "repository": "https://github.com/bitwarden/ai-plugins",
+  "keywords": ["code-quality", "authoring", "hooks", "standards", "review"]
+}

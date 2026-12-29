@@ -1,6 +1,6 @@
 ---
 name: threat-modeling
-description: This skill should be used when the user asks to "create a threat model", "define security goals", "generate a data flow diagram", "write security definitions", "perform an initial security assessment", or needs to produce threat model artifacts for new features or architecture changes.
+description: This skill should be used when the user asks to "create a threat model", "define security goals", "generate a data flow diagram", "write security definitions", "produce initial security assessment artifacts", or needs to produce threat model artifacts for new features or architecture changes. For evidence-backed security findings on a proposed change before implementation, use assessing-design-security.
 ---
 
 ## Bitwarden's Engagement Model
@@ -8,6 +8,8 @@ description: This skill should be used when the user asks to "create a threat mo
 Bitwarden follows a 4-phase engagement model for security work. This skill primarily supports Phase 1 (engineering-owned) and assists with Phase 2-4 artifacts.
 
 ### Phase 1: Initial Security Assessment (Engineering Team)
+
+For file:line evidence on a proposed change, see `Skill(bitwarden-security-engineer:assessing-design-security)`.
 
 1. Check Bitwarden's Architecture Decision Records for existing decisions covering the system or components under review (see `${CLAUDE_PLUGIN_ROOT}/references/adr-alignment.md`) — a threat model should align with already-accepted architecture, not silently re-derive or contradict it
 2. Create data flow diagrams (Mermaid)

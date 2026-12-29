@@ -1,0 +1,11 @@
+fix(sync): stop retrying uploads after a 413 response
+
+The upload worker treated every non-2xx status as transient and
+retried five times. A 413 means the attachment is over the server's
+size limit, so each retry failed the same way and held a worker slot
+for about 40 seconds.
+
+Uploads that get a 413 now fail on the first attempt and show the
+size-limit error. Other 4xx responses keep the old behavior.
+
+Refs: #5312

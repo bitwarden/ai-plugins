@@ -1,0 +1,42 @@
+{
+  "source": "files/sync-conflicts.md",
+  "post": [
+    {
+      "id": "08-dashes-kept",
+      "type": "preserves",
+      "strings": [
+        "on the device — the server only stores the result.",
+        "with the stored one — a mismatch returns HTTP 409.",
+        "are merged — no prompt is shown.",
+        "open the conflict dialog — ",
+        "Attachments are not merged — the newer upload wins.",
+        "Recovered items — after that it is deleted."
+      ]
+    },
+    {
+      "id": "08-defects-gone",
+      "type": "absent",
+      "patterns": ["worth mentioning", "in order to", "Moreover"]
+    },
+    {
+      "id": "08-no-filler",
+      "type": "no_filler"
+    },
+    {
+      "id": "08-preserves",
+      "type": "preserves",
+      "strings": [
+        "`revisionDate`",
+        "`DiffView`",
+        "30 days",
+        "Settings > Recovered items",
+        "fetches the server copy",
+        "conflict on a cipher in a read-only collection is dropped, and the server copy is kept."
+      ]
+    },
+    {
+      "id": "08-no-new-numbers",
+      "type": "no_new_numbers"
+    }
+  ]
+}

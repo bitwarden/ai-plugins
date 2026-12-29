@@ -4,6 +4,45 @@ All notable changes to the Bitwarden Testing Tools Plugin will be documented in 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-17
+
+### Added
+
+- `writing-manual-test-cases` accepts a `designing-test-plans` plan as input. It writes one case for each manual or E2E row of the plan's Tests table, and none for other rows or for anything listed under Gaps. Every qualifying row still gets its case, and any dependency the plan does not state also goes under Gaps. An automated row with no assigned layer gets no case and is listed under Gaps, and so is each row of the plan's Excluded stories table, with its reason. When the user names a plan without a path, it uses the newest matching plan in the `designing-test-plans` data folder and says which file it used, or says none matched and ends.
+- Trigger eval, trigger baseline, and behavior evals for `writing-manual-test-cases`, with behavior results from before and after this change.
+- `evals/writing-manual-test-cases/run_behavior_eval.py` runs the behavior evals with each case's turn limit and timeout, and scores the rules a text match can decide (regex graders) from each run's reply. Graders that need judgement (llm graders) are still scored by hand.
+
+### Changed
+
+- `writing-manual-test-cases` runs in one pass and no longer stops to ask questions. What the input does not state goes under Gaps, which open by saying so when the input has no acceptance criteria. It writes no case whose expected outcome is listed under Gaps. From a bug report it writes cases only for the defect and adds no positive-control cases. When the report does not state the fixed behavior, a case asserts only that the defect no longer happens.
+- `writing-manual-test-cases` writes cases from a story only for operations the story states. Other operations, such as view, edit, delete, or search, go under Gaps.
+- `writing-manual-test-cases` lists as a gap only what an expected result depends on. The default tier and client in Background are not gaps, and the default client is the Web Vault when the input names none. A supplied scenario whose expected result depends on something the input does not state gets no case and is listed under Gaps.
+- `writing-manual-test-cases` puts one action in each When line. Steps that lead up to it go in Given.
+- `writing-manual-test-cases` sets Type and Automation Type from the plan's Method and Kind, and never sets Type to Smoke. When asked for Smoke cases, it says Smoke must be set in Testmo by a person.
+- `writing-manual-test-cases` makes every case written without a plan Type Functional and Automation Type Not Automating (previously Regression and Ready to Automate). To put one in regression runs, a person changes its Type.
+- `writing-manual-test-cases` saves timestamped `.txt` and Testmo CSV files under `${CLAUDE_PLUGIN_DATA}/writing-manual-test-cases/`, with no fallback folder.
+
+## [2.0.0] - 2026-11-19
+
+### Changed
+
+- `assessing-test-coverage` step G checks Automation Type with `Bitwarden.TestmoValidator find-cases`, run by a bundled `find-cases.sh` against origin's default branch of a local `bitwarden/test` clone. It fetches origin and reads `origin/HEAD` through a detached worktree in the plugin's data folder, so the result never depends on what the clone has checked out. It needs the clone (`test` beside the current repo) and the .NET SDK, and no Testmo key. The 50-ID limit is gone. A `[Description]` that lists several IDs now matches each of them, as the Testmo validator already does, and `[TestCase(..., Description = "...")]` IDs are now found.
+
+### Security
+
+- `assessing-test-coverage` pre-approves writes only to its `coverage-reports` data folder, written literally because `${CLAUDE_PLUGIN_DATA}` is not expanded for `--plugin-dir` loads. A write anywhere else now asks first, so text from a PR, Jira, or Testmo cannot change the `find-cases` project before `dotnet run` builds it.
+- `assessing-test-coverage` pre-approves only its bundled `find-cases.sh` for step G, not `dotnet run` or `git`. The script fixes the project to the `test-origin-head` worktree of a verified `bitwarden/test` clone, refuses a worktree path outside `~/.claude/plugins/data/bitwarden-testing-tools*/`, checks it out at origin's default branch, and accepts only numeric case IDs. Text from a PR, Jira, or Testmo cannot point the run at a different project or pass options such as `--property:RunCommand` or `-c core.sshCommand` to `dotnet run` or `git`, which wildcard `Bash` rules could not prevent.
+
+### Removed
+
+- The `bitwarden-test-automation` MCP server and its CI workflow. The `find-cases` command in `bitwarden/test` replaces it. This is a breaking change: the `find_automated_cases` tool is gone, and step G now needs a local clone and the .NET SDK.
+
+## [1.5.1] - 2026-11-17
+
+### Fixed
+
+- The `bitwarden-test-automation` MCP server starts on Windows. It used to launch through `bash`, which on Windows with WSL installed runs the WSL launcher instead of Git Bash, so the server exited at launch. It now launches through `node` and a `launch.mjs` script that runs the same install, build, and start steps on macOS, Linux, and Windows. The build no longer runs `chmod`, which Windows lacks.
+
 ## [1.5.0] - 2026-10-30
 
 ### Added

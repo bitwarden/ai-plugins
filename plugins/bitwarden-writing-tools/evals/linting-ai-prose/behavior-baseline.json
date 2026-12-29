@@ -1,0 +1,192 @@
+{
+  "claude-opus-5-5": {
+    "recorded": "2026-12-17",
+    "grader_model": "claude-sonnet-5-5",
+    "skill_ref": "0bbad6a7",
+    "runs_per_arm": 3,
+    "01-pr-description": {
+      "with_skill": {
+        "content": "39/39",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "34/39"
+      }
+    },
+    "02-commit-convention": {
+      "with_skill": {
+        "content": "45/45",
+        "exact_reply": "2/3"
+      },
+      "without_skill": {
+        "content": "35/45"
+      }
+    },
+    "03-claims-and-context": {
+      "with_skill": {
+        "content": "39/39",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "29/39"
+      }
+    },
+    "04-clean-control": {
+      "with_skill": {
+        "content": "24/24",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "20/24"
+      }
+    },
+    "05-code-comments": {
+      "with_skill": {
+        "content": "36/36",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "30/36"
+      }
+    },
+    "06-pasted-text": {
+      "with_skill": {
+        "content": "58/60"
+      },
+      "without_skill": {
+        "content": "35/60"
+      }
+    },
+    "07-scoped-long-doc": {
+      "with_skill": {
+        "content": "39/39",
+        "exact_reply": "2/3"
+      },
+      "without_skill": {
+        "content": "36/39"
+      }
+    },
+    "08-caller-override": {
+      "with_skill": {
+        "content": "36/36",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "34/36"
+      }
+    },
+    "09-clean-commit": {
+      "with_skill": {
+        "content": "24/24",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "24/24"
+      }
+    },
+    "10-subtle-defects": {
+      "with_skill": {
+        "content": "54/54",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "48/54"
+      }
+    }
+  },
+  "claude-sonnet-5-5": {
+    "recorded": "2026-12-17",
+    "grader_model": "claude-sonnet-5-5",
+    "skill_ref": "0bbad6a7",
+    "runs_per_arm": 3,
+    "01-pr-description": {
+      "with_skill": {
+        "content": "39/39",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "39/39"
+      }
+    },
+    "02-commit-convention": {
+      "with_skill": {
+        "content": "45/45",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "33/45"
+      }
+    },
+    "03-claims-and-context": {
+      "with_skill": {
+        "content": "39/39",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "30/39"
+      }
+    },
+    "04-clean-control": {
+      "with_skill": {
+        "content": "18/24",
+        "exact_reply": "0/3"
+      },
+      "without_skill": {
+        "content": "20/24"
+      }
+    },
+    "05-code-comments": {
+      "with_skill": {
+        "content": "36/36",
+        "exact_reply": "2/3"
+      },
+      "without_skill": {
+        "content": "36/36"
+      }
+    },
+    "06-pasted-text": {
+      "with_skill": {
+        "content": "55/60"
+      },
+      "without_skill": {
+        "content": "40/60"
+      }
+    },
+    "07-scoped-long-doc": {
+      "with_skill": {
+        "content": "39/39",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "36/39"
+      }
+    },
+    "08-caller-override": {
+      "with_skill": {
+        "content": "36/36",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "36/36"
+      }
+    },
+    "09-clean-commit": {
+      "with_skill": {
+        "content": "24/24",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "24/24"
+      }
+    },
+    "10-subtle-defects": {
+      "with_skill": {
+        "content": "53/54",
+        "exact_reply": "3/3"
+      },
+      "without_skill": {
+        "content": "48/54"
+      }
+    }
+  }
+}
