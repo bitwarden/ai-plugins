@@ -45,7 +45,7 @@ For each ticket, in the order given:
 2. Verify the tool's raw output against Step 1: every required field present, criteria in the field Step 1 identified (or in the description if the project has none), parent correct, title makes sense to someone who has not read the source material.
 3. Show the user a plain-language preview: title, full description text, full acceptance criteria (marked as a proposal when they need a product manager's approval), parent, labels.
 4. Get approval on that preview. Then create it with `dryRun: false` and record the returned key.
-5. When the criteria are a proposal, say so with the returned key, and do not call them agreed until the product manager's approving comment is on the issue.
+5. When the criteria are a proposal, tell the user that the returned key's criteria await the named product manager's approving comment on the story, even when approval before create was skipped.
 
 **Approval before every create is the default.** Skip it only when explicitly told to file without approval.
 
