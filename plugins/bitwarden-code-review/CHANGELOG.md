@@ -5,6 +5,12 @@ All notable changes to the Bitwarden Code Review Plugin will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.3.0] - 2026-12-29
+
+### Added
+
+- `drafting-review-comments` skill: drafts the comments a person posts on a colleague's pull request, each starting with the emoji the code review guide gives its intent, worded for the author, and picks Approve, Request changes or Comment as the guide describes
+
 ## [3.2.0] - 2026-12-29
 
 ### Added
