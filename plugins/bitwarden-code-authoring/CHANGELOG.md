@@ -4,6 +4,22 @@ All notable changes to the `bitwarden-code-authoring` plugin will be documented 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-30
+
+### Added
+
+- The `writing-code` skill holds the full text of every habit, in one reference file per topic: comments and claims, later commits, matching the codebase, requirements and ownership, tests, and users and moments.
+
+### Changed
+
+- The session-start text lists each habit in one sentence and tells Claude to invoke `writing-code` before writing or changing code or tests. It drops from 8,134 to 2,336 characters, and its budget from 9,000 to 4,000, so lessons go under an existing habit in the skill instead of growing the text every session loads.
+- The hook test checks that each habit has exactly one section in the skill's references.
+- Examples tied to one language or tool are general now: a missing wait for an asynchronous result instead of a missing `await`, calls in a set order instead of a chain of operators, and tests and examples without Storybook's stories.
+
+### Removed
+
+- Two narrow rules: where a test of a hand-off belongs, and stating what a push costs in approvals before fixing another change. The second belongs to stacking pull requests, not to writing code.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added
