@@ -120,7 +120,7 @@ Body:
 ═══════════════════════════════════════
 ```
 
-Omit the `Commits:` block when the security verdict is `No`. When the `Attachments:` line is not `none`, ask the author to confirm the files show only test data and, on a `Yes` verdict, nothing the wording rules forbid. If they do not, drop or replace the file, update the `Attachments:` line and the body's `./<file>` reference, and redisplay the preview.
+Omit the `Commits:` block when the security verdict is `No`. When the `Attachments:` line is not `none`, ask the author to confirm the files show only test data and, on a `Yes` verdict, nothing the wording rules forbid. If they do not, drop or replace the file, deleting a dropped file from the screenshots folder, update the `Attachments:` line and the body's `./<file>` reference, and redisplay the preview.
 
 Then use the `AskUserQuestion` tool to confirm, passing the complete preview block verbatim as the `preview` field of the `Submit as shown` option.
 
@@ -158,7 +158,7 @@ Defaults that hold unless the user said otherwise:
 - multiple labels can be passed by repeating `--label`,
 - include `--attach` only when the preview's `Attachments:` line lists files, once per file (omit it for drag-in or none).
 
-After `gh pr create` returns, post the PR URL back to the user. If it exits non-zero but prints a pull request URL, the pull request exists: do not rerun it. When the error names attachments that failed to upload, tell the user which ones and ask them to drag each into the Screenshots section in place of its `./<file>` link; otherwise report the error as printed. Whenever the author is asked to drag files in, give them the folder's path with the URL.
+After `gh pr create` returns, post the PR URL back to the user. If it exits non-zero but prints a pull request URL, the pull request exists: do not rerun it. When the error names attachments that failed to upload, tell the user which ones and ask them to drag each into the Screenshots section in place of its `./<file>` link; otherwise report the error as printed. Whenever the author is asked to drag files in, give them the folder's path with the URL. Once the pull request exists and no file is waiting to be dragged in, delete the screenshots folder.
 
 ## Common Failure Modes
 
