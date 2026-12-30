@@ -5,6 +5,19 @@ All notable changes to the Bitwarden Code Review Plugin will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0] - 2026-12-29
+
+### Added
+
+- `addressing-code-review-comments` drafts a reply for every comment, one commit per fix with the commit's SHA in its reply, leans toward a later pull request for a human reviewer's 🌱 and ♻️ comments, and waits for the owning team when a reviewer blocks on authentication or cryptography
+- `addressing-code-review-comments` leaves a human reviewer's thread for that reviewer to resolve, and gives bot comments the same evaluation and a reply before their threads are resolved
+- `addressing-code-review-comments` proposes fixes only for clear defects among bot findings after the first round on a pull request
+- `addressing-code-review-comments` never drafts an `@AikidoSec ignore:` reply, since engineers cannot dismiss Aikido findings, and sends a finding that must be dismissed to AppSec
+
+### Changed
+
+- `addressing-code-review-comments` now also triggers for replying to and resolving review threads, and says to resolve a thread with the GraphQL `resolveReviewThread` mutation
+
 ## [3.1.0] - 2026-11-06
 
 ### Added

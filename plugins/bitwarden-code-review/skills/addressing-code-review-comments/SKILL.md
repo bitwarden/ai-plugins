@@ -1,6 +1,6 @@
 ---
 name: addressing-code-review-comments
-description: Use when the user is addressing pull request review comments locally and asks for help evaluating, implementing, or drafting responses to reviewer feedback - requires technical rigor and verification, not performative agreement or blind implementation
+description: Use when the user is addressing pull request review comments locally and asks for help evaluating, implementing, or drafting responses to reviewer feedback, or replying to and resolving review threads - requires technical rigor and verification, not performative agreement or blind implementation
 ---
 
 # Addressing Code Review Comments
@@ -112,7 +112,22 @@ If you catch yourself about to write "Thanks" or "You're right" — delete it.
 
 ## Drafting Replies the User Will Post
 
-Drafts are plain text the user can paste. If they want to post via `gh`, inline thread replies go to `repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies` (not the top-level PR comment endpoint) — mention this only if asked.
+Drafts are plain text the user can paste. If they want to post via `gh`, inline thread replies go to `repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies` (not the top-level PR comment endpoint) — mention this only if asked. Resolving a thread uses GraphQL, not REST: `gh api graphql` with the `resolveReviewThread` mutation, taking the thread's ID from `pullRequest.reviewThreads`.
+
+## Answering Every Comment
+
+- Draft a reply for every review comment: in its own thread for an inline comment, and as a top-level pull request comment that quotes or links the original for a conversation comment or a review body. When the user commits a fix for a comment, keep it to its own commit and, once it is pushed, draft the reply with its short SHA, such as `Done 1a2b3c4.`, adding a sentence only where the fix differs from what was asked. A review body that only approves or thanks, and a bot's status report such as a coverage summary, need no reply.
+- A 🌱 or ♻️ comment from a human reviewer marks future work. Acknowledge it with a bias toward doing the work in a later pull request.
+- When a reviewer blocks on authentication or cryptography and asks to involve that area's team, change nothing in the code the comment is about until that team agrees.
+- A human reviewer's thread is that reviewer's to resolve, even after the fix is pushed and the reply posted. When the user asks you to resolve threads, resolve only the ones the user or a bot started, and only after the reply is posted.
+
+## Bot Comments
+
+A finding a review bot posts, such as one from the Claude code review or Aikido, gets the same evaluation and a reply as any other comment. A bot's status report needs none, as above. For a real finding, propose the fix. Otherwise draft a one-sentence reply saying why the code stays as it is. Resolving its thread follows the rule above.
+
+After the first round of bot findings on a pull request, propose a fix only for a finding that is clearly a defect, such as a bug, a security issue or a contradiction in the change, and answer the rest with a one-sentence reply. Each push starts a new bot review.
+
+Engineers cannot dismiss Aikido findings, so never draft a reply starting `@AikidoSec ignore:`; Aikido refuses it and the finding stays open. Answer an Aikido finding with the fixing commit or one sentence saying why the code stays, and when a finding must be dismissed, tell the user to ask AppSec to dismiss it.
 
 ## Bottom Line
 
