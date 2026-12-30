@@ -1,6 +1,6 @@
 ---
 name: managing-pull-requests
-description: 'Take an open pull request in a Bitwarden repository from review to merge: handle a failed check, ask for review or re-review, and confirm it is ready before merging. Use for "a check failed on my PR", "is this test flaky", "rerun CI", "ask for a re-review", "is this ready to merge", "merge my PR", "turn on auto-merge". Not for opening a pull request (that is creating-pull-request), answering review comments (that is bitwarden-code-review:addressing-code-review-comments), or merging a stack (that is stacking-pull-requests, which runs this skill''s merge checks on each layer).'
+description: 'Take an open pull request in a Bitwarden repository from review to merge: handle a failed check, ask for review or re-review, and confirm it is ready before merging. Use for "a check failed on my PR", "is this test flaky", "rerun CI", "ask for a re-review", "request a review from someone on my PR", "add reviewers", "mark my draft ready", "take my PR out of draft", "is this ready to merge", "merge my PR", "turn on auto-merge". Not for opening a pull request (that is creating-pull-request), answering review comments (that is bitwarden-code-review:addressing-code-review-comments), or merging a stack (that is stacking-pull-requests, which runs this skill''s merge checks on each layer).'
 ---
 
 # Managing Pull Requests
