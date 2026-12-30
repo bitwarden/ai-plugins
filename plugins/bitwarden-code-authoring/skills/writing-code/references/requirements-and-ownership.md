@@ -2,7 +2,7 @@
 
 ## Know the requirements first, in both directions
 
-Before writing, list every acceptance criterion and every note in the design or specification, and every place an element appears across the whole design. Each one ends as a test or as a decision you state. Where the change has acceptance criteria or a design, map each behavior a user will see back to a requirement; one with none behind it needs the agreement of whoever owns the requirements. Raise any two parts of the design that disagree before building.
+Before writing, list every acceptance criterion and every note in the design or specification, and every place an element appears across the whole design. Each one ends as a test or as a decision you state. Where the change has acceptance criteria or a design, map each behavior a user will see back to a requirement; one with none behind it needs the agreement of whoever owns the requirements. Raise any two parts of the design that disagree before building. When the design conflicts with an earlier decision or with your own judgment, build what it shows and list your concerns for its owners: Design for look and layout, Product for behavior.
 
 ## Make each change one concern
 

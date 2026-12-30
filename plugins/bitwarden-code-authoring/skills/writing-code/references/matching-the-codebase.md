@@ -10,11 +10,11 @@ Use its existing libraries, helpers and patterns before writing a new one, such 
 
 ## State each fact once
 
-Do not hardcode a value another system determines, store a value that can be derived, or type the same literal in two files that must agree. Logic written in two places goes into one shared function.
+Do not hardcode a value another system determines, store a value that can be derived, or type the same literal in two files that must agree. Logic written in two places goes into one shared function. Model states that exclude each other as one type with a case for each, not as optional fields that can contradict each other.
 
 ## Name for the logic, and give a new concern its own home
 
-Name a constant for the rule it serves, not for its value. Call a thing by the term the code and docs already use for it. Put a new concern in its own class or service instead of growing an existing one.
+Name a constant for the rule it serves, not for its value. Call a thing by the term the code and docs already use for it. Put a new concern in its own class or service instead of growing an existing one, and split a method that does one of two distinct things depending on a condition into one method for each, so the caller chooses.
 
 ## Touch only what the change needs
 
