@@ -4,6 +4,18 @@ All notable changes to the `bitwarden-code-authoring` plugin will be documented 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-30
+
+### Changed
+
+- Six habits are broader:
+  - Knowing the requirements covers a design that conflicts with an earlier decision or with Claude's judgment: build what it shows and list concerns for its owners: Design for look and layout, Product for behavior.
+  - Proving a test can fail means asserting the exact value expected where it is known, never only that it differs.
+  - Stating each fact once covers states that exclude each other: model them as one type with a case for each, not as optional fields that can contradict each other.
+  - Finding out what a test alone guards before deleting it covers deleting an assertion too.
+  - Giving a new concern its own home covers a method that does one of two distinct things depending on a condition: split it into one method for each, so the caller chooses.
+  - Writing for the users the change is not for covers translated text: never join translated strings, even whole sentences; use one string with placeholders.
+
 ## [0.3.0] - 2026-12-30
 
 ### Added

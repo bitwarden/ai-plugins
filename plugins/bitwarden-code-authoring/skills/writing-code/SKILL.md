@@ -31,7 +31,7 @@ Before writing, read the reference for each topic the change touches:
   - Check whether a feature applies before doing any work for it
 - **Tests** ([`tests.md`](./references/tests.md)):
   - Prove each test can fail
-  - Before deleting a test, find out what it alone guards
+  - Before deleting a test or an assertion, find out what it alone guards
   - Keep test names and doubles honest
 - **Users and moments** ([`users-and-moments.md`](./references/users-and-moments.md)):
   - Write for the users and the moments the change is not for
