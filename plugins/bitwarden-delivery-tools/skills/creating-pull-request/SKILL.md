@@ -120,7 +120,7 @@ Body:
 ═══════════════════════════════════════
 ```
 
-Omit the `Commits:` block when the security verdict is `No`. When the `Attachments:` line is not `none`, ask the author to confirm the files show only test data and, on a `Yes` verdict, nothing the wording rules forbid. If they do not, drop or replace the file, deleting a dropped file from the screenshots folder, update the `Attachments:` line, remove the file's `./<file>` reference or, on the drag-in path, its line from the body, and redisplay the preview. If no files remain, set the `Attachments:` line to `none, screenshots still owed` and note in the Screenshots section that screenshots are required and not yet attached.
+Omit the `Commits:` block when the security verdict is `No`. When the `Attachments:` line names files (an `--attach` list or drag-in), ask the author to confirm the files show only test data and, on a `Yes` verdict, nothing the wording rules forbid. If they do not, drop or replace the file, deleting a dropped file from the screenshots folder, update the `Attachments:` line, remove the file's `./<file>` reference or, on the drag-in path, its line from the body, and redisplay the preview. If no files remain, set the `Attachments:` line to `none, screenshots still owed` and note in the Screenshots section that screenshots are required and not yet attached.
 
 Then use the `AskUserQuestion` tool to confirm, passing the complete preview block verbatim as the `preview` field of the `Submit as shown` option.
 
