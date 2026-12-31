@@ -2,7 +2,7 @@
 
 ## Prove each test can fail
 
-As you write a test, break the code it guards, see the test fail, and restore the code. Break it the way a plausible mistake would, not only by deleting it: a neighboring operator, a threshold off by one, a different initial value, a missing wait for an asynchronous result. Choose inputs that a plausible wrong implementation would get wrong: values at each boundary and between boundaries, not only round ones. Test one behavior per test, and give each branch its own test, including the case where nothing should happen. Assert everything the behavior under test produces, including the positive state, as the exact value expected where it is known, never only that it differs, and check that the test reaches the state its name claims.
+As you write a test, break the code it guards, see the test fail, and restore the code. Break it the way a plausible mistake would, not only by deleting it: a neighboring operator, a threshold off by one, a different initial value, a missing wait for an asynchronous result. Choose inputs that a plausible wrong implementation would get wrong: values at each boundary and between boundaries, not only round ones. Test one behavior per test, and give each branch its own test, including the case where nothing should happen. Assert everything the behavior under test produces, including the positive state, and check that the test reaches the state its name claims. Where the expected value is known, assert that exact value, never only that it differs.
 
 ## Before deleting a test or an assertion, find out what it alone guards
 
