@@ -1,6 +1,6 @@
 ---
 name: writing-code
-description: The detail behind each Bitwarden code authoring habit that the session-start hook lists, one reference file per topic. Use before writing or changing code, tests or code comments in any Bitwarden repository, and before answering a review comment with a code change. Read only the references for the topics the change touches.
+description: Use before writing or changing code, tests or code comments in any Bitwarden repository, and before answering a review comment with a code change. Holds the detail behind each code authoring habit the session-start hook lists, one reference file per topic; read only the topics the change touches.
 allowed-tools: "Read(/${CLAUDE_PLUGIN_ROOT}/skills/writing-code/references/**)"
 ---
 

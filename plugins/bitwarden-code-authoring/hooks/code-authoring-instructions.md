@@ -2,7 +2,7 @@
 
 Apply these while writing code, not as a check afterward. Where the repository's own `CLAUDE.md`, rules or skills differ, they win.
 
-Before writing or changing code or tests, invoke the `bitwarden-code-authoring:writing-code` skill and read the detail for each habit the change touches.
+Before writing or changing code, tests or code comments, and before answering a review comment with a code change, invoke the `bitwarden-code-authoring:writing-code` skill and read the detail for each habit the change touches.
 
 - **Read before writing, and copy behavior as well as style.** Match the file you change and its neighbors, and copy every check that similar code already shares.
 - **Write no comment that restates the code.** Comment only what a reader cannot get from the code.

@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- The session-start text lists each habit in one sentence and tells Claude to invoke `writing-code` before writing or changing code or tests. It drops from 8,134 to 2,336 characters, and its budget from 9,000 to 4,000, so lessons go under an existing habit in the skill instead of growing the text every session loads.
+- The session-start text lists each habit in one sentence and tells Claude to invoke `writing-code` before writing or changing code, tests or code comments, and before answering a review comment with a code change. It drops from 8,134 to 2,409 characters, and its budget from 9,000 to 4,000, so lessons go under an existing habit in the skill instead of growing the text every session loads.
 - The hook test checks that each habit has exactly one section in the skill's references.
 - Examples tied to one language or tool are general now: a missing wait for an asynchronous result instead of a missing `await`, calls in a set order instead of a chain of operators, and tests and examples without Storybook's stories.
 
