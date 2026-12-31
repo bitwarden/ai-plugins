@@ -78,9 +78,9 @@ The security reviewer runs as `bitwarden-security-engineer:bitwarden-security-en
 ## Coordinating roles
 
 The concierge and orchestrator launch with none of the Bitwarden plugins; the planner keeps
-`bitwarden-atlassian-rovo-tools`, `bitwarden-atlassian-tools`, `bitwarden-product-analyst` and `bitwarden-code-review`, which it uses to rate each draft's risk. Workers keep every plugin you have installed, so a worker session loads the `atlassian-rovo` server too; Abacus's guards refuse Rovo's write tools there as in every session.
+`bitwarden-atlassian-rovo-tools`, `bitwarden-product-analyst` and `bitwarden-code-review`, which it uses to rate each draft's risk. Workers keep every plugin you have installed, so a worker session loads the `atlassian-rovo` server too; Abacus's guards refuse Rovo's write tools there as in every session.
 
-The planner keeps `bitwarden-atlassian-tools` as a fallback until a Rovo sign-in is confirmed to reach its sessions (see [Signing in to Atlassian Rovo](#signing-in-to-atlassian-rovo)). With that plugin's `ATLASSIAN_*` tokens set, its Jira tools stay available to the planner, and `bitwarden-product-analyst`'s `writing-release-notes` skill keeps using them.
+`bitwarden-product-analyst` loses nothing the planner used: its agent has no MCP tools, and the planner can't start agents. Only its `writing-release-notes` skill names the `bitwarden-atlassian-tools` Jira tools, and in a planner session it falls back to asking for pasted text.
 
 ## Signing in to Atlassian Rovo
 
@@ -91,11 +91,9 @@ The planner reads Jira with your own Atlassian sign-in. Sign in once, before the
 3. Complete Atlassian's sign-in in the browser.
 
 This sign-in belongs to the plugin's server and is separate from the one `agent:jira` uses for its comments, so you may
-need to sign in to each once. Whether a sign-in made in an interactive session reaches the planner's sessions hasn't
-been verified yet; if the planner still reports that Rovo isn't signed in, the sign-in did not carry over. Until that
-is confirmed, the planner also loads `bitwarden-atlassian-tools`, so a machine that has that plugin's `ATLASSIAN_*`
-tokens set keeps its token-based Jira tools in planner sessions. Without the Rovo sign-in or those tokens, the planner
-reads nothing from Jira and the concierge tells you to sign in.
+need to sign in to each once. A sign-in made in an interactive session reaches the planner's background sessions. You don't need to set any `ATLASSIAN_*` token or start Abacus
+through a token launcher for the planner. If you skip the sign-in, the planner reads nothing from Jira and the
+concierge tells you to sign in.
 
 ## Requirements
 
