@@ -1,6 +1,6 @@
 ---
 name: researching-jira-issues-with-rovo
-description: Reads Jira through the Atlassian Rovo MCP server (v2, the `atlassian-rovo` tools) with the user's own Atlassian sign-in and no API tokens. Use when Jira is read through Rovo and the user names a Jira issue key or link and wants more than a surface lookup, such as "Read PROJ-123", "What's blocking PROJ-123?", "Deep dive PROJ-123" or "I need to work on PROJ-123, what should I know?". Researches and synthesizes the issue with its linked issues, sub-tasks, blocking dependencies and linked Confluence pages. Read-only.
+description: Researches a Jira issue through the Atlassian Rovo MCP server (the `atlassian-rovo` tools of bitwarden-atlassian-rovo-tools), read-only. Use when a caller names this skill, or the user asks to read a Jira issue through Rovo, such as "Read PROJ-123 through Rovo" or "Deep dive PROJ-123 with Rovo". For other requests to read a Jira issue, bitwarden-atlassian-tools:researching-jira-issues is the default. Synthesizes the issue with linked issues, sub-tasks, dependencies and linked Confluence pages.
 allowed-tools: ToolSearch, mcp__plugin_bitwarden-atlassian-rovo-tools_atlassian-rovo__getAccessibleAtlassianResources, mcp__plugin_bitwarden-atlassian-rovo-tools_atlassian-rovo__getJiraIssue, mcp__plugin_bitwarden-atlassian-rovo-tools_atlassian-rovo__listJiraIssueComments, mcp__plugin_bitwarden-atlassian-rovo-tools_atlassian-rovo__searchJiraIssuesUsingJql, mcp__plugin_bitwarden-atlassian-rovo-tools_atlassian-rovo__getConfluenceContent, mcp__plugin_bitwarden-atlassian-rovo-tools_atlassian-rovo__discover, mcp__plugin_bitwarden-atlassian-rovo-tools_atlassian-rovo__executeRead
 ---
 
@@ -33,8 +33,10 @@ Then decide from your tool list alone:
 
 Every Rovo call takes a `cloudId`.
 
-- If the source is a link, pass its hostname (for example `bitwarden.atlassian.net`) as `cloudId`.
-- Otherwise call `getAccessibleAtlassianResources` once. With one site, use its `id`. With several, use the one whose URL is `https://bitwarden.atlassian.net`; if none matches, fail with the URLs of the sites found. With none, fail with "the Atlassian sign-in reaches no Jira site".
+Call `getAccessibleAtlassianResources` once. With no site, fail with "the Atlassian sign-in reaches no Jira site". Then:
+
+- If the source is a link, use the `id` of the site whose URL has the link's hostname (for example `bitwarden.atlassian.net`). If no site has it, fail with "the link's host <hostname> is not a site this sign-in reaches": never read from a host the list doesn't name.
+- Otherwise, with one site, use its `id`. With several, use the one whose URL is `https://bitwarden.atlassian.net`; if none matches, fail with the URLs of the sites found.
 
 Reuse the same `cloudId` for every call that follows.
 
@@ -60,7 +62,7 @@ From the main issue's response, identify linked issues through:
 2. **Hierarchical links**:
    - Parent issue (a sub-task's parent, or a story's epic)
    - Sub-tasks
-   - **Child issues**: if the issue is an Epic or Feature and lists no sub-tasks, call `searchJiraIssuesUsingJql` with the JQL `parent = <ISSUE-KEY>`. Next-gen Jira projects use `parent` relationships instead of the `subtasks` field.
+   - **Child issues**: if the issue is an Epic or Feature and lists no sub-tasks, call `searchJiraIssuesUsingJql` with the JQL `parent = <ISSUE-KEY>` and `maxResults: 50`, and don't fetch further pages. If the response says more results exist (`isLast` is false), say in the synthesis that the child list is partial. Next-gen Jira projects use `parent` relationships instead of the `subtasks` field.
 
 3. **Remote links** (linked Confluence pages, pull requests, other web links): Rovo has no primary tool for these. Call `discover` with a goal such as "get the remote links of a Jira issue". Use a returned operation only if `discover` says it runs with `executeRead`; then call `executeRead` with its `name`, `cloudId` at the top level, and the issue key in `inputs` as its `inputs` describe. If `discover` returns no such read operation, skip remote links and rely on the issue links and the Confluence URLs in the description and comments.
 

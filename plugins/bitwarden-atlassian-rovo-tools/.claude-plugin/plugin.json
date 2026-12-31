@@ -1,6 +1,6 @@
 {
   "name": "bitwarden-atlassian-rovo-tools",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read Jira and Confluence through Atlassian's Rovo MCP server (v2) with your own Atlassian sign-in: a deep Jira issue research skill that needs no Node and no Atlassian API tokens.",
   "author": {
     "name": "Bitwarden",

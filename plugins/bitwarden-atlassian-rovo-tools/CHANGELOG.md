@@ -5,6 +5,15 @@ All notable changes to the `bitwarden-atlassian-rovo-tools` plugin will be docum
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-31
+
+### Fixed
+
+- A Jira link's hostname is used as `cloudId` only when it is one of the sites the sign-in reaches; otherwise the skill fails instead of reading from that host.
+- The skill's description names Rovo and leaves plain Jira reads to `bitwarden-atlassian-tools:researching-jira-issues`, so the two skills no longer compete when both plugins are installed.
+- The child-issue search asks for at most 50 results and says when the list is partial.
+- The example fetches a blocking issue with `view: "evidence"`, so it follows that issue's own links as the skill prescribes.
+
 ## [1.0.0] - 2026-12-31
 
 ### Added

@@ -38,14 +38,15 @@ the sign-in itself or waits on a question.
 
 ## Usage
 
-Ask about an issue:
+Ask about an issue and name Rovo, or invoke the skill by name. A plain "Read PM-1234" goes to
+`bitwarden-atlassian-tools:researching-jira-issues` when both plugins are installed.
 
 ```text
-Read PM-1234
-What's blocking PM-1234?
+Read PM-1234 through Rovo
+/bitwarden-atlassian-rovo-tools:researching-jira-issues-with-rovo PM-1234
 ```
 
-The skill finds the Atlassian site from a link's hostname, or from the sites your sign-in can reach, and reads only.
+The skill reads only from a site your sign-in reaches: a link's hostname must be one of them, or the read fails.
 It never creates, edits, transitions, links or comments on anything, never calls `executeWrite` or
 `executeDestructive`, and passes `executeRead` only operations that `discover` marks as reads. The Abacus guards refuse Rovo's write tools by
 name, but they let any `executeRead` call through; keeping a write operation out of `executeRead` rests on the skill
