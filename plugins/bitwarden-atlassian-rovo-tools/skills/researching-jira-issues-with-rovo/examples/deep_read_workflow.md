@@ -1,6 +1,6 @@
 # Example: Deep Read Workflow
 
-**User request**: "Read PROJ-123"
+**User request**: "Read PROJ-123 through Rovo"
 
 **Workflow** (tool names short for `mcp__plugin_bitwarden-atlassian-rovo-tools_atlassian-rovo__<name>`):
 

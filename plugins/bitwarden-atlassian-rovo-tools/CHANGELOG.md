@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The skill's description names Rovo and leaves plain Jira reads to `bitwarden-atlassian-tools:researching-jira-issues`, so the two skills no longer compete when both plugins are installed.
 - The child-issue search asks for at most 50 results and says when the list is partial.
 - The example fetches a blocking issue with `view: "evidence"`, so it follows that issue's own links as the skill prescribes.
+- The example's request says "through Rovo", matching the narrowed description, so it no longer shows a plain Jira read that belongs to `bitwarden-atlassian-tools:researching-jira-issues`.
 
 ## [1.0.0] - 2026-12-31
 
