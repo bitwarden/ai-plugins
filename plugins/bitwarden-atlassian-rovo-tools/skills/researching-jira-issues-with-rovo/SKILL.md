@@ -14,7 +14,7 @@ The tools come from this plugin's `atlassian-rovo` server, Atlassian's Rovo MCP 
 
 **Failures.** When a step below says to fail, stop and return only one line that begins `RESEARCH FAILED:` followed by the reason given there, with no synthesis and no question. Never wait for an answer: in Abacus nobody watches the planner's session, and the caller decides what to do next.
 
-**The source.** The request must hold a Jira issue key (such as `PM-1234`) or a Jira issue link. If it holds neither, fail with "no Jira issue key or link in the request". Never search Jira for free text to guess an issue.
+**The source.** The request must hold a Jira issue key matching `^[A-Z][A-Z0-9_]+-[0-9]+$` (such as `PM-1234`) or a Jira issue link, whose key you take from its `/browse/<KEY>` path or its `selectedIssue=<KEY>` parameter. If it holds neither, fail with "no Jira issue key or link in the request". Never search Jira for free text to guess an issue. In JQL, use the `key` that `getJiraIssue` returned, never the text from the request.
 
 ## Step 0: Check the Rovo Connection
 
@@ -51,7 +51,9 @@ Extract and note:
 - Key fields relevant to understanding the work (labels, components, sprint, etc.)
 - **Custom fields**: every non-null custom field, under its display name (`fields.customFields` in the response).
 
-`getJiraIssue` reports how many comments the issue has, not the comments themselves. If it has any, call `listJiraIssueComments` with `orderBy: "created"`, paging with `startAt` until `isLast` is true. Leave out any comment with a visibility restriction or `jsdPublic: false`, and say that restricted comments were left out, since what you return may be copied into places with a wider audience. Of the rest, keep those that give important context (clarifications from stakeholders, technical decisions, implementation guidance).
+**Security-restricted issues.** If a fetched issue, this one or any linked issue in Step 3, has a non-empty `security` field (a Jira security level), report only its key, type and status. Leave out its summary, description, custom fields and comments, and say it was withheld because it is security-restricted, since what you return may be copied into places with a wider audience.
+
+`getJiraIssue` reports how many comments the issue has, not the comments themselves. If it has any, call `listJiraIssueComments` with `orderBy: "created"`, paging with `startAt` until `isLast` is true or you have read 100 comments; if you stop at 100, say in the synthesis that the comment list is partial. Leave out any comment with a visibility restriction or `jsdPublic: false`, and say that restricted comments were left out, since what you return may be copied into places with a wider audience. Of the rest, keep those that give important context (clarifications from stakeholders, technical decisions, implementation guidance).
 
 ## Step 2: Identify All Linked Issues
 
@@ -79,7 +81,7 @@ Fetch related issues to build context, but stop before the returns diminish. Eac
    - Traverse up to 2 levels beyond the main issue (main issue -> linked issue -> one more hop for high-priority links only). Beyond 2 levels, relevance drops sharply and the response balloons.
    - For issues in other Jira projects referenced only by URL in the description (for example `VULN-*` or `SEC-*`), mention the reference but do not traverse it unless it is also a formal issue link.
    - Track fetched keys to avoid circular references (A links to B, B links to A).
-   - For each linked issue, call `getJiraIssue` (with `view: "evidence"` for a first-hop issue whose own links you will follow, since `compact` doesn't return its links; the default `compact` view for the rest) and extract the key information.
+   - For each linked issue, call `getJiraIssue` (with `view: "evidence"` for a first-hop issue whose own links you will follow, since `compact` doesn't return its links; the default `compact` view for the rest) and extract the key information, applying the security-restricted rule from Step 1.
 
 3. **Selective fetching**:
    - Sub-tasks and child issues: fetch all to understand the full scope. With more than 10, fetch the first 10 and list the rest compactly (key, status, summary) from the search results.
@@ -98,19 +100,21 @@ Confluence pages often hold requirements, design docs or specifications.
    - description URLs matching `*/wiki/spaces/*/pages/*`, `*/wiki/x/*` or carrying `pageId=`
    - comment URLs pointing to Confluence
 
-2. For each page:
+2. Keep only pages whose host matches the URL of the `cloudId` site from Step 1; a link to another site comes from free text that anyone who can edit the issue controls. Fetch at most 5 pages, taking remote links first, then the description, then comments. List every other page as not retrieved, with the reason ("link to another site" or "page limit reached").
+
+3. For each page you keep:
    - Call `getConfluenceContent` with the link as `contentUrl` (page links `/pages/<id>` and short `/wiki/x/` links both work; for a link carrying `pageId=<n>`, pass `<n>` as `contentId` instead), the same `cloudId`, `detail: "full"` and `content_format: "markdown"`. Without `detail: "full"` it returns only the title and an excerpt, which drops the requirements the page holds.
    - Skip `/wiki/access-link/` and `/wiki/external/` links, and any link the tool doesn't accept, and list them as not retrieved.
    - Note the page title and the information that bears on the issue.
 
-3. **Context budget for pages**: for pages over 2000 words, summarize the sections relevant to the issue (requirements, acceptance criteria, technical constraints, design decisions) instead of reproducing the page.
+4. **Context budget for pages**: for pages over 2000 words, summarize the sections relevant to the issue (requirements, acceptance criteria, technical constraints, design decisions) instead of reproducing the page.
 
 ## Step 5: Handle Failures Gracefully
 
 If a fetch fails, note the failure and continue with the data you have:
 
 - **Linked issue not found**: it was deleted or moved. Note the key and skip it.
-- **Confluence page refused**: no access. Note the page title from the link and skip it.
+- **Confluence page refused**: no access. Note the link (and its title, if the link or remote link carries one) and skip it.
 - **No remote-links operation**: skip remote links (Step 2).
 - **The main issue not found or refused**: fail with "<KEY> was not found or is not visible to this sign-in"; there is nothing to synthesize.
 - **A tool reports that sign-in is needed partway through**: fail with the not-signed-in reason from Step 0.

@@ -31,8 +31,8 @@ Sign in once, in any Claude Code session with the plugin enabled:
 3. Authenticate and complete Atlassian's sign-in in the browser with your Bitwarden Atlassian account.
 
 Claude Code keeps the sign-in for this server. It is separate from the sign-in of any other Atlassian Rovo server you
-use, such as the one Abacus's Jira agent (`agent:jira`) declares, so you may need to sign in to each once. Whether a
-sign-in made in one Claude Code session reaches the Abacus planner's sessions hasn't been verified yet.
+use, such as the one Abacus's Jira agent (`agent:jira`) declares, so you may need to sign in to each once. A sign-in
+made in an interactive Claude Code session reaches the Abacus planner's background sessions.
 Until you sign in, the skill reads nothing: it says that Rovo isn't signed in and how to sign in, and it never starts
 the sign-in itself or waits on a question.
 
