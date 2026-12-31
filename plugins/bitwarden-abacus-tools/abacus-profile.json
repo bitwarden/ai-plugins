@@ -13,6 +13,7 @@
     ],
     "planner": [
       "bitwarden-atlassian-rovo-tools",
+      "bitwarden-atlassian-tools",
       "bitwarden-code-review",
       "bitwarden-product-analyst"
     ],
