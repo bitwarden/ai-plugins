@@ -10,10 +10,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 HOOK="${SCRIPT_DIR}/code-authoring-context.sh"
 FRAGMENT="${SCRIPT_DIR}/code-authoring-instructions.md"
 PLUGIN_ROOT="$(dirname "${SCRIPT_DIR}")"
+REFERENCES="${PLUGIN_ROOT}/skills/writing-code/references"
 BASH_BIN="$(command -v bash)"
-# Claude Code replaces hook context over 10,000 characters with a file path and
-# a 2,000-character preview.
-CONTEXT_BUDGET=9000
+# Every session pays for the context; the detail belongs in the writing-code skill.
+CONTEXT_BUDGET=4000
 
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "${WORK_DIR}"' EXIT
@@ -46,6 +46,22 @@ fits_budget() {
         '.hookSpecificOutput.additionalContext | length <= $budget' <<< "$1" > /dev/null
 }
 
+# habit_names <file> — prints each habit name the hook lists, without its final period
+habit_names() {
+    sed -n 's/^- \*\*\(.*\)\*\*.*/\1/p' "$1" | sed 's/\.$//' | sort
+}
+
+# section_names <dir> — prints each section heading in the references
+section_names() {
+    sed -n 's/^## //p' "$1"/*.md | sort
+}
+
+# references_match_habits — passes when each habit has exactly one section and each section a habit
+references_match_habits() {
+    [ -n "$(habit_names "${FRAGMENT}")" ] &&
+        [ "$(habit_names "${FRAGMENT}")" = "$(section_names "${REFERENCES}")" ]
+}
+
 # names_session_start <output> — passes when the event name is SessionStart
 names_session_start() {
     jq -e '.hookSpecificOutput.hookEventName == "SessionStart"' <<< "$1" > /dev/null
@@ -59,7 +75,8 @@ silent_success() {
 output="$(CLAUDE_PLUGIN_ROOT="${PLUGIN_ROOT}" "${BASH_BIN}" "${HOOK}")"
 check "names the SessionStart event" names_session_start "${output}"
 check "carries the whole instructions file" carries_fragment "${output}"
-check "keeps the context within 9,000 characters" fits_budget "${output}"
+check "keeps the context within 4,000 characters" fits_budget "${output}"
+check "gives each habit one section in the writing-code references" references_match_habits
 
 output="$(env -u CLAUDE_PLUGIN_ROOT "${BASH_BIN}" "${HOOK}")"
 check "finds the instructions without CLAUDE_PLUGIN_ROOT" carries_fragment "${output}"
