@@ -1,0 +1,15 @@
+{
+  "abacus_version": 1,
+  "default_branch": "main",
+  "gate": "pnpm run lint",
+  "fast_check": "pnpm run lint:prettier",
+  "fix_rounds": {
+    "lite": 1,
+    "full": 2
+  },
+  "escalation_list": [],
+  "doctrine_docs": ["CLAUDE.md"],
+  "context_ceiling_pct": 60,
+  "project": "ai-plugins",
+  "landing": "draft-pr"
+}
