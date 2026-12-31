@@ -107,7 +107,7 @@ AI review:      <ai-review / ai-review-vnext / No label>
 Code review:    <Standard | Substantial | Skipped (user request)>  →  <N deferred findings recorded>
 Template:       <target repo | bitwarden/template (canonical) | embedded copy (fallback) | not consulted (body supplied)>
 Security fix:   <No, or: Yes (<signal>)  →  wording rules applied to title, body, and the commits about to be pushed>
-Attachments:    <files to pass to --attach | drag-in from <folder> | none | none, screenshots still owed>
+Attachments:    <files to pass to --attach | drag-in from <folder> | none | none, screenshots still owed>  [left out: <file> (<reason>), ...]
 
 Commits (not yet on origin; commits already pushed are out of scope):
 <one line per commit about to be pushed: hash and subject; "none" if the remote is up to date>
