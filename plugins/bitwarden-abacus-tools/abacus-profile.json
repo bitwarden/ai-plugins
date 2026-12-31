@@ -1,6 +1,6 @@
 {
   "profile": "bitwarden",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "abacus": ">=0.21",
   "plugins": {
     "workers": [
@@ -12,7 +12,7 @@
       "plugin-dev"
     ],
     "planner": [
-      "bitwarden-atlassian-tools",
+      "bitwarden-atlassian-rovo-tools",
       "bitwarden-code-review",
       "bitwarden-product-analyst"
     ],
@@ -20,7 +20,7 @@
     "orchestrator": []
   },
   "slots": {
-    "plan.source": "bitwarden-atlassian-tools:researching-jira-issues",
+    "plan.source": "bitwarden-atlassian-rovo-tools:researching-jira-issues-with-rovo",
     "plan.analyze": "",
     "implement.guide": "",
     "review": {
