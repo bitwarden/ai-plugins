@@ -5,6 +5,14 @@ All notable changes to the `bitwarden-delivery-tools` plugin will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.3.0] - 2026-12-29
+
+### Added
+
+- `applying-pr-conventions` keeps the PR body short, without restating the diff, ticket or design, and adds a line wherever one saves the reviewer a question.
+- `applying-pr-conventions` requires screenshots for a change that adds or alters a screen, as the template does: one of each changed screen and variant, and a recording where stills cannot show a flow, plus a link to the Chromatic build when the caller has its URL, and a note when screenshots are still owed.
+- `creating-pull-request` gathers a screen change's screenshots and recordings before composing the body, lists them in the submission preview, and attaches them with `gh pr create --attach`, handing the author a folder to drag them from where `--attach` is unavailable.
+
 ## [4.2.2] - 2026-12-20
 
 ### Changed

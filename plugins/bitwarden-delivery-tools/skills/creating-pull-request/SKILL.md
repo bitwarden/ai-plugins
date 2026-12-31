@@ -66,7 +66,9 @@ Invoke `Skill(applying-pr-conventions)` for this one pull request. It owns the t
 
 Pass it what Step 1 produced, since it does not go looking for review results itself: the review path taken, any skip the user volunteered, every deferred CRITICAL or IMPORTANT finding, and any scope or path limitation on the review, such as a fallback taken because one path was unavailable. Those go into the body's AI-assisted review section. Tell it, too, that Step 3's preview collects the author's approval of the title and body.
 
-Carry back the title, the body, the resolved `t:` label its prefix will produce, the `ai-review` label choice, which template the body was built from, and the security verdict: `No`, or `Yes` with its signal, its wording rules, its `Branch:` status, and the `No label` recommendation with the reason it gave. Step 3's preview shows all of them — it prints the `type → t:<label>` mapping, and that mapping has no other source in this workflow — and Step 4 submits the title, body, and label.
+For a change that adds or alters a screen, gather the screenshots before invoking it. Make a new empty folder outside the repository by running `mktemp -d`, note the absolute path it prints, and use that literal path wherever this workflow names the screenshots folder, since each shell command starts a new shell. Save each screenshot or recording there under a name that matches `^[A-Za-z0-9][A-Za-z0-9._-]*$`, renaming any that do not, capturing them with whatever the session can run, such as a browser or a simulator, or asking the author for the files. Then check whether `--attach` is available: `gh pr create --help` lists it from `gh` 2.99, it needs write access to the repository (`gh repo view <owner/repo> --json viewerPermission`, naming the target repository, reports `WRITE`, `MAINTAIN` or `ADMIN`, and a pull request from a fork has none), and GitHub Enterprise Server does not support it, so treat it as unavailable when `gh repo view <owner/repo> --json url` shows a host other than `github.com`. Pass `applying-pr-conventions` the file names, each with one line saying what it shows and how it was captured. When `--attach` is available, the Screenshots section references each as `./<file>`. When it is not, also tell it the author will drag the files in, so the body describes each file with no link that would break. When no files were gathered, pass neither, so the body notes that screenshots are still owed.
+
+Carry back the title, the body, the resolved `t:` label its prefix will produce, the `ai-review` label choice, which template the body was built from, and the security verdict: `No`, or `Yes` with its signal, its wording rules, its `Branch:` status, and the `No label` recommendation with the reason it gave, plus whether screenshots are still owed and, on `Yes`, any screenshot files the body left out. Take those files off the `Attachments:` line and out of `--attach`, delete them from the screenshots folder, and name them with the reason in the preview; if none remain, treat the screenshots as still owed, as in Step 3. Step 3's preview shows all of them — it prints the `type → t:<label>` mapping, and that mapping has no other source in this workflow — and Step 4 submits the title, body, and label.
 
 The template source belongs in the preview because only one of its values is the target repo's own. A body built from the embedded copy can carry a section header that has drifted from what reviewers scan for, and this preview is the only place a person sees the body before it is submitted.
 
@@ -105,6 +107,7 @@ AI review:      <ai-review / ai-review-vnext / No label>
 Code review:    <Standard | Substantial | Skipped (user request)>  →  <N deferred findings recorded>
 Template:       <target repo | bitwarden/template (canonical) | embedded copy (fallback) | not consulted (body supplied)>
 Security fix:   <No, or: Yes (<signal>)  →  wording rules applied to title, body, and the commits about to be pushed>
+Attachments:    <files to pass to --attach | drag-in from <folder> | none | none, screenshots still owed>  [left out: <file> (<reason>), ...]
 
 Commits (not yet on origin; commits already pushed are out of scope):
 <one line per commit about to be pushed: hash and subject; "none" if the remote is up to date>
@@ -117,7 +120,7 @@ Body:
 ═══════════════════════════════════════
 ```
 
-Omit the `Commits:` block when the security verdict is `No`.
+Omit the `Commits:` block when the security verdict is `No`. When the `Attachments:` line names files (an `--attach` list or drag-in), ask the author to confirm the files show only test data and, on a `Yes` verdict, nothing the wording rules forbid. If they do not, drop or replace the file, saving a replacement under the replaced file's name and deleting a dropped file from the screenshots folder, update the `Attachments:` line, remove the file's `./<file>` reference or, on the drag-in path, its line from the body, and redisplay the preview. If no files remain, set the `Attachments:` line to `none, screenshots still owed` and note in the Screenshots section that screenshots are required and not yet attached.
 
 Then use the `AskUserQuestion` tool to confirm, passing the complete preview block verbatim as the `preview` field of the `Submit as shown` option.
 
@@ -142,16 +145,20 @@ git push -u origin HEAD
 gh pr create --draft \
   --title "$(cat "$title_file")" \
   --body-file "$body_file" \
+  --attach "<screenshots-folder>/<file>" \
   --label "<label>"
 ```
+
+When there are attachments, write the body file into the screenshots folder, so `gh` resolves each `./<file>` against it, and pass one `--attach` for each file the preview listed.
 
 Defaults that hold unless the user said otherwise:
 
 - create as **draft** — only skip `--draft` if the user explicitly asked for a ready-for-review PR,
 - include `--label` only if a label was picked in Step 2 (omit it for "No label"),
-- multiple labels can be passed by repeating `--label`.
+- multiple labels can be passed by repeating `--label`,
+- include `--attach` only when the preview's `Attachments:` line lists files, once per file (omit it for drag-in or none).
 
-After `gh pr create` returns, post the PR URL back to the user.
+After `gh pr create` returns, post the PR URL back to the user. If it exits non-zero but prints a pull request URL, the pull request exists: do not rerun it. When the error names attachments that failed to upload, tell the user which ones and ask them to drag each into the Screenshots section in place of its `./<file>` link; otherwise report the error as printed. Whenever the author is asked to drag files in, give them the folder's path with the URL. Once the pull request exists and no file is waiting to be dragged in, delete the screenshots folder.
 
 ## Common Failure Modes
 
