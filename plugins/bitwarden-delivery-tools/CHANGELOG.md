@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `stacking-pull-requests` runs the `managing-pull-requests` merge checks on every layer before its merge confirmation, again after taking layers out of draft, and on any layer pushed to before `gh stack merge`, which it confirms again naming the changed layers.
+- `stacking-pull-requests` runs the `managing-pull-requests` merge checks on every layer before its merge confirmation, again after taking layers out of draft, and on any layer pushed to before `gh stack merge`, which it confirms again naming the changed layers. It offers only the merge methods the repository allows, and none when the stack base has a merge queue.
 
 ## [4.4.0] - 2026-12-29
 
