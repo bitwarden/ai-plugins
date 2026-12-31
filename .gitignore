@@ -39,3 +39,14 @@ review-inline-comments.md
 # Per-developer Claude Code settings. This repo's own claude-config-validator
 # treats a committed settings.local.json as a critical finding.
 .claude/settings.local.json
+
+# Claude Code worktrees, used by Abacus workers and desktop sessions
+.claude/worktrees/
+
+# Beads / Dolt files (added by bd init) and Abacus run output
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
+.abacus-runs/
