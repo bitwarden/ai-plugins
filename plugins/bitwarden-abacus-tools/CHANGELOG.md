@@ -5,6 +5,14 @@ All notable changes to the `bitwarden-abacus-tools` plugin will be documented in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-31
+
+### Changed
+
+- The planner reads Jira through Atlassian's Rovo MCP server (v2) instead of `bitwarden-atlassian-tools`. `plan.source` now maps to `bitwarden-atlassian-rovo-tools:researching-jira-issues-with-rovo`, and `plugins.planner` lists `bitwarden-atlassian-rovo-tools` in place of `bitwarden-atlassian-tools`. Planning from Jira no longer needs Node, the Jira and Confluence read tokens, or a supervisor restart with those tokens: a one-time Rovo sign-in, described in the README, is enough.
+- The plugin now depends on `bitwarden-atlassian-rovo-tools` 1.0.0 or later, so installing or updating it brings the planner's Jira reader along. Workers keep every installed plugin, so their sessions load the `atlassian-rovo` server too; the Abacus guards refuse its write tools there.
+- `bitwarden-product-analyst`, still listed for the planner, loses nothing the planner used: its agent has no MCP tools, and the planner can't start agents. Its `writing-release-notes` skill falls back to pasted text in planner sessions, since it names the `bitwarden-atlassian-tools` Jira tools.
+
 ## [1.5.1] - 2026-12-21
 
 ### Fixed

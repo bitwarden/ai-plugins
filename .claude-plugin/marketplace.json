@@ -46,6 +46,12 @@
       "description": "Software engineer agent for a Bitwarden product team. Implements stories, tasks, and bugs in the team's domain with code quality, performance, and security in mind. Participates in refinement, reviews PRs, collaborates with QA, and follows Git conventions."
     },
     {
+      "name": "bitwarden-atlassian-rovo-tools",
+      "source": "./plugins/bitwarden-atlassian-rovo-tools",
+      "version": "1.0.0",
+      "description": "Read Jira and Confluence through Atlassian's Rovo MCP server (v2) with your own Atlassian sign-in: a deep Jira issue research skill that needs no Node and no Atlassian API tokens."
+    },
+    {
       "name": "bitwarden-atlassian-tools",
       "source": "./plugins/bitwarden-atlassian-tools",
       "version": "2.9.2",
@@ -138,7 +144,7 @@
     {
       "name": "bitwarden-abacus-tools",
       "source": "./plugins/bitwarden-abacus-tools",
-      "version": "1.5.1",
+      "version": "1.6.0",
       "description": "Abacus profile for Bitwarden: which Bitwarden skills Abacus uses at each step: Jira issues when it plans, risk assessment, code review, commit message and pull request conventions when it lands."
     },
     {
