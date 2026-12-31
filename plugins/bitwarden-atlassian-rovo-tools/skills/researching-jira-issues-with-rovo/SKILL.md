@@ -35,7 +35,7 @@ Every Rovo call takes a `cloudId`.
 
 Call `getAccessibleAtlassianResources` once. With no site, fail with "the Atlassian sign-in reaches no Jira site". Then:
 
-- If the source is a link, use the `id` of the site whose URL has the link's hostname (for example `bitwarden.atlassian.net`). If no site has it, fail with "the link's host <hostname> is not a site this sign-in reaches": never read from a host the list doesn't name.
+- If the source is a link, use the `id` of the site whose URL hostname exactly equals the link's hostname, ignoring case (for example `bitwarden.atlassian.net`). If no site's hostname equals it, fail with "the link's host <hostname> is not a site this sign-in reaches": never read from a host the list doesn't name.
 - Otherwise, with one site, use its `id`. With several, use the one whose URL is `https://bitwarden.atlassian.net`; if none matches, fail with the URLs of the sites found.
 
 Reuse the same `cloudId` for every call that follows.
@@ -84,7 +84,7 @@ Fetch related issues to build context, but stop before the returns diminish. Eac
    - For each linked issue, call `getJiraIssue` (with `view: "evidence"` for a first-hop issue whose own links you will follow, since `compact` doesn't return its links; the default `compact` view for the rest) and extract the key information, applying the security-restricted rule from Step 1.
 
 3. **Selective fetching**:
-   - Sub-tasks and child issues: fetch all to understand the full scope. With more than 10, fetch the first 10 and list the rest compactly from the search results: key and status for each, and the summary only when `security` is present and empty, as in Step 1.
+   - Sub-tasks and child issues: fetch all to understand the full scope. With more than 10, fetch the first 10 and list the rest compactly from the parent's `subtasks` field or the search results: key and status for each, and the summary only when `security` is present and empty, as in Step 1.
    - Blocking issues: fetch to understand dependencies.
    - Related issues: fetch if they appear critical to understanding.
    - Skip duplicate and cloned issues unless they contain unique information.
@@ -100,7 +100,7 @@ Confluence pages often hold requirements, design docs or specifications.
    - description URLs matching `*/wiki/spaces/*/pages/*`, `*/wiki/x/*` or carrying `pageId=`
    - comment URLs pointing to Confluence
 
-2. Drop `/wiki/access-link/` and `/wiki/external/` links, and keep only pages whose host matches the URL of the `cloudId` site from Step 1; a link to another site comes from free text that anyone who can edit the issue controls. Fetch at most 5 of the remaining pages, taking remote links first, then the description, then comments. List every other page as not retrieved, with the reason ("access or external link", "link to another site" or "page limit reached").
+2. Drop `/wiki/access-link/` and `/wiki/external/` links, and keep only pages whose hostname exactly equals, ignoring case, the hostname of the `cloudId` site's URL from Step 1; a link to another site comes from free text that anyone who can edit the issue controls. Fetch at most 5 of the remaining pages, taking remote links first, then the description, then comments. List every other page as not retrieved, with the reason ("access or external link", "link to another site" or "page limit reached").
 
 3. For each page you keep:
    - Call `getConfluenceContent` with the link as `contentUrl` (page links `/pages/<id>` and short `/wiki/x/` links both work; for a link carrying `pageId=<n>`, pass `<n>` as `contentId` instead), the same `cloudId`, `detail: "full"` and `content_format: "markdown"`. Without `detail: "full"` it returns only the title and an excerpt, which drops the requirements the page holds.
@@ -117,6 +117,7 @@ If a fetch fails, note the failure and continue with the data you have:
 - **Confluence page refused**: no access. Note the link (and its title, if the link or remote link carries one) and skip it.
 - **No remote-links operation**: skip remote links (Step 2).
 - **The main issue not found or refused**: fail with "<KEY> was not found or is not visible to this sign-in"; there is nothing to synthesize.
+- **The site lookup or the main issue fails for any other reason** (rate limit, server error, timeout): retry that call once, then fail with "<tool> failed: <error>".
 - **A tool reports that sign-in is needed partway through**: fail with the not-signed-in reason from Step 0.
 
 Always report at the end which items could not be retrieved.
@@ -158,7 +159,7 @@ Organize everything gathered into one understanding:
 
 ### Context Budget
 
-When the synthesis exceeds about 4000 words (roughly where readers start skimming), condense lower-priority linked issues (Related, Clones, Duplicates) to one line each with key, status and summary. Show only the 3 most recent comments unless asked for more.
+When the synthesis exceeds about 4000 words (roughly where readers start skimming), condense lower-priority linked issues (Related, Clones, Duplicates) to one line each with key, status and summary. Show the 3 most recent comments plus any that record a decision or a scope change, unless asked for more.
 
 ## Examples
 

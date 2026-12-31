@@ -7,7 +7,7 @@
 1. Load the Rovo tools by exact name with `ToolSearch` -> `getJiraIssue` is listed, so Rovo is signed in
 2. Call `getAccessibleAtlassianResources` -> one site; no link was given, so use its `id` as `cloudId` from here on
 3. Fetch PROJ-123 via `getJiraIssue` with `view: "evidence"` -> a Story with 3 sub-tasks, blocked by PROJ-100, 2 comments
-4. Fetch the comments via `listJiraIssueComments` -> one clarifies that only OAuth2 is in scope
+4. Fetch the comments via `listJiraIssueComments` with `orderBy: "-created"` -> one clarifies that only OAuth2 is in scope
 5. `discover` "get the remote links of a Jira issue" -> a read operation; call it through `executeRead` -> a Confluence page and a GitHub PR
 6. Fetch PROJ-100 (blocking) via `getJiraIssue` with `view: "evidence"` -> a Bug that's in progress, with no further blocking links
 7. Fetch the 3 sub-tasks via `getJiraIssue` -> PROJ-124, PROJ-125, PROJ-126
