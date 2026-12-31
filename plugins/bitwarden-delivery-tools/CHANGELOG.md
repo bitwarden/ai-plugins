@@ -5,6 +5,17 @@ All notable changes to the `bitwarden-delivery-tools` plugin will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.5.0] - 2026-12-29
+
+### Added
+
+- `managing-pull-requests` skill: for an open pull request, treats a failed check as a flake only if a rerun passes within two or three tries, and brings the description and screenshots up to date before a review request, then confirms and requests reviewers or a re-review, taking a draft out of draft first.
+- `managing-pull-requests` merges or turns on auto-merge only on the user's word, after checking that every reviewer's comment is answered, no reviewer still requests changes, approvals cover the current head and required checks pass, and merges with `--match-head-commit`. A pull request that is a layer of a stack goes to `stacking-pull-requests` instead. A failed check blocks the merge unless the user overrides it; auto-merge may wait on pending checks and approvals.
+
+### Changed
+
+- `stacking-pull-requests` runs the `managing-pull-requests` merge checks on every layer before its merge confirmation, again after taking layers out of draft, and on any layer pushed to before `gh stack merge`, which it confirms again naming the changed layers. It offers only the merge methods the repository allows, and none when the stack base has a merge queue.
+
 ## [4.4.0] - 2026-12-29
 
 ### Added

@@ -34,16 +34,17 @@ Any agent (tech-lead, software-engineer, shepherds, others) can compose these sk
 
 ### Mechanics
 
-| Skill                                 | Triggers                                                | Purpose                                                                                                              |
-| ------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `applying-pr-conventions`             | "PR title", "draft the PR body"                         | Composes one PR's title/type-prefix, template body, and label; never reviews, previews, or submits                   |
-| `applying-security-disclosure-policy` | "does the disclosure policy apply", "word the VULN fix" | Decides whether a change is a security fix and returns the canonical disclosure policy's wording rules; fails closed |
-| `committing-changes`                  | "commit", "stage changes"                               | Default-branch check, commit message format, staging best practices                                                  |
-| `creating-pull-request`               | "create PR", "open PR"                                  | Single-branch PR workflow: review gate, conventions, submission preview, `gh pr create`                              |
-| `force-multiplier`                    | "across all repos", "in bulk"                           | Fan one change across many repos or monorepo projects as isolated, piloted draft PRs                                 |
-| `labeling-changes`                    | "label", "change type"                                  | Conventional commit type keywords, CI label mapping                                                                  |
-| `perform-preflight`                   | "preflight", "self review"                              | Pre-commit quality gate checklist, plus per-layer checks for a stacked branch                                        |
-| `stacking-pull-requests`              | "stack these PRs", "stacked diffs"                      | Bitwarden conventions across a chain of dependent PRs; mechanics delegated to `gh-stack`                             |
+| Skill                                 | Triggers                                                | Purpose                                                                                                                                       |
+| ------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `applying-pr-conventions`             | "PR title", "draft the PR body"                         | Composes one PR's title/type-prefix, template body, and label; never reviews, previews, or submits                                            |
+| `applying-security-disclosure-policy` | "does the disclosure policy apply", "word the VULN fix" | Decides whether a change is a security fix and returns the canonical disclosure policy's wording rules; fails closed                          |
+| `committing-changes`                  | "commit", "stage changes"                               | Default-branch check, commit message format, staging best practices                                                                           |
+| `creating-pull-request`               | "create PR", "open PR"                                  | Single-branch PR workflow: review gate, conventions, submission preview, `gh pr create`                                                       |
+| `force-multiplier`                    | "across all repos", "in bulk"                           | Fan one change across many repos or monorepo projects as isolated, piloted draft PRs                                                          |
+| `labeling-changes`                    | "label", "change type"                                  | Conventional commit type keywords, CI label mapping                                                                                           |
+| `managing-pull-requests`              | "check failed on my PR", "merge my PR"                  | Open-PR workflow: the flake rule for failed checks, the description brought up to date before a review request, and the checks before a merge |
+| `perform-preflight`                   | "preflight", "self review"                              | Pre-commit quality gate checklist, plus per-layer checks for a stacked branch                                                                 |
+| `stacking-pull-requests`              | "stack these PRs", "stacked diffs"                      | Bitwarden conventions across a chain of dependent PRs; mechanics delegated to `gh-stack`                                                      |
 
 [Commit and pull request flows](docs/commit-and-pr-flows.md) diagrams how the commit and pull request skills hand off to one another.
 
