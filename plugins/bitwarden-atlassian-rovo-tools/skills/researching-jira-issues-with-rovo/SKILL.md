@@ -51,9 +51,9 @@ Extract and note:
 - Key fields relevant to understanding the work (labels, components, sprint, etc.)
 - **Custom fields**: every non-null custom field, under its display name (`fields.customFields` in the response).
 
-**Security-restricted issues.** If a fetched issue, this one or any linked issue in Step 3, has a non-empty `security` field (a Jira security level), report only its key, type and status. Leave out its summary, description, custom fields and comments, and say it was withheld because it is security-restricted, since what you return may be copied into places with a wider audience.
+**Security-restricted issues.** If a fetched issue, this one or any linked issue in Step 3, has a non-empty `security` field (a Jira security level), report only its key, type and status. Leave out its summary, description, custom fields and comments, and say it was withheld because it is security-restricted, since what you return may be copied into places with a wider audience. The same applies to any issue you only list (sub-tasks from a parent's `subtasks` field, children from a search, issues fetched in the `compact` view): give its summary only when its `security` field is present and empty; otherwise give only key, type and status.
 
-`getJiraIssue` reports how many comments the issue has, not the comments themselves. If it has any, call `listJiraIssueComments` with `orderBy: "created"`, paging with `startAt` until `isLast` is true or you have read 100 comments; if you stop at 100, say in the synthesis that the comment list is partial. Leave out any comment with a visibility restriction or `jsdPublic: false`, and say that restricted comments were left out, since what you return may be copied into places with a wider audience. Of the rest, keep those that give important context (clarifications from stakeholders, technical decisions, implementation guidance).
+`getJiraIssue` reports how many comments the issue has, not the comments themselves. If it has any, call `listJiraIssueComments` with `orderBy: "-created"` (newest first), paging with `startAt` until `isLast` is true or you have read 100 comments; if you stop at 100, say in the synthesis that the oldest comments were not read. Present the comments you keep in date order. Leave out any comment with a visibility restriction or `jsdPublic: false`, and say that restricted comments were left out, since what you return may be copied into places with a wider audience. Of the rest, keep those that give important context (clarifications from stakeholders, technical decisions, implementation guidance).
 
 ## Step 2: Identify All Linked Issues
 
@@ -64,7 +64,7 @@ From the main issue's response, identify linked issues through:
 2. **Hierarchical links**:
    - Parent issue (a sub-task's parent, or a story's epic)
    - Sub-tasks
-   - **Child issues**: if the issue is an Epic or Feature and lists no sub-tasks, call `searchJiraIssuesUsingJql` with the JQL `parent = <ISSUE-KEY>` and `maxResults: 50`, and don't fetch further pages. If the response says more results exist (`isLast` is false), say in the synthesis that the child list is partial. Next-gen Jira projects use `parent` relationships instead of the `subtasks` field.
+   - **Child issues**: if the issue is an Epic or Feature and lists no sub-tasks, call `searchJiraIssuesUsingJql` with the JQL `parent = <ISSUE-KEY>`, `maxResults: 50` and the `security` field among the fields requested, and don't fetch further pages. If the response says more results exist (`isLast` is false), say in the synthesis that the child list is partial. Next-gen Jira projects use `parent` relationships instead of the `subtasks` field.
 
 3. **Remote links** (linked Confluence pages, pull requests, other web links): Rovo has no primary tool for these. Call `discover` with a goal such as "get the remote links of a Jira issue". Use a returned operation only if `discover` says it runs with `executeRead`; then call `executeRead` with its `name`, `cloudId` at the top level, and the issue key in `inputs` as its `inputs` describe. If `discover` returns no such read operation, skip remote links and rely on the issue links and the Confluence URLs in the description and comments.
 
@@ -84,12 +84,12 @@ Fetch related issues to build context, but stop before the returns diminish. Eac
    - For each linked issue, call `getJiraIssue` (with `view: "evidence"` for a first-hop issue whose own links you will follow, since `compact` doesn't return its links; the default `compact` view for the rest) and extract the key information, applying the security-restricted rule from Step 1.
 
 3. **Selective fetching**:
-   - Sub-tasks and child issues: fetch all to understand the full scope. With more than 10, fetch the first 10 and list the rest compactly (key, status, summary) from the search results.
+   - Sub-tasks and child issues: fetch all to understand the full scope. With more than 10, fetch the first 10 and list the rest compactly from the search results: key and status for each, and the summary only when `security` is present and empty, as in Step 1.
    - Blocking issues: fetch to understand dependencies.
    - Related issues: fetch if they appear critical to understanding.
    - Skip duplicate and cloned issues unless they contain unique information.
 
-4. **Rate limiting**: fetch one issue at a time, not in parallel batches. On a rate-limit error, retry that call once; if it fails again, note the item as not retrieved and go on.
+4. **Rate limiting**: fetch one issue at a time, not in parallel batches. On a rate-limit error, move on to the remaining fetches and retry that call once at the end; if it fails again, note the item as not retrieved.
 
 ## Step 4: Fetch Linked Confluence Documentation
 
@@ -100,11 +100,11 @@ Confluence pages often hold requirements, design docs or specifications.
    - description URLs matching `*/wiki/spaces/*/pages/*`, `*/wiki/x/*` or carrying `pageId=`
    - comment URLs pointing to Confluence
 
-2. Keep only pages whose host matches the URL of the `cloudId` site from Step 1; a link to another site comes from free text that anyone who can edit the issue controls. Fetch at most 5 pages, taking remote links first, then the description, then comments. List every other page as not retrieved, with the reason ("link to another site" or "page limit reached").
+2. Drop `/wiki/access-link/` and `/wiki/external/` links, and keep only pages whose host matches the URL of the `cloudId` site from Step 1; a link to another site comes from free text that anyone who can edit the issue controls. Fetch at most 5 of the remaining pages, taking remote links first, then the description, then comments. List every other page as not retrieved, with the reason ("access or external link", "link to another site" or "page limit reached").
 
 3. For each page you keep:
    - Call `getConfluenceContent` with the link as `contentUrl` (page links `/pages/<id>` and short `/wiki/x/` links both work; for a link carrying `pageId=<n>`, pass `<n>` as `contentId` instead), the same `cloudId`, `detail: "full"` and `content_format: "markdown"`. Without `detail: "full"` it returns only the title and an excerpt, which drops the requirements the page holds.
-   - Skip `/wiki/access-link/` and `/wiki/external/` links, and any link the tool doesn't accept, and list them as not retrieved.
+   - Skip any link the tool doesn't accept, and list it as not retrieved.
    - Note the page title and the information that bears on the issue.
 
 4. **Context budget for pages**: for pages over 2000 words, summarize the sections relevant to the issue (requirements, acceptance criteria, technical constraints, design decisions) instead of reproducing the page.

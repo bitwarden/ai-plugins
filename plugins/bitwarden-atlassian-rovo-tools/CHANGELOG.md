@@ -14,5 +14,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The skill's description names Rovo and leaves plain Jira reads to `bitwarden-atlassian-tools:researching-jira-issues`, so the two skills don't compete when both plugins are installed.
 - Reads stay on the signed-in site: a Jira link's hostname must be one of the sites the sign-in reaches, and only Confluence pages on the chosen site are fetched.
 - The issue key must match a Jira key format and is taken from a link's `/browse/<KEY>` path or `selectedIssue=<KEY>` parameter; JQL uses the key Jira returned, not the request text.
-- Issues with a Jira security level are reported by key, type and status only, as restricted comments are left out, since the synthesis may reach a wider audience.
-- Reads are bounded: at most 100 comments, 50 child issues and 5 Confluence pages, with the synthesis saying when a list is partial.
+- Issues with a Jira security level are reported by key, type and status only, and comments with a visibility restriction are left out, since the synthesis may reach a wider audience. An issue that is only listed shows its summary only when its security level is known to be empty.
+- Reads are bounded: at most 100 comments (newest first), 50 child issues and 5 Confluence pages, with the synthesis saying when a list is partial. After a rate-limit error, the skill retries that call once at the end instead of straight away.
