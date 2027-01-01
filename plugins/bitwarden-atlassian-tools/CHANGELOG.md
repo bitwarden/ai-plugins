@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `filing-jira-tickets` treats acceptance criteria drafted for a story under a product epic as a proposal until the epic's product manager approves them in a comment on the story, and reports the pending approval after filing.
+- `filing-jira-tickets` treats acceptance criteria drafted for a story under a product epic as a proposal until the epic's product manager approves them in a comment on the story, and reports the pending approval after filing. It tells a product epic from a child epic of a technical initiative by the parent initiative's Initiative Owner field, since both kinds of initiative share one issue type.
 
 ## [2.9.2] - 2026-12-17
 
