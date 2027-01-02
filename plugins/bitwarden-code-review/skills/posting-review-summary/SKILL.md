@@ -61,6 +61,8 @@ If PR title, description, or test plan is genuinely deficient, add as a finding 
 
 [Up to 4 neutral sentences describing what was reviewed]
 
+[**Repository guidance:** line - the repository's guidance files the review checked the change against, or "none"]
+
 [Optional **Not covered:** line - only when a review step the diff called for did not run and nothing else in this review covered its ground]
 
 <details>
@@ -98,6 +100,14 @@ note either: this form already says the whole review did not happen.
 **Overall Assessment:** NO VERDICT
 
 [One or two sentences: what was attempted, what stopped it, and what the caller should do next]
+```
+
+## Repository Guidance
+
+Name each `CLAUDE.md` and `.claude/rules/` file the review checked the change against, by path, or write "none" when the repository has none. It goes on its own line outside `<details>`, like the coverage note, so a reader can see which of the repository's recorded lessons the review applied.
+
+```markdown
+**Repository guidance:** `.claude/CLAUDE.md`, `.claude/rules/test-lessons.md`
 ```
 
 ## Not Covered

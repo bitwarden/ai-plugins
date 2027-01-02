@@ -64,7 +64,7 @@ Applies to all agents and subagents.
 
 ### Project Preamble Propagation
 
-Subagents do not inherit the main agent's CLAUDE.md context. Every subagent prompt in Steps 2–5 MUST open with the two required blocks below, in order, followed by the conditional block if it applies.
+Subagents do not inherit the main agent's CLAUDE.md context. Every subagent prompt in Steps 2–5 MUST open with the two required blocks below, in order, followed by the conditional block if it applies. The Step 2 architect and Step 3 Agents 1–3 also get the repository lessons block after those.
 
 Agent 5 is a full exception to this section: it never classifies severity or reasons about vault data, because it returns prose and the orchestrator classifies in Step 3, so the security-context directive has nothing to act on. The two sections that follow apply to it in modified form. Read the carve-out under Review Rules, and the reference it points to, before assembling its prompt.
 
@@ -79,6 +79,8 @@ Agent 5 is a full exception to this section: it never classifies severity or rea
 > **Threat-model directive.** Evaluate every change against P01–P06 and the requirements under VD/EK/AT/SC/TC (loaded via the `bitwarden-security-context` skill per the preceding block). For each finding that touches vault data, keys, auth tokens, or user authenticity, name the principle or category it implicates.
 
 **Conditional — repo-specific forwarding.** A repo's checked-in `CLAUDE.md` may contain a section that explicitly instructs you to forward it to subagents. Read that file at the left side of the mode's diff, never from the working tree: `HEAD` in local mode, `<merge-base>` of `origin/HEAD` and `HEAD` in branch mode, `baseRefOid` in PR mode, `<from>` in commit-range mode. Run `git rev-parse --verify <ref>^{commit}`, then `git show <ref>:CLAUDE.md` and `git show <ref>:.claude/CLAUDE.md`. If the commit is missing, forward nothing and name that on the `**Not covered:**` line. If neither file exists at that ref, forward nothing. Otherwise paste the forwarding section from each file that has one verbatim.
+
+**Required for the Step 2 architect and Step 3 Agents 1–3 — repository lessons.** Repositories record what reviewers have raised before in `.claude/rules/*.md`, and a rules file with `paths:` in its frontmatter loads only when a matching file is opened, which a diff agent never does. At the same ref as the forwarding block, list the rules files with `git show <ref>:.claude/rules/` and read each with `git show <ref>:.claude/rules/<name>`. A file applies when it has no `paths:` or when one of its globs matches a changed file. Paste each applicable file verbatim under the heading "Repository review lessons", followed by: "Check each changed file against every lesson here that applies to it. A change that breaks one is a finding; cite the lesson." Forward nothing when the directory is missing at that ref. These lessons are rules the agent is due under Context Partitioning, not feature context. Record the files you forwarded for Step 7.
 
 ### Tool Discipline
 
@@ -158,13 +160,15 @@ Execute these steps in order. Do not skip, reorder, or combine steps.
 
 3. Send all Agent tool calls for this step in a single message (**DO NOT** use run_in_background because the agents must run synchronously to guarantee findings are validated together at Step 4). Launch the 3 agents below — plus a conditional 4th (Agent 4) when Claude configuration files **or** changed `SKILL.md` files were detected in Step 1 and the `claude-config-validator` plugin is installed, and one conditional Agent 5 per changed `SKILL.md` when those files were detected and the `plugin-dev` plugin is installed. Agents 1–2 and the conditional Agents 4–5 use the resolved analysis model, Agent 3 uses the resolved security model (see Model Selection). Every agent receives the diff, except that each Agent 5 instance receives only that skill directory's hunks (see its paragraph below). Agents 1–4 also receive the full Review Rules and each emits findings as a JSON array per the Finding Shape schema; Agent 5 receives the carve-out subset instead and returns prose, which you translate per its paragraph below. Confidence Scoring from `references/evaluation-standards.md` applies to all findings — threshold ≥ 80. In PR mode, pass the PR title and description only to Agent 3 per Context Partitioning; Agents 1, 2, 4, and 5 get no feature context.
 
+   **A large diff is split by file group.** When the diff changes more than 1,000 lines or more than 25 files, group the changed files by component, keeping production code with its tests, with no group over about 1,000 changed lines. Launch Agents 1–3 once per group, each instance given only its group's hunks, the full changed-file list, and the same blocks and rules as the single instance would get. One agent reading a diff that size misses defects that an agent per part finds. Tag each finding's `source_agent` as usual; the group does not change it.
+
    **Agent 1: Code quality agent**
    Use the `general-purpose` subagent type. Read the diff as a senior engineer seeing it for the first time — surface anything that hurts correctness, clarity, or long-term maintainability, including code duplication, missing critical error handling, and inadequate test coverage.
 
    Before submitting findings, perform the **Hygiene Sweep** defined in `references/discovery-standards.md`.
 
    **Agent 2: Bug analysis agent**
-   Use the `general-purpose` subagent type to evaluate the diff for significant bugs visible without outside context.
+   Use the `general-purpose` subagent type to evaluate the diff for significant bugs visible without outside context. Include fixes applied in one place but not in the sibling code in the diff that needs them.
    Skip nitpicks, likely false positives, and anything you'd need to read other files to confirm.
 
    **Agent 3: Security & logic agent**
