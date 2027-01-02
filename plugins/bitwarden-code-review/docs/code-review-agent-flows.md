@@ -112,7 +112,7 @@ graph TD
 
 ## Finding lifecycle
 
-Step 3 classifies each candidate through `classifying-review-findings` and scores its confidence from 0 to 100; anything under 75 is dropped before validation. Praise-only and style findings are never created. Step 4 switches the agent to defending the code and runs `avoiding-false-positives` with the stacked-PR result Step 1 held; any check in doubt drops the finding. QUESTION and SUGGESTED findings share three inline slots, and the rest become one-sentence mentions in the summary. Step 5 emits inline findings through `posting-bitwarden-review-comments` and is skipped for a clean review. Step 6 posts the summary through `posting-review-summary`: APPROVE or REQUEST CHANGES with findings grouped by severity, a `Not covered` line when a review step the diff called for could not run, or the No Verdict form when nothing was reviewed. The cap is stated in Step 3; the diagram applies it after validation, since a dropped finding should not hold a slot.
+Step 3 classifies each candidate through `classifying-review-findings` and scores its confidence from 0 to 100; anything under 75 is dropped before validation. Praise-only and style findings are never created. Step 4 switches the agent to defending the code and runs `avoiding-false-positives` with the stacked-PR result Step 1 held; any check in doubt drops the finding. QUESTION and SUGGESTED findings share three inline slots, and the rest become one-sentence mentions in the summary. Step 5 emits inline findings through `posting-bitwarden-review-comments` and is skipped for a clean review. Step 6 posts the summary through `posting-review-summary`: APPROVE or REQUEST CHANGES with findings grouped by severity, a `Repository guidance` line naming the `CLAUDE.md` and `.claude/rules/` files Step 1 read at the base ref and Step 2 checked the change against, a `Not covered` line when a review step the diff called for could not run, or the No Verdict form when nothing was reviewed. The cap is stated in Step 3; the diagram applies it after validation, since a dropped finding should not hold a slot.
 
 ```mermaid
 graph TD
@@ -125,7 +125,7 @@ graph TD
     cap{QUESTION or SUGGESTED<br/>beyond the three-slot cap?}
     mention[One-sentence mention<br/>in the summary]
     inline[Step 5: inline finding via<br/>posting-bitwarden-review-comments]
-    summary[Step 6: summary via posting-review-summary,<br/>APPROVE or REQUEST CHANGES,<br/>Not covered line when a step could not run]
+    summary[Step 6: summary via posting-review-summary,<br/>APPROVE or REQUEST CHANGES,<br/>Repository guidance line,<br/>Not covered line when a step could not run]
     abort[Step 1 abort:<br/>nothing was reviewed]
     noVerdict[No Verdict form,<br/>same destination as a summary]
 
@@ -143,4 +143,4 @@ graph TD
     abort --> noVerdict
 ```
 
-> _Perspective: a plugin maintainer reviewing finding disposition. Answers how a candidate becomes an inline finding, a summary mention, or nothing. Component altitude. Omits the cross-plugin enrichment skills in Step 2, the dependency-changes table, and the PR metadata assessment._
+> _Perspective: a plugin maintainer reviewing finding disposition. Answers how a candidate becomes an inline finding, a summary mention, or nothing. Component altitude. Omits how Step 2 splits a diff of more than 1,000 lines or 25 files into parts, the cross-plugin enrichment skills in Step 2, the dependency-changes table, and the PR metadata assessment._

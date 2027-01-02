@@ -5,6 +5,15 @@ All notable changes to the Bitwarden Code Review Plugin will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.4.0] - 2027-01-02
+
+### Changed
+
+- `bitwarden-code-reviewer` reads the repository's `CLAUDE.md` and `.claude/rules/` files at the base ref and checks each changed file against the lessons that apply to it. A rules file with `paths:` loads only when a matching file is opened, which a review of a diff never does, so these lessons were not applied before
+- `bitwarden-code-reviewer` reviews a diff of more than 1,000 lines or 25 files one component at a time, and checks that a fix applied in one place also reaches the sibling code that needs it
+- `performing-multi-agent-code-review` forwards the applicable `.claude/rules/` files to the architect and Agents 1–3, and splits a large diff into file groups with an instance of Agents 1–3 per group
+- Review summaries and reports name the repository guidance files the review applied
+
 ## [3.1.0] - 2026-11-06
 
 ### Added
