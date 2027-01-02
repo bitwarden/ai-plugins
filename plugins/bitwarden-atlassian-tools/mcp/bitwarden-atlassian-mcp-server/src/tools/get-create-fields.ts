@@ -55,6 +55,13 @@ function renderField(field: JiraCreateMetaField): string {
     flags.push("has default");
   }
   flags.push(`type ${field.schema?.type ?? "unknown"}`);
+  // Jira reports single-line and multi-line text fields alike as type string;
+  // only the custom type tells them apart, and they take different formats:
+  // a plain string versus an Atlassian Document Format document.
+  const customType = field.schema?.custom?.split(":").pop();
+  if (customType) {
+    flags.push(`custom ${customType}`);
+  }
 
   let line = `- \`${field.fieldId}\` **${field.name}** (${flags.join(", ")})`;
 

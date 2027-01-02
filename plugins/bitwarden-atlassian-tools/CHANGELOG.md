@@ -5,6 +5,13 @@ All notable changes to the Bitwarden Atlassian Tools plugin will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.3] - 2027-01-02
+
+### Fixed
+
+- `filing-jira-tickets` sends acceptance criteria to a multi-line text field, such as the Acceptance criteria field in PM and SM, as an Atlassian Document Format document holding a `gherkin` code block. It used to send a plain string, which Jira rejects on those fields with a 400. A plain string is still sent to a single-line text field.
+- `get_create_fields` reports each field's custom type, such as `textarea` or `textfield`, because Jira reports both as type `string` and they take different formats.
+
 ## [2.9.2] - 2026-12-17
 
 ### Changed

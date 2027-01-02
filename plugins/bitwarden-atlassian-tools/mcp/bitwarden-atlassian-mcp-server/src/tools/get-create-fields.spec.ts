@@ -141,6 +141,47 @@ describe("get_create_fields", () => {
     );
   });
 
+  it("tells a multi-line text field from a single-line one by its custom type", async () => {
+    mockGet.mockResolvedValueOnce(PM_TYPES).mockResolvedValueOnce({
+      data: {
+        fields: [
+          {
+            fieldId: "customfield_10192",
+            name: "Acceptance criteria",
+            required: false,
+            schema: {
+              type: "string",
+              custom:
+                "com.atlassian.jira.plugin.system.customfieldtypes:textarea",
+            },
+          },
+          {
+            fieldId: "customfield_10171",
+            name: "Github ID",
+            required: false,
+            schema: {
+              type: "string",
+              custom:
+                "com.atlassian.jira.plugin.system.customfieldtypes:textfield",
+            },
+          },
+        ],
+      },
+    });
+
+    const out = await getCreateFields.handler({
+      project: "PM",
+      issueType: "Story",
+    });
+
+    expect(out).toContain(
+      "`customfield_10192` **Acceptance criteria** (optional, type string, custom textarea)",
+    );
+    expect(out).toContain(
+      "`customfield_10171` **Github ID** (optional, type string, custom textfield)",
+    );
+  });
+
   it("explains a project the user cannot create in rather than throwing", async () => {
     mockGet.mockRejectedValueOnce(
       new Error("JIRA resource not found: /rest/api/3/issue/createmeta/ARCH"),
