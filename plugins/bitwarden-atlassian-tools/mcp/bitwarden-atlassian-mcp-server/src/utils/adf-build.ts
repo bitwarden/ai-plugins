@@ -3,9 +3,9 @@
  *
  * The counterpart to `adf.ts`, which extracts plain text out of ADF for reads.
  *
- * Acceptance criteria are NOT built here: the PM project exposes
- * `Acceptance criteria` (customfield_10192) as a plain textarea, so Gherkin is
- * sent as a string and needs no ADF at all. That leaves descriptions and
+ * Acceptance criteria are NOT built here: the caller passes them through
+ * `fields` in whatever format the target field takes, which is an ADF
+ * document for a multi-line text field. That leaves descriptions and
  * comment bodies, both authored as markdown. Both go through marklassian
  * instead of hand-built text nodes, so emphasis, links, inline and fenced
  * code, lists, headings, blockquotes, and tables survive the trip into Jira.
